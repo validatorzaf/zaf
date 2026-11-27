@@ -179,19 +179,24 @@ public class FileOps {
      * @return
      */
 	public static String formatSize(long size) {
-		if (size < 1024) {
+		// constants have to be long, int arithmetic overflows for TB
+		final long KB = 1024L;
+		final long MB = KB * 1024L;
+		final long GB = MB * 1024L;
+		final long TB = GB * 1024L;
+		if (size < KB) {
 			return size + " B";
 		}
-		else if (size < 1024 * 1024) {
-			return (size / 1024) + " KB";
+		else if (size < MB) {
+			return (size / KB) + " KB";
 		}
-		else if (size < 1024 * 1024 * 1024) {
-			return (size / 1024 / 1024) + " MB";
+		else if (size < GB) {
+			return (size / MB) + " MB";
 		}
-		else if (size < 1024 * 1024 * 1024 * 1024) {
-			return (size / 1024 / 1024 / 1024) + " GB";
+		else if (size < TB) {
+			return (size / GB) + " GB";
 		}
-		return Long.toString(size / 1024 / 1024 / 1024 / 1024) + " TB";
+		return (size / TB) + " TB";
 	}
 
 	/**
