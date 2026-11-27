@@ -77,9 +77,6 @@ public class ZafUIController {
 		}
 		model.addAttribute("appVersion", ZafInfo.getAppVersion());
 		try {
-			// Convert file to byte array
-			byte[] fileBytes = file.getBytes();
-			
 			boolean batch = (batchMode!=null && batchMode);
 			ValidationType validationType = null;
 			if(paramValidationType!=null&&!"AUTO".equals(paramValidationType)) {
