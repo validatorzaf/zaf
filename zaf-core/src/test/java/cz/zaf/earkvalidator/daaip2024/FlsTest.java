@@ -9,6 +9,7 @@ import cz.zaf.earkvalidator.layers.fls.fls00_09.Rule02;
 import cz.zaf.earkvalidator.layers.fls.fls00_09.Rule03;
 import cz.zaf.earkvalidator.layers.fls.fls00_09.Rule04;
 import cz.zaf.earkvalidator.layers.fls.fls00_09.Rule05;
+import cz.zaf.earkvalidator.layers.fls.fls00_09.Rule06;
 import cz.zaf.earkvalidator.profile.DAAIP2024Profile;
 
 public class FlsTest extends AipValidatorTestBase  {
@@ -31,14 +32,6 @@ public class FlsTest extends AipValidatorTestBase  {
                 new String[] {});
     }	
 
-    @Test
-    void testFls_01_OK03() {
-    	testFlsSipChange("OK3/04ccc520-c5a9-4c9f-a83f-28d91fd37aa7",
-                ValidationStatus.OK,
-                new String[] { Rule01.CODE, Rule02.CODE, Rule04.CODE },
-                new String[] {});
-    }	
-
     /**
      * Změnový balíček s PREMIS.xml obsahujícím událost vzniku
      * kontextuálního popisu (CZDAP-IPM0002), #68
@@ -47,7 +40,7 @@ public class FlsTest extends AipValidatorTestBase  {
     void testFls_04_OK04() {
     	testFlsSipChange("OK4/04ccc520-c5a9-4c9f-a83f-28d91fd37aa7",
                 ValidationStatus.OK,
-                new String[] { Rule01.CODE, Rule02.CODE, Rule04.CODE },
+                new String[] { Rule01.CODE, Rule02.CODE, Rule04.CODE, Rule06.CODE },
                 new String[] {});
     	// vcetne vnorenych kontrol PACKAGE-INFO.xml a PREMIS.xml
     	testFull(PATH_TESTDATA + "/OK4/04ccc520-c5a9-4c9f-a83f-28d91fd37aa7",
@@ -63,14 +56,15 @@ public class FlsTest extends AipValidatorTestBase  {
 
     /**
      * Změnový balíček s PREMIS.xml s nepovoleným typem události (ing).
+     * Chybí tím i událost cre, proto selže i fls06.
      */
     @Test
     void testFls_04_CHYBA01() {
     	String path = PATH_TESTDATA + "/07-KONTROLA SOUBORU/04-CHYBA01/04ccc520-c5a9-4c9f-a83f-28d91fd37aa7";
     	testFlsSipChange("07-KONTROLA SOUBORU/04-CHYBA01/04ccc520-c5a9-4c9f-a83f-28d91fd37aa7",
-                ValidationStatus.OK,
+                ValidationStatus.ERROR,
                 new String[] { Rule01.CODE, Rule02.CODE, Rule04.CODE },
-                new String[] {});
+                new String[] { Rule06.CODE });
     	testAip(path,
     			DAAIP2024Profile.SIP_CHANGE,
     			cz.zaf.premisvalidator.ValidationLayers.OBSAH,
@@ -79,6 +73,58 @@ public class FlsTest extends AipValidatorTestBase  {
     			new String[] { cz.zaf.premisvalidator.layers.obs.obs00_09.Rule02.CODE },
     			PREMIS_PATH);
     	testFull(path, DAAIP2024Profile.SIP_CHANGE, false);
+    }
+
+    /**
+     * Změnový balíček bez PREMIS.xml - vznik kontextuálního popisu
+     * není zdokumentován (CZDAP-IPM0002).
+     */
+    @Test
+    void testFls_06_CHYBA01() {
+    	testFls06Error("06-CHYBA01");
+    }
+
+    /**
+     * Událost cre odkazuje na kontextuální popis jen v roli sou, nikoliv out.
+     */
+    @Test
+    void testFls_06_CHYBA02() {
+    	testFls06Error("06-CHYBA02");
+    }
+
+    /**
+     * Agent v roli imp není software.
+     */
+    @Test
+    void testFls_06_CHYBA03() {
+    	testFls06Error("06-CHYBA03");
+    }
+
+    /**
+     * Událost cre odkazuje na kontextuální popis, ale chybí objekt typu soubor.
+     */
+    @Test
+    void testFls_06_CHYBA04() {
+    	testFls06Error("06-CHYBA04");
+    }
+
+    /**
+     * Výstupem události cre je jiný objekt než kontextuální popis.
+     */
+    @Test
+    void testFls_06_CHYBA05() {
+    	testFls06Error("06-CHYBA05");
+    }
+
+    private void testFls06Error(String dir) {
+    	String path = "07-KONTROLA SOUBORU/" + dir + "/04ccc520-c5a9-4c9f-a83f-28d91fd37aa7";
+    	testFlsSipChange(path,
+                ValidationStatus.ERROR,
+                new String[] { Rule01.CODE, Rule02.CODE, Rule04.CODE },
+                new String[] { Rule06.CODE });
+    	// chyba fls06 se musi projevit v celkovem vysledku
+    	// i kdyz vnorene kontroly PREMIS projdou
+    	testFull(PATH_TESTDATA + "/" + path, DAAIP2024Profile.SIP_CHANGE, false);
     }
 
     @Test

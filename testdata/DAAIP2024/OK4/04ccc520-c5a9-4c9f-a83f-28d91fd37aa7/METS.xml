@@ -29,8 +29,8 @@
         </digiprovMD>
         <digiprovMD ID="uuid-6c1f9e2d-3a4b-4c5d-8e7f-0a1b2c3d4e5f" GROUPID="PRESERVATION" STATUS="CURRENT">
             <mdRef xlink:type="simple" xlink:href="metadata/preservation/PREMIS.xml" MDTYPE="PREMIS" LOCTYPE="URL" MIMETYPE="application/xml" 
-                   SIZE="2466" 
-                   CHECKSUM="1c84588b49e2eabdff5b06c660af539a16e52a4234b6b57f4ee163693fb1f09b6f619c4bdb0aa9dfb16d75095f3d61d27d748b2349d51976c3cc23179fc1eeef" CHECKSUMTYPE="SHA-512" CREATED="2024-10-08T10:41:45+02:00"/>
+                   SIZE="2827" 
+                   CHECKSUM="d8b354b4798bff5af6dc8c7f978aaffa60a3929e203415cc5a62a9a53aea10342b9980d6022c4d676b341eb93d38e4942daf78b87cbbec0ef73ac23c66250289" CHECKSUMTYPE="SHA-512" CREATED="2024-10-08T10:41:45+02:00"/>
         </digiprovMD>
     </amdSec>
     <structMap ID="uuid-23650ffd-46ee-427d-bdee-00a6d378c6b9" TYPE="PHYSICAL" LABEL="CSIP">

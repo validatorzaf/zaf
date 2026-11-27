@@ -1,6 +1,7 @@
 package cz.zaf.earkvalidator.layers.fls.fls00_09;
 
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 
 import cz.zaf.common.exceptions.ZafException;
@@ -45,6 +46,16 @@ public abstract class PremisPrepareRuleBase extends AipRule {
 
 	@Override
 	public void evalImpl() {
+		for (MdRef mdRef : findPremisRefs(ctx)) {
+			preparePremisValidation(mdRef.getHref());
+		}
+	}
+
+	/**
+	 * Vrátí odkazy na soubory PREMIS z administrativních metadat
+	 * divu Metadata fyzické strukturální mapy.
+	 */
+	public static List<MdRef> findPremisRefs(AipValidationContext ctx) {
 		List<StructMapType> structMaps = ctx.getMets().getStructMap();
 		StructMapType physicalStructMap = structMaps.stream()
 				.filter(sm -> EarkConstants.STRUCTMAP_TYPE_PHYSICAL.equals(sm.getTYPE()))
@@ -52,19 +63,18 @@ public abstract class PremisPrepareRuleBase extends AipRule {
 		if (physicalStructMap == null) {
 			throw new ZafException(BaseCode.CHYBI_ELEMENT, "Nenalezen element mets/structMap.", ctx.formatMetsPosition(ctx.getMets()));
 		}
-		List<DivType> divs = physicalStructMap.getDiv().getDiv();
-		for (DivType div : divs) {
-			String label = div.getLabelValue8();
-			if (EarkConstants.STRUCTMAP_LABEL_METADATA.equals(label)) {
-				div.getADMID().forEach(admId -> {
-					MdSecType mdSec = (MdSecType) admId;
-					MdRef mdRef = mdSec.getMdRef();
+		List<MdRef> result = new ArrayList<>();
+		for (DivType div : physicalStructMap.getDiv().getDiv()) {
+			if (EarkConstants.STRUCTMAP_LABEL_METADATA.equals(div.getLabelValue8())) {
+				for (Object admId : div.getADMID()) {
+					MdRef mdRef = ((MdSecType) admId).getMdRef();
 					if (MetsNS.MDTYPE_PREMIS.equals(mdRef.getMDTYPE())) {
-						preparePremisValidation(mdRef.getHref());
+						result.add(mdRef);
 					}
-				});
+				}
 			}
 		}
+		return result;
 	}
 
 	private void preparePremisValidation(String relativePath) {

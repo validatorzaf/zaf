@@ -8,3 +8,8 @@ První verze pravidel
 
 * Upraveno pravidlo <<DAAIP2024_dat02,dat02>> - při chybné struktuře balíčku v kontejneru ZIP je hlášena srozumitelná chyba (dříve neočekávané selhání validace)
 * Balíček s METS dle E-ARK CSIP bez platného atributu PROFILE je nově automaticky rozpoznán jako DA/AIP a chybu hlásí pravidlo <<DAAIP2024_obs05,obs05>> (dříve chyba "Unknown validation profile")
+
+== v3 (připravovaná verze)
+
+* Upraveno pravidlo <<DAAIP2024_fls04,fls04>> - změnový SIP smí kromě PACKAGE-INFO.xml obsahovat další soubory PREMIS (např. PREMIS.xml), které se kontrolují jako metadata (dříve chyba "Nepodporovaný typ PREMIS")
+* Nové pravidlo <<DAAIP2024_fls06,fls06>> - ve změnovém SIP musí být vznik každého kontextuálního archivního popisu zdokumentován událostí v souboru PREMIS (CZDAP-IPM0002)

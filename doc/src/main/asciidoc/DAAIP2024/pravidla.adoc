@@ -667,5 +667,27 @@ Zdroj:: CZDAX-PMD0201, CZDAP-IPF0201
 Popis chyby:: Nepodařilo se připravit kontrolu souborů ve formátu PREMIS.
 Aktivní:: změnový SIP
 
+[[DAAIP2024_fls05]]
+== fls05
+
+[horizontal]
+
+Pravidlo:: Lze zahájit kontroly správnosti souborů ve formátu EAD.
+Kód:: fls05
+Zdroj:: CZDAX-PMD0202
+Popis chyby:: Nepodařilo se připravit kontrolu souborů ve formátu EAD.
+Aktivní:: AIP, metadatový DIP, úplný DIP
+
+[[DAAIP2024_fls06]]
+== fls06
+
+[horizontal]
+
+Pravidlo:: Vznik každého kontextuálního archivního popisu ve změnovém balíčku je zdokumentován událostí v souboru PREMIS.
+Kód:: fls06
+Zdroj:: CZDAP-IPM0002, CZDAX-PMP0303, CZDAX-PMP0304
+Popis chyby:: Vznik kontextuálního archivního popisu není správně zdokumentován.
+Aktivní:: změnový SIP
+
 
 :leveloffset: -1

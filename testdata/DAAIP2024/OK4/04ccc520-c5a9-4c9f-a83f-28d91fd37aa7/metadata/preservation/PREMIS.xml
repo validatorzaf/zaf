@@ -16,6 +16,16 @@
       </fixity>
       <size>6485</size>
       <format>
+        <formatDesignation>
+          <formatName>Extensible Markup Language</formatName>
+          <formatVersion>1.0</formatVersion>
+        </formatDesignation>
+        <formatRegistry>
+          <formatRegistryName>PRONOM</formatRegistryName>
+          <formatRegistryKey>fmt/101</formatRegistryKey>
+        </formatRegistry>
+      </format>
+      <format>
         <formatRegistry>
           <formatRegistryName>MIME</formatRegistryName>
           <formatRegistryKey>application/xml</formatRegistryKey>
