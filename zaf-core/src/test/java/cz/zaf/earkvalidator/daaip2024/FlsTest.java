@@ -13,6 +13,7 @@ import cz.zaf.earkvalidator.profile.DAAIP2024Profile;
 
 public class FlsTest extends AipValidatorTestBase  {
 	static public final String PATH_TESTDATA = "testdata/DAAIP2024";
+	static final String PREMIS_PATH = "metadata/preservation/PREMIS.xml";
 
     @Test
     void testFls_01_OK01() {
@@ -37,6 +38,48 @@ public class FlsTest extends AipValidatorTestBase  {
                 new String[] { Rule01.CODE, Rule02.CODE, Rule04.CODE },
                 new String[] {});
     }	
+
+    /**
+     * Změnový balíček s PREMIS.xml obsahujícím událost vzniku
+     * kontextuálního popisu (CZDAP-IPM0002), #68
+     */
+    @Test
+    void testFls_04_OK04() {
+    	testFlsSipChange("OK4/04ccc520-c5a9-4c9f-a83f-28d91fd37aa7",
+                ValidationStatus.OK,
+                new String[] { Rule01.CODE, Rule02.CODE, Rule04.CODE },
+                new String[] {});
+    	// vcetne vnorenych kontrol PACKAGE-INFO.xml a PREMIS.xml
+    	testFull(PATH_TESTDATA + "/OK4/04ccc520-c5a9-4c9f-a83f-28d91fd37aa7",
+    			DAAIP2024Profile.SIP_CHANGE, true);
+    	testAip(PATH_TESTDATA + "/OK4/04ccc520-c5a9-4c9f-a83f-28d91fd37aa7",
+    			DAAIP2024Profile.SIP_CHANGE,
+    			cz.zaf.premisvalidator.ValidationLayers.OBSAH,
+    			ValidationStatus.OK,
+    			new String[] { cz.zaf.premisvalidator.layers.obs.obs00_09.Rule02.CODE },
+    			new String[] {},
+    			PREMIS_PATH);
+    }
+
+    /**
+     * Změnový balíček s PREMIS.xml s nepovoleným typem události (ing).
+     */
+    @Test
+    void testFls_04_CHYBA01() {
+    	String path = PATH_TESTDATA + "/07-KONTROLA SOUBORU/04-CHYBA01/04ccc520-c5a9-4c9f-a83f-28d91fd37aa7";
+    	testFlsSipChange("07-KONTROLA SOUBORU/04-CHYBA01/04ccc520-c5a9-4c9f-a83f-28d91fd37aa7",
+                ValidationStatus.OK,
+                new String[] { Rule01.CODE, Rule02.CODE, Rule04.CODE },
+                new String[] {});
+    	testAip(path,
+    			DAAIP2024Profile.SIP_CHANGE,
+    			cz.zaf.premisvalidator.ValidationLayers.OBSAH,
+    			ValidationStatus.ERROR,
+    			new String[] {},
+    			new String[] { cz.zaf.premisvalidator.layers.obs.obs00_09.Rule02.CODE },
+    			PREMIS_PATH);
+    	testFull(path, DAAIP2024Profile.SIP_CHANGE, false);
+    }
 
     @Test
     void testFls_01_CHYBA01() {
