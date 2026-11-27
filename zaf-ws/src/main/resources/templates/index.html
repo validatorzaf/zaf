@@ -20,7 +20,8 @@
 		<th:block th:if="${errorMessage != null}">
 			<p class="status chyba" th:text="${errorMessage}"></p>
 		</th:block>
-		<form id="validationForm" method="post" enctype="multipart/form-data" th:action="@{upload}">
+		<form id="validationForm" method="post" enctype="multipart/form-data" th:action="@{upload}"
+			th:attr="data-max-size=${maxUploadSize}">
 			<table class="package-form">
 				<tr>
 					<td>
@@ -86,7 +87,7 @@
 		</form>
 		<!-- Progress of upload and validation, controlled by scripts.js -->
 		<div id="progress" class="progress" hidden aria-live="polite"
-			th:attr="data-msg-uploading=#{progress.uploading},data-msg-validating=#{progress.validating},data-msg-elapsed=#{progress.elapsed},data-msg-error=#{progress.error}">
+			th:attr="data-msg-uploading=#{progress.uploading},data-msg-validating=#{progress.validating},data-msg-elapsed=#{progress.elapsed},data-msg-error=#{progress.error},data-msg-too-large=#{upload.tooLarge(${maxUploadSizeText})},data-msg-rejected=#{progress.rejected}">
 			<div id="progressText" class="progress-text"></div>
 			<div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
 			<div id="progressDetail" class="progress-detail"></div>

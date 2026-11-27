@@ -164,6 +164,18 @@ paths:
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Forbidden'
+        '413':
+          description: Uploaded file exceeds the maximum allowed size
+          headers:
+            X-Correlation-Id:
+              required: true
+              description: Unikátní korelační identifikátor, který protéká celou atomickou byznys operací (procesem) Pro účely trasování všech (REST,WS) požadavků, DB operací, logovaných událostí, chyb, apod. Doporučený formát je UUID.
+              schema:
+                $ref: '#/components/schemas/HeaderCorrelationId'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ContentTooLarge'
       tags:
         - Validation
       requestBody:
@@ -183,6 +195,11 @@ paths:
                 contentType: '*/*'
 components:
   schemas:
+    ContentTooLarge:
+      type: object
+      allOf:
+        - $ref: '#/components/schemas/ProblemDetail'
+      description: Uploaded file exceeds the maximum allowed size
     DataPackageValidationResult:
       type: object
       required:

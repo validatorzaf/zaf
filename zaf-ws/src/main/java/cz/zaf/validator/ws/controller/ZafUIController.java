@@ -1,6 +1,7 @@
 package cz.zaf.validator.ws.controller;
 
 import java.util.Locale;
+import java.util.Map;
 import java.util.UUID;
 
 import org.slf4j.Logger;
@@ -27,6 +28,7 @@ import cz.zaf.api.rest.model.ValidationType;
 import cz.zaf.common.ZafInfo;
 import cz.zaf.schema.validace_v1.Validace;
 import cz.zaf.schema.validation_v2.Validation;
+import cz.zaf.validator.ws.config.UploadLimit;
 import cz.zaf.validator.ws.service.ValidationService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -50,10 +52,26 @@ public class ZafUIController {
 	@Autowired
 	private LocaleResolver localeResolver;
 
+	@Autowired
+	private UploadLimit uploadLimit;
+
+	/**
+	 * Add attributes required by the upload form (template index)
+	 *
+	 * @param model model of the view
+	 * @param uploadLimit limit of the uploaded file
+	 */
+	static void addFormAttributes(Map<String, Object> model, UploadLimit uploadLimit) {
+		model.put("appVersion", ZafInfo.getAppVersion());
+		// -1 if size is not limited
+		model.put("maxUploadSize", uploadLimit.getMaxBytes());
+		model.put("maxUploadSizeText", uploadLimit.getMaxFormatted());
+	}
+
 	@GetMapping("/")
 	public String showUploadForm(Model model) {
 		if(uiEnabled) {
-			model.addAttribute("appVersion", ZafInfo.getAppVersion());
+			addFormAttributes(model.asMap(), uploadLimit);
 			return "index";
 		} else {
             // This ensures nothing is served for the root path.
@@ -75,11 +93,8 @@ public class ZafUIController {
 		if(!uiEnabled) {
 			throw new ResponseStatusException(HttpStatus.NOT_FOUND, "ZAF UI is disabled.");
 		}
-		model.addAttribute("appVersion", ZafInfo.getAppVersion());
+		addFormAttributes(model.asMap(), uploadLimit);
 		try {
-			// Convert file to byte array
-			byte[] fileBytes = file.getBytes();
-			
 			boolean batch = (batchMode!=null && batchMode);
 			ValidationType validationType = null;
 			if(paramValidationType!=null&&!"AUTO".equals(paramValidationType)) {
