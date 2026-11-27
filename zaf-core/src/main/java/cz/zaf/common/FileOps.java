@@ -8,6 +8,7 @@ import java.nio.file.Path;
 import java.nio.file.SimpleFileVisitor;
 import java.nio.file.attribute.BasicFileAttributes;
 import java.util.List;
+import java.util.Locale;
 import java.util.function.Function;
 
 import org.apache.commons.collections4.CollectionUtils;
@@ -201,7 +202,8 @@ public class FileOps {
 
 	/**
 	 * Parse size from string format (B KB, MB, GB, TB)
-	 * 
+	 *
+	 * Units are case insensitive and can be separated by spaces.
 	 * If size is not parsable, returns 0
 	 *
 	 * @param maxSizeStr
@@ -214,8 +216,8 @@ public class FileOps {
 		try {
 			long value = Long.parseLong(maxSizeStr.replaceAll("[^0-9]", ""));
 			
-			// parse units in suffix
-			String units = maxSizeStr.replaceAll("[0-9]", "");
+			// parse units in suffix (e.g. "10GB", "10 GB", "10gb")
+			String units = maxSizeStr.replaceAll("[0-9]", "").trim().toUpperCase(Locale.ROOT);
 			if ("B".equals(units)||StringUtils.isBlank(units)) {
 				return value;
 			}

@@ -34,5 +34,11 @@ public class FileOpsTest {
 		assertEquals(10 * MB, FileOps.parseSize("10MB"));
 		assertEquals(10 * GB, FileOps.parseSize("10GB"));
 		assertEquals(2 * TB, FileOps.parseSize("2TB"));
+		// units with spaces and lower case
+		assertEquals(20 * GB, FileOps.parseSize("20 GB"));
+		assertEquals(20 * GB, FileOps.parseSize("20gb"));
+		assertEquals(5 * MB, FileOps.parseSize(" 5 Mb "));
+		// unknown units
+		assertEquals(0, FileOps.parseSize("5 XB"));
 	}
 }
