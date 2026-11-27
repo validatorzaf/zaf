@@ -353,6 +353,17 @@ i za reverzní proxy s prefixem cesty.
 
 *spring.servlet.multipart.max-file-size*, *spring.servlet.multipart.max-request-size*::
   Maximální velikost nahrávaného souboru (standardní parametry Spring Boot).
+  Výchozí hodnota je `10GB`, shodně s výchozím limitem velikosti balíčku
+  dle pravidla dat06. Hodnotu lze snížit i zvýšit.
+  Je-li před službou reverzní proxy, musí odpovídající
+  velikost požadavku povolovat i ona (např. pro nginx `client_max_body_size`,
+  jehož výchozí hodnota je 1 MB).
+
+*spring.servlet.multipart.location*::
+  Adresář pro dočasné uložení nahrávaného souboru (standardní parametr Spring Boot).
+  Výchozí je systémový dočasný adresář. Na disku je potřeba počítat až
+  s trojnásobkem velikosti balíčku (dočasný soubor, kopie v pracovním adresáři
+  a rozbalený obsah).
 
 Příklad konfigurace (`zaf-ws.yml`):
 
@@ -361,8 +372,8 @@ Příklad konfigurace (`zaf-ws.yml`):
 spring:
   servlet:
     multipart:
-      max-file-size: 100MB
-      max-request-size: 100MB
+      max-file-size: 2GB
+      max-request-size: 2GB
 
 zaf:
   workdir:
