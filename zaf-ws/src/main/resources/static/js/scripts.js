@@ -118,11 +118,17 @@ document.addEventListener('DOMContentLoaded', () => {
   let running = false;
   let timer = null;
 
+  // maximal size of uploaded file, 0 or negative if not limited
+  const maxSize = parseInt(form.dataset.maxSize, 10) || 0;
+
   function formatSize(bytes) {
     if (bytes < 1024 * 1024) {
       return (bytes / 1024).toFixed(1) + ' KB';
     }
-    return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+    if (bytes < 1024 * 1024 * 1024) {
+      return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+    }
+    return (bytes / (1024 * 1024 * 1024)).toFixed(1) + ' GB';
   }
 
   function formatTime(seconds) {
@@ -163,14 +169,26 @@ document.addEventListener('DOMContentLoaded', () => {
     timer = setInterval(updateElapsed, 1000);
   }
 
-  function showError(detail) {
+  function showError(detail, text) {
     stopTimer();
     running = false;
+    progress.hidden = false;
     progress.classList.remove('progress-indeterminate');
     progress.classList.add('progress-error');
-    progressText.textContent = msg.msgError;
+    progressBar.style.width = '';
+    progressText.textContent = text || msg.msgError;
     progressDetail.textContent = detail;
     setFormDisabled(false);
+  }
+
+  // display returned page (result or form with error message)
+  function showPage(html) {
+    stopTimer();
+    running = false;
+    document.open();
+    document.write(html);
+    document.close();
+    window.scrollTo(0, 0);
   }
 
   // warn user that leaving the page cancels the validation
@@ -191,6 +209,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const fileName = file ? file.name : '';
     const fileSize = file ? file.size : 0;
 
+    // file over the limit would be rejected by the server after the whole upload
+    if (maxSize > 0 && fileSize > maxSize) {
+      showError(fileName + ': ' + formatSize(fileSize), msg.msgTooLarge);
+      return;
+    }
+
     running = true;
     setFormDisabled(true);
     progress.hidden = false;
@@ -208,13 +232,15 @@ document.addEventListener('DOMContentLoaded', () => {
     xhr.upload.addEventListener('load', showValidating);
     xhr.addEventListener('load', () => {
       if (xhr.status >= 200 && xhr.status < 300) {
-        stopTimer();
-        running = false;
-        // display returned page (result or form with error message)
-        document.open();
-        document.write(xhr.responseText);
-        document.close();
-        window.scrollTo(0, 0);
+        showPage(xhr.responseText);
+      } else if (xhr.status === 413) {
+        // form with error message from this application,
+        // otherwise rejected by other component (e.g. reverse proxy)
+        if (xhr.responseText && xhr.responseText.indexOf('id="validationForm"') >= 0) {
+          showPage(xhr.responseText);
+        } else {
+          showError('HTTP 413', msg.msgRejected);
+        }
       } else {
         showError('HTTP ' + xhr.status + (xhr.statusText ? ' ' + xhr.statusText : ''));
       }

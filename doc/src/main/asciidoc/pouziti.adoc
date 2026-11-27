@@ -314,13 +314,19 @@ Popis rozhraní je uveden ve formátu OpenAPI (soubor `zaf-api.yaml`). Validace 
 * `GET /validation/status/{validationRequestId}` - stav zpracování požadavku
 * `GET /validation/result/{validationRequestId}` - výsledek validace
 
+Pokud předaný soubor překročí maximální povolenou velikost
+(viz <<pouziti_ws_parametry>>), vrací služba odpověď `413 Content Too Large`
+s popisem chyby ve formátu `application/problem+json` (RFC 9457)
+včetně informace o povoleném limitu.
+
 [[pouziti_ws_ui]]
 === Webové rozhraní
 
 Při zapnutí parametrem `zaf.ui.enabled` je na adrese `/` dostupné webové rozhraní
 pro nahrání balíčku. Rozhraní zobrazuje průběh nahrávání a validace a umožňuje
 stažení výsledku validace. Odkazy jsou relativní, služba proto může být provozována
-i za reverzní proxy s prefixem cesty.
+i za reverzní proxy s prefixem cesty. Velikost vybraného souboru je ověřena před
+zahájením nahrávání, soubor překračující povolený limit se na server vůbec neodesílá.
 
 [[pouziti_ws_parametry]]
 === Konfigurační parametry
@@ -358,6 +364,13 @@ i za reverzní proxy s prefixem cesty.
   Je-li před službou reverzní proxy, musí odpovídající
   velikost požadavku povolovat i ona (např. pro nginx `client_max_body_size`,
   jehož výchozí hodnota je 1 MB).
+
+*server.tomcat.max-swallow-size*::
+  Množství dat odmítnutého požadavku, které server načte a zahodí (standardní
+  parametr Spring Boot). Výchozí hodnota je `-1` (bez omezení), aby klient po
+  překročení limitu velikosti souboru vždy obdržel odpověď s chybou 413.
+  Při nižší hodnotě server spojení předčasně ukončí a klient obdrží pouze
+  obecnou chybu komunikace.
 
 *spring.servlet.multipart.location*::
   Adresář pro dočasné uložení nahrávaného souboru (standardní parametr Spring Boot).

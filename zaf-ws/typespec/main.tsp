@@ -398,6 +398,13 @@ model NotFound extends ProblemDetail {
   @statusCode statusCode: 404;
 }
 
+/**
+ * Uploaded file exceeds the maximum allowed size
+ */
+model ContentTooLarge extends ProblemDetail {
+  @statusCode statusCode: 413;
+}
+
 @route("/validation")
 @tag("Validation")
 interface Validations {
@@ -411,7 +418,7 @@ interface Validations {
     @header(#{name: "X-Correlation-Id"}) xCorrelationId?: HeaderCorrelationId,
     @header contentType: "multipart/form-data", 
     @multipartBody body: ValidationRequest )
-  : ReceivedValidationRequest | Unauthotized | Forbidden;
+  : ReceivedValidationRequest | Unauthotized | Forbidden | ContentTooLarge;
 
   /**
    * Zjištění stavu validačního požadavku
