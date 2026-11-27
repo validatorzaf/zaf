@@ -69,7 +69,10 @@ public class BaseValidator<T extends ValidationLayerContext> {
 
                 listeners.forEach(l -> l.layerValidationFinished(context, vl));
 
-                if (validationResult.isFailed()) {
+                // stav prave provedene kontroly
+                // (vysledek muze obsahovat i chyby z predchozich validaci,
+                //  napr. u vnorenych kontrol souboru)
+                if (vlr.getValidationStatus() != ValidationStatus.OK) {
                     // return as non executed
                     return;
                 }                

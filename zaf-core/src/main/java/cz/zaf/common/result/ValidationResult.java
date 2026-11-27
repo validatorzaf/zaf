@@ -45,6 +45,15 @@ public interface ValidationResult {
             return false;
         }
 
+        // chyba v libovolne kontrole
+        // (vnorene kontroly souboru se spousti az po kontrolach balicku,
+        //  posledni kontrola tak nemusi byt ta, ktera selhala)
+        for (ValidationLayerResult kontrola : kontroly) {
+            if (kontrola.getValidationStatus() == ValidationStatus.ERROR) {
+                return true;
+            }
+        }
+
         // dle stavu posledni kontroly se rozhodneme
         ValidationLayerResult posledniKontrola = kontroly.get(kontroly.size() - 1);
         ValidationStatus stav = posledniKontrola.getValidationStatus();
