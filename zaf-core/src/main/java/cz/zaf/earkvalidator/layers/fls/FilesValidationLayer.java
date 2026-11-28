@@ -28,6 +28,7 @@ public class FilesValidationLayer extends BaseValidationLayer<AipValidationConte
 			Rule01.class,
 			Rule02.class,
 			Rule04.class,
+			Rule05.class,
 			Rule06.class
 			);
 

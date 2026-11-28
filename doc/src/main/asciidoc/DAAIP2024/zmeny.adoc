@@ -13,3 +13,4 @@ První verze pravidel
 
 * Upraveno pravidlo <<DAAIP2024_fls04,fls04>> - změnový SIP smí kromě PACKAGE-INFO.xml obsahovat další soubory PREMIS (např. PREMIS.xml), které se kontrolují jako metadata (dříve chyba "Nepodporovaný typ PREMIS")
 * Nové pravidlo <<DAAIP2024_fls06,fls06>> - ve změnovém SIP musí být vznik každého kontextuálního archivního popisu zdokumentován událostí v souboru PREMIS (CZDAP-IPM0002)
+* Upraveno pravidlo <<DAAIP2024_fls05,fls05>> - kontextuální archivní popis (dmdSec s GROUPID="CONTEXTUAL") se kontroluje profilem kontextuálního popisu (dříve profilem inherentního popisu, např. archdesc musí mít level="fonds"); pravidlo se nově uplatní i ve změnovém SIP, kde se EAD-CONTEXT.xml dříve nekontroloval

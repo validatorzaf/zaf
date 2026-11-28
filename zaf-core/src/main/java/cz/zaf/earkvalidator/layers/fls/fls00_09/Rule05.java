@@ -6,23 +6,24 @@ import java.util.List;
 import cz.zaf.common.exceptions.ZafException;
 import cz.zaf.common.exceptions.codes.BaseCode;
 import cz.zaf.eadvalidator.ap2023.EadLoader;
-import cz.zaf.eadvalidator.ap2023.EadValidationContext;
 import cz.zaf.eadvalidator.ap2023.ValidatorEadInner;
 import cz.zaf.eadvalidator.ap2023.profile.AP2023Profile;
 import cz.zaf.earkvalidator.AipRule;
 import cz.zaf.earkvalidator.AipValidationContext;
 import cz.zaf.earkvalidator.eark.EarkConstants;
-import cz.zaf.premisvalidator.PremisValidationContext;
-import cz.zaf.premisvalidator.RepresentationInfo;
-import cz.zaf.premisvalidator.ValidatorPremisInner;
-import cz.zaf.premisvalidator.profile.PremisProfile;
+import cz.zaf.earkvalidator.eark.EarkCz;
 import cz.zaf.schema.mets_1_12_1.DivType;
 import cz.zaf.schema.mets_1_12_1.MdSecType;
 import cz.zaf.schema.mets_1_12_1.MdSecType.MdRef;
-import cz.zaf.schema.mets_1_12_1.MetsType.FileSec.FileGrp;
 import cz.zaf.schema.mets_1_12_1.StructMapType;
 import cz.zaf.schemas.mets.MetsNS;
 
+/**
+ * Příprava kontroly souborů EAD.
+ *
+ * Profil kontroly se určí podle dmdSec/@GROUPID:
+ * INHERENT - inherentní popis, CONTEXTUAL - kontextuální archivní popis.
+ */
 public class Rule05 extends AipRule {
 	public static final String CODE = "fls05";
 	public static final String RULE_TEXT = "Lze zahájit kontroly správnosti souborů ve formátu EAD.";
@@ -32,10 +33,9 @@ public class Rule05 extends AipRule {
 	public Rule05() {
 		super(CODE, RULE_TEXT, RULE_ERROR, RULE_SOURCE);
 	}
-	
+
 	@Override
 	public void evalImpl() {
-		// get administration metadata based on PREMIS
 		List<StructMapType> structMaps = ctx.getMets().getStructMap();
 		StructMapType physicalStructMap = structMaps.stream().filter(sm -> EarkConstants.STRUCTMAP_TYPE_PHYSICAL.equals(sm.getTYPE())).findFirst().orElse(null);
 		if(physicalStructMap==null) {
@@ -45,45 +45,35 @@ public class Rule05 extends AipRule {
 		for(DivType div: divs) {
 			String label = div.getLabelValue8();
 			if(EarkConstants.STRUCTMAP_LABEL_METADATA.equals(label)) {
-				div.getDMDID().forEach(dmdId -> {
+				for(Object dmdId: div.getDMDID()) {
 					MdSecType mdSec = (MdSecType) dmdId;
 					MdRef mdRef = mdSec.getMdRef();
 					if(MetsNS.MDTYPE_EAD.equals(mdRef.getMDTYPE())) {
-						prepareEadValidation(mdRef.getHref());
+						prepareEadValidation(mdRef.getHref(), getProfile(mdSec));
 					}
-				});
+				}
 			}
 		}
 	}
 
-	private void prepareEadValidation(String relativePath) {
+	private AP2023Profile getProfile(MdSecType mdSec) {
+		String groupId = mdSec.getGROUPID();
+		if(EarkCz.GROUPID_INHERENT.equals(groupId)) {
+			return AP2023Profile.EARK_INHERENT_DESC;
+		}
+		if(EarkCz.GROUPID_CONTEXTUAL.equals(groupId)) {
+			return AP2023Profile.EARK_CONTEXTUAL_DESC;
+		}
+		// hodnotu GROUPID kontroluje obs14
+		throw new ZafException(BaseCode.CHYBNA_HODNOTA_ATRIBUTU, "Nelze určit typ popisu, mets/dmdSec/@GROUPID: "+groupId+".", ctx.formatMetsPosition(mdSec));
+	}
+
+	private void prepareEadValidation(String relativePath, AP2023Profile profile) {
 		Path aipPath = ctx.getLoader().getAipPath();
 		Path eadPath = aipPath.resolve(relativePath);
-		
-		// boolean isPackageInfo = relativePath.equals	("metadata/preservation/PACKAGE-INFO.xml");
-		// TODO: distinguish between inherent and contextual EAD
-				
+
 		EadLoader eadLoader = new EadLoader(eadPath, ctx.getValidationResult());
-		
-		// EadValidationContext eadCtx = new EadValidationContext(eadLoader, null);
-		// context will be deleted after finishing this rule
-		/*
-		final var localCtx = ctx;
-		ctx.setRepresentationReader(repId -> {
-			var fileSec = localCtx.getMets().getFileSec();
-			if(fileSec!=null) {	
-				for (FileGrp grp : fileSec.getFileGrp()) {
-					if (grp.getID().equals(repId)) {
-						if (grp.getUSE().startsWith(EarkConstants.USE_REPRESENTATIONS)) {
-							String name = grp.getUSE().substring(EarkConstants.USE_REPRESENTATIONS.length());
-							return new RepresentationInfo(repId, name, grp);
-						}
-					}
-				}
-			}
-			return null;
-		})*/;
-		ValidatorEadInner<AipValidationContext> vpi = new ValidatorEadInner<>(relativePath, eadLoader, AP2023Profile.EARK_INHERENT_DESC); //TODO: add profile, profile);
+		ValidatorEadInner<AipValidationContext> vpi = new ValidatorEadInner<>(relativePath, eadLoader, profile);
 		this.ctx.addInnerFileValidation(vpi, relativePath);
 	}
 

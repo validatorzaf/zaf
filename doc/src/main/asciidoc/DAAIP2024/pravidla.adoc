@@ -676,7 +676,7 @@ Pravidlo:: Lze zahájit kontroly správnosti souborů ve formátu EAD.
 Kód:: fls05
 Zdroj:: CZDAX-PMD0202
 Popis chyby:: Nepodařilo se připravit kontrolu souborů ve formátu EAD.
-Aktivní:: AIP, metadatový DIP, úplný DIP
+Aktivní:: AIP, metadatový DIP, úplný DIP, změnový SIP
 
 [[DAAIP2024_fls06]]
 == fls06

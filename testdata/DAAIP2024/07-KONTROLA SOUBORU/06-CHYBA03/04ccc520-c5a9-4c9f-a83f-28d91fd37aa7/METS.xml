@@ -19,7 +19,7 @@
         </agent>
     </metsHdr>
     <dmdSec ID="uuid-d309181f-4c0c-4b9f-9106-6dd0dcfbea66" GROUPID="CONTEXTUAL" CREATED="2024-10-08T10:41:45+02:00" STATUS="CURRENT">
-        <mdRef xlink:type="simple" xlink:href="metadata/descriptive/EAD-CONTEXT.xml" MDTYPE="EAD" LOCTYPE="URL" MIMETYPE="application/xml" SIZE="6485" CHECKSUM="1d6b29a9e1dfec734be61b05c3f5349e142f5ab03785fd68f3f8d45015830d78279e2caef79bc77802728b54323eba90ab271a0e7c32f2e7000f0f1a43fa82d" CHECKSUMTYPE="SHA-512" CREATED="2024-10-08T10:41:45+02:00"/>
+        <mdRef xlink:type="simple" xlink:href="metadata/descriptive/EAD-CONTEXT.xml" MDTYPE="EAD" LOCTYPE="URL" MIMETYPE="application/xml" SIZE="6221" CHECKSUM="8e6c559aa94a9d0dfecc6c33e2f59069564e11a67c518ce04e911e7281baf3b54e4dff6226f763b3a799a495c77ce825fa51be5e729e19ab60e3c233765cd5a4" CHECKSUMTYPE="SHA-512" CREATED="2024-10-08T10:41:45+02:00"/>
     </dmdSec>
     <amdSec>
         <digiprovMD ID="uuid-072714bb-17a2-4aca-a83e-6c7d547f955e" GROUPID="PRESERVATION" STATUS="CURRENT">
@@ -29,8 +29,8 @@
         </digiprovMD>
         <digiprovMD ID="uuid-6c1f9e2d-3a4b-4c5d-8e7f-0a1b2c3d4e5f" GROUPID="PRESERVATION" STATUS="CURRENT">
             <mdRef xlink:type="simple" xlink:href="metadata/preservation/PREMIS.xml" MDTYPE="PREMIS" LOCTYPE="URL" MIMETYPE="application/xml" 
-                   SIZE="2827" 
-                   CHECKSUM="418ada636b5e2b12b6881f7cb78618872fdf9f3055aa4f80dd42f38e3aa5bce9d84c3be4430422b8d822f207fd5719a9e08f01fc4802c80288c3e1cfbdc7c1e1" CHECKSUMTYPE="SHA-512" CREATED="2024-10-08T10:41:45+02:00"/>
+                   SIZE="2828" 
+                   CHECKSUM="29a9121472d8beb8b920ce74f0be058128457ee628ba2c704992d844435fe5c292b9441c248dd9c0dec6c755316320a3dbe7593af2a06147878c28fd7097b656" CHECKSUMTYPE="SHA-512" CREATED="2024-10-08T10:41:45+02:00"/>
         </digiprovMD>
     </amdSec>
     <structMap ID="uuid-23650ffd-46ee-427d-bdee-00a6d378c6b9" TYPE="PHYSICAL" LABEL="CSIP">

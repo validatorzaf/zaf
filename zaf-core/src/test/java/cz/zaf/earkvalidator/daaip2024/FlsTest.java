@@ -15,6 +15,7 @@ import cz.zaf.earkvalidator.profile.DAAIP2024Profile;
 public class FlsTest extends AipValidatorTestBase  {
 	static public final String PATH_TESTDATA = "testdata/DAAIP2024";
 	static final String PREMIS_PATH = "metadata/preservation/PREMIS.xml";
+	static final String EAD_CONTEXT_PATH = "metadata/descriptive/EAD-CONTEXT.xml";
 
     @Test
     void testFls_01_OK01() {
@@ -40,9 +41,9 @@ public class FlsTest extends AipValidatorTestBase  {
     void testFls_04_OK04() {
     	testFlsSipChange("OK4/04ccc520-c5a9-4c9f-a83f-28d91fd37aa7",
                 ValidationStatus.OK,
-                new String[] { Rule01.CODE, Rule02.CODE, Rule04.CODE, Rule06.CODE },
+                new String[] { Rule01.CODE, Rule02.CODE, Rule04.CODE, Rule05.CODE, Rule06.CODE },
                 new String[] {});
-    	// vcetne vnorenych kontrol PACKAGE-INFO.xml a PREMIS.xml
+    	// vcetne vnorenych kontrol PACKAGE-INFO.xml, PREMIS.xml a EAD-CONTEXT.xml
     	testFull(PATH_TESTDATA + "/OK4/04ccc520-c5a9-4c9f-a83f-28d91fd37aa7",
     			DAAIP2024Profile.SIP_CHANGE, true);
     	testAip(PATH_TESTDATA + "/OK4/04ccc520-c5a9-4c9f-a83f-28d91fd37aa7",
@@ -52,6 +53,66 @@ public class FlsTest extends AipValidatorTestBase  {
     			new String[] { cz.zaf.premisvalidator.layers.obs.obs00_09.Rule02.CODE },
     			new String[] {},
     			PREMIS_PATH);
+    	testEadContext(PATH_TESTDATA + "/OK4/04ccc520-c5a9-4c9f-a83f-28d91fd37aa7",
+    			DAAIP2024Profile.SIP_CHANGE, ValidationStatus.OK);
+    }
+
+    /**
+     * AIP s kontextuálním archivním popisem, kontrola profilem
+     * kontextuálního popisu (#69).
+     */
+    @Test
+    void testFls_05_OK05() {
+    	String path = PATH_TESTDATA + "/OK5/8b58672e-7893-45c3-ab37-2b133389329d";
+    	testFls("OK5/8b58672e-7893-45c3-ab37-2b133389329d",
+                ValidationStatus.OK,
+                new String[] { Rule01.CODE, Rule02.CODE, Rule03.CODE, Rule05.CODE },
+                new String[] {});
+    	testFull(path, DAAIP2024Profile.AIP, true);
+    	testEadContext(path, DAAIP2024Profile.AIP, ValidationStatus.OK);
+    }
+
+    /**
+     * Změnový balíček s kontextuálním popisem s archdesc/@level="otherlevel" (balicek).
+     * Inherentní popis to připouští (obs35a), kontextuální ne (obs35).
+     */
+    @Test
+    void testFls_05_CHYBA01() {
+    	String path = PATH_TESTDATA + "/07-KONTROLA SOUBORU/05-CHYBA01/04ccc520-c5a9-4c9f-a83f-28d91fd37aa7";
+    	testFlsSipChange("07-KONTROLA SOUBORU/05-CHYBA01/04ccc520-c5a9-4c9f-a83f-28d91fd37aa7",
+                ValidationStatus.OK,
+                new String[] { Rule01.CODE, Rule02.CODE, Rule04.CODE, Rule05.CODE, Rule06.CODE },
+                new String[] {});
+    	testEadContext(path, DAAIP2024Profile.SIP_CHANGE, ValidationStatus.ERROR);
+    	testFull(path, DAAIP2024Profile.SIP_CHANGE, false);
+    }
+
+    /**
+     * AIP s kontextuálním popisem s archdesc/@level="otherlevel" (balicek).
+     */
+    @Test
+    void testFls_05_CHYBA02() {
+    	String path = PATH_TESTDATA + "/07-KONTROLA SOUBORU/05-CHYBA02/8b58672e-7893-45c3-ab37-2b133389329d";
+    	testFls("07-KONTROLA SOUBORU/05-CHYBA02/8b58672e-7893-45c3-ab37-2b133389329d",
+                ValidationStatus.OK,
+                new String[] { Rule01.CODE, Rule02.CODE, Rule03.CODE, Rule05.CODE },
+                new String[] {});
+    	testEadContext(path, DAAIP2024Profile.AIP, ValidationStatus.ERROR);
+    	testFull(path, DAAIP2024Profile.AIP, false);
+    }
+
+    /**
+     * Kontrola obsahu EAD-CONTEXT.xml ve vnořené kontrole EAD.
+     * Pravidlo obs35 je jen v profilu kontextuálního popisu.
+     */
+    private void testEadContext(String path, DAAIP2024Profile profile, ValidationStatus status) {
+    	String rule = cz.zaf.eadvalidator.ap2023.layers.obs.obs30_39.Rule35.CODE;
+    	testAip(path, profile,
+    			cz.zaf.eadvalidator.ap2023.ValidationLayers.OBSAH,
+    			status,
+    			status == ValidationStatus.OK ? new String[] { rule } : new String[] {},
+    			status == ValidationStatus.OK ? new String[] {} : new String[] { rule },
+    			EAD_CONTEXT_PATH);
     }
 
     /**
@@ -63,7 +124,7 @@ public class FlsTest extends AipValidatorTestBase  {
     	String path = PATH_TESTDATA + "/07-KONTROLA SOUBORU/04-CHYBA01/04ccc520-c5a9-4c9f-a83f-28d91fd37aa7";
     	testFlsSipChange("07-KONTROLA SOUBORU/04-CHYBA01/04ccc520-c5a9-4c9f-a83f-28d91fd37aa7",
                 ValidationStatus.ERROR,
-                new String[] { Rule01.CODE, Rule02.CODE, Rule04.CODE },
+                new String[] { Rule01.CODE, Rule02.CODE, Rule04.CODE, Rule05.CODE },
                 new String[] { Rule06.CODE });
     	testAip(path,
     			DAAIP2024Profile.SIP_CHANGE,
@@ -120,7 +181,7 @@ public class FlsTest extends AipValidatorTestBase  {
     	String path = "07-KONTROLA SOUBORU/" + dir + "/04ccc520-c5a9-4c9f-a83f-28d91fd37aa7";
     	testFlsSipChange(path,
                 ValidationStatus.ERROR,
-                new String[] { Rule01.CODE, Rule02.CODE, Rule04.CODE },
+                new String[] { Rule01.CODE, Rule02.CODE, Rule04.CODE, Rule05.CODE },
                 new String[] { Rule06.CODE });
     	// chyba fls06 se musi projevit v celkovem vysledku
     	// i kdyz vnorene kontroly PREMIS projdou
