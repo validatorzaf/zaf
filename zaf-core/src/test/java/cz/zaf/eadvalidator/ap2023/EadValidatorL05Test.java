@@ -1337,6 +1337,17 @@ public class EadValidatorL05Test extends EadValidatorTestBase {
                 new String[]{Rule56.CODE});
     }
 
+    @Test
+    void testObs_56_OK01() {
+        // všechny typy jiných datací dle profilu, vč. DISPATCH, DELIVERY, PROCESSING, CLOSING (únor 2025)
+        String[] okRules = Arrays.copyOf(OBS57_OK_RULES, OBS57_OK_RULES.length + 1);
+        okRules[OBS57_OK_RULES.length] = Rule57.CODE;
+        testInherent("05-KONTROLA OBSAHU/056_OK1.xml",
+                ValidationStatus.OK,
+                okRules,
+                new String[]{});
+    }
+
     static final String[] OBS57_OK_RULES = {
             Rule01.CODE, Rule03.CODE, Rule04.CODE, Rule04a.CODE, Rule14.CODE, Rule16.CODE, Rule18.CODE, Rule19.CODE,
             Rule20.CODE, Rule21.CODE, Rule22.CODE, Rule24a.CODE, Rule25.CODE,

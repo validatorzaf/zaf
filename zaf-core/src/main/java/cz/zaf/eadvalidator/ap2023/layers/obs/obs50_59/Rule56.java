@@ -36,14 +36,20 @@ public class Rule56 extends EadRule {
             + " LEGALLY_EFFECTIVE_FROM"
             + " VALID_FROM"
             + " LEGALLY_EFFECTIVE_TO"
-            + " VALID_TO";
+            + " VALID_TO"
+            + " DISPATCH"
+            + " DELIVERY"
+            + " PROCESSING"
+            + " CLOSING";
 
     static final public String RULE_ERROR = "Atribut \"localtype\" některého elementu <daterange> v elementu <unitdatestructured> má atribut \"localtype\", který obsahuje nepovolenou hodnotu.";
     static final public String RULE_SOURCE = "Část 5.8 a 6.1 profilu EAD3 MV ČR";
 
     static final List<String> validValues = Arrays.asList(
             "CONTENT", "DECLARED", "ORIGIN", "COPY", "SEALING", "ACT_PUBLISHING", "INSERT", "MOLD_CREATION", "USAGE", "PUBLISHING",
-            "MAP_UPDATE", "CAPTURING", "RECORDING", "AWARDING", "AWARD_CER", "WITHDRAWAL", "LEGALLY_EFFECTIVE_FROM", "VALID_FROM", "LEGALLY_EFFECTIVE_TO", "VALID_TO"
+            "MAP_UPDATE", "CAPTURING", "RECORDING", "AWARDING", "AWARD_CER", "WITHDRAWAL", "LEGALLY_EFFECTIVE_FROM", "VALID_FROM", "LEGALLY_EFFECTIVE_TO", "VALID_TO",
+            // profil EAD3, únor 2025: datace odeslání, doručení, vyřízení, uzavření
+            "DISPATCH", "DELIVERY", "PROCESSING", "CLOSING"
     );
 
     public Rule56() {

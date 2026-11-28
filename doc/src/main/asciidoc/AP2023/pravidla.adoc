@@ -646,7 +646,7 @@ Aktivní:: archivní pomůcka, archivní popis, inherentní popis v balíčku, k
 
 [horizontal]
 
-Pravidlo:: Hodnota atributu "localtype" elementu <daterange>, který je obsažený v elementu <unitdatestructured> odpovídá některé z následujících hodnot:  CONTENT DECLARED ORIGIN COPY SEALING ACT_PUBLISHING INSERT MOLD_CREATION USAGE PUBLISHING MAP_UPDATE CAPTURING RECORDING AWARDING AWARD_CER WITHDRAWAL LEGALLY_EFFECTIVE_FROM VALID_FROM LEGALLY_EFFECTIVE_TO VALID_TO
+Pravidlo:: Hodnota atributu "localtype" elementu <daterange>, který je obsažený v elementu <unitdatestructured> odpovídá některé z následujících hodnot:  CONTENT DECLARED ORIGIN COPY SEALING ACT_PUBLISHING INSERT MOLD_CREATION USAGE PUBLISHING MAP_UPDATE CAPTURING RECORDING AWARDING AWARD_CER WITHDRAWAL LEGALLY_EFFECTIVE_FROM VALID_FROM LEGALLY_EFFECTIVE_TO VALID_TO DISPATCH DELIVERY PROCESSING CLOSING
 Kód:: obs56
 Zdroj:: Část 5.8 a 6.1 profilu EAD3 MV ČR
 Popis chyby:: Atribut "localtype" některého elementu <daterange> v elementu <unitdatestructured> má atribut "localtype", který obsahuje nepovolenou hodnotu.
