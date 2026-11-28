@@ -20,7 +20,7 @@ public class Pravidlo63a extends K06PravidloBase {
     public Pravidlo63a() {
         super(OBS63A,
                 "Pokud je základní entitou dokument (nsesss:Dokument), potom v hierarchii dětských elementů nsesss:EvidencniUdaje, nsesss:Vyrizeni je hodnota roku v elementu nsesss:Datum nižší než aktuální rok.",
-                "Chybí odůvodnění vyřízení jiným způsobem.",
+                "Rok vyřízení dokumentu není nižší než aktuální rok.",
                 "§ 15 odst. 3 vyhlášky č. 259/2012 Sb.");
     }
 
@@ -40,7 +40,7 @@ public class Pravidlo63a extends K06PravidloBase {
                     } else {
                         String datumStr = elDatum.getTextContent();
                         if (!jeNizsiNez(elDatum, datumStr, aktualniRok)) {
-                            nastavChybu(BaseCode.CHYBNA_HODNOTA_ELEMENTU, "Element <nsesss:Datum> obsahuje datum vyšší než aktuální rok.", getMistoChyby(elDatum), getEntityId(elZaklEntita));
+                            nastavChybu(BaseCode.CHYBNA_HODNOTA_ELEMENTU, "Element <nsesss:Datum> obsahuje datum, jehož rok není nižší než aktuální rok: " + datumStr + ".", getMistoChyby(elDatum), getEntityId(elZaklEntita));
                         }
                     }
                 }
@@ -58,7 +58,7 @@ public class Pravidlo63a extends K06PravidloBase {
 
         } catch (ParseException e) {
             nastavChybu(BaseCode.CHYBNA_HODNOTA_ELEMENTU,
-                    "Datum vyřízení je v nesprávném formátu: " + dateStr + ".", elDatum);
+                    "Element <nsesss:Datum> obsahuje datum v nesprávném formátu: " + dateStr + ".", elDatum);
         }
         return false;
     }

@@ -225,6 +225,17 @@ Zdroj:: CZDAX-PMT0105, CZDAX-PMT0106
 Popis chyby:: Atribut csip:CONTENTINFORMATIONTYPE v elementu <mets> chybí nebo má nesprávnou hodnotu.
 Aktivní:: AIP, metadatový DIP, úplný DIP, změnový SIP
 
+[[DAAIP2024_obs04]]
+== obs04
+
+[horizontal]
+
+Pravidlo:: V elementu <mets> musí atribut csip:OTHERCONTENTINFORMATIONTYPE mít hodnotu NSESSS nebo Volné soubory.
+Kód:: obs04
+Zdroj:: CZDAX-PPR0202, CZDAX-PMT0106, CZDAX-SZB0101, CZDAX-VSB0101
+Popis chyby:: Atribut csip:OTHERCONTENTINFORMATIONTYPE v elementu <mets> chybí nebo má chybnou hodnotu.
+Aktivní:: AIP, metadatový DIP, úplný DIP
+
 [[DAAIP2024_obs04a]]
 == obs04a
 
@@ -234,7 +245,7 @@ Pravidlo:: V elementu <mets> musí atribut csip:OTHERCONTENTINFORMATIONTYPE mít
 Kód:: obs04a
 Zdroj:: 4.2.1. Základní podoba balíčku, CZDAX-PPR0202, CZDAX-PMT0106, CZDAX-SZB0101, CZDAX-VSB0101
 Popis chyby:: Atribut csip:OTHERCONTENTINFORMATIONTYPE v elementu <mets> chybí nebo má chybnou hodnotu.
-Aktivní:: AIP, metadatový DIP, úplný DIP, změnový SIP
+Aktivní:: změnový SIP
 
 [[DAAIP2024_obs05]]
 == obs05

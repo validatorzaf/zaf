@@ -14,7 +14,7 @@
 
 == v3, 25.8.2022
 
-* Podmíněné zpracování pravidel <<obs99>>, <<obs105>>, <<obs107>>. Kontrola se neprovádí, pokud byla základní entita vyřízena/uzavřena do 31. 7. 2012 včetně.
+* Podmíněné zpracování pravidel obs99 (nyní <<kom4>>), <<obs105>>, <<obs107>>. Kontrola se neprovádí, pokud byla základní entita vyřízena/uzavřena do 31. 7. 2012 včetně.
 
 
 == v4, 26.11.2022

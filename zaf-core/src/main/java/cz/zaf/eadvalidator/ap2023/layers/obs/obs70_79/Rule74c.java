@@ -14,7 +14,7 @@ public class Rule74c extends PhysfacetRuleBase {
     static final public String CODE = "obs74c";
     static final public String RULE_TEXT = """
     Každý element <physdescstructured> s atributem "physdescstructuredtype" o hodnotě "materialtype" a zároveň atributem "coverage" o hodnotě "whole"
-    může obsahovat element <physfacet> s atributem "localtype" s hodnotou LEGEND.
+    může obsahovat element <physfacet> s atributem "localtype" s hodnotou LEGEND (bez omezení druhu archiválie).
     Element <physfacet> obsahuje pouze prostý text a s vybranou hodnotou atributu se může vyskytovat nejvýše jednou.
     """;
     static final public String RULE_SOURCE = "Část 6.17 profilu EAD3 MV ČR";

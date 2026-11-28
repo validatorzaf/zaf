@@ -657,7 +657,7 @@ Aktivní:: archivní pomůcka, archivní popis, inherentní popis v balíčku, k
 
 [horizontal]
 
-Pravidlo:: Hodnota atributu "localtype" elementu <daterange>, který je obsažený v elementu <unitdatestructured> odpovídá některé z následujících hodnot:  CONTENT DECLARED ORIGIN COPY SEALING ACT_PUBLISHING INSERT MOLD_CREATION USAGE PUBLISHING MAP_UPDATE CAPTURING RECORDING AWARDING AWARD_CER WITHDRAWAL LEGALLY_EFFECTIVE_FROM VALID_FROM LEGALLY_EFFECTIVE_TO VALID_TO DISPATCH DELIVERY PROCESSING CLOSING
+Pravidlo:: Hodnota atributu "localtype" elementu <daterange>, který je obsažený v elementu <unitdatestructured> odpovídá některé z následujících hodnot: CONTENT DECLARED ORIGIN COPY SEALING ACT_PUBLISHING INSERT MOLD_CREATION USAGE PUBLISHING MAP_UPDATE CAPTURING RECORDING AWARDING AWARD_CER WITHDRAWAL LEGALLY_EFFECTIVE_FROM VALID_FROM LEGALLY_EFFECTIVE_TO VALID_TO DISPATCH DELIVERY PROCESSING CLOSING
 Kód:: obs56
 Zdroj:: Část 5.8 a 6.1 profilu EAD3 MV ČR
 Popis chyby:: Atribut "localtype" některého elementu <daterange> v elementu <unitdatestructured> má atribut "localtype", který obsahuje nepovolenou hodnotu.
@@ -891,8 +891,10 @@ může obsahovat element <physfacet> s atributem "localtype" o některé z násl
 * COLOR
 * WRITING.
 Element <physfacet> obsahuje pouze prostý text a s vybranou hodnotou atributu se může vyskytovat nejvýše jednou.
-Textovou podobu techniky (TECHNIQUE) není možné kombinovat se strukturovanou podobou (TECHNIQUE_DETAIL, MEDIUM_ADJUSTMENT, MEDIUM, MATERIAL, COLOR), hodnoty strukturované podoby neobsahují odřádkování.
-Pro profily vydané před květnem 2026 jsou tolerovány hodnoty WRITTING a COLOUR a není vynucován zákaz kombinace textové a strukturované podoby ani odřádkování.
+Textovou podobu techniky (TECHNIQUE) není možné kombinovat se strukturovanou podobou
+(TECHNIQUE_DETAIL, MEDIUM_ADJUSTMENT, MEDIUM, MATERIAL, COLOR), hodnoty strukturované podoby neobsahují odřádkování.
+Pro profily vydané před květnem 2026 jsou tolerovány hodnoty WRITTING a COLOUR a není vynucován zákaz
+kombinace textové a strukturované podoby ani odřádkování.
 
 Kód:: obs74b
 Zdroj:: Část 6.12, 6.12.1 a 6.15 profilu EAD3 MV ČR
