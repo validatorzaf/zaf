@@ -689,5 +689,49 @@ Zdroj:: CZDAP-IPM0002, CZDAX-PMP0303, CZDAX-PMP0304
 Popis chyby:: Vznik kontextuálního archivního popisu není správně zdokumentován.
 Aktivní:: změnový SIP
 
+[[DAAIP2024_fls07]]
+== fls07
+
+[horizontal]
+
+Pravidlo:: Kontrolní součty souborů odpovídají hodnotám uvedeným v METS.xml.
+Kód:: fls07
+Zdroj:: CZDAX-PMD0103, CZDAX-PMT0314, CZDAX-PMT0415, CZDAX-PMT0520
+Popis chyby:: Kontrolní součet souboru neodpovídá hodnotě uvedené v METS.xml.
+Aktivní:: AIP, metadatový DIP, úplný DIP, změnový SIP
+
+Kontroluje se každý soubor odkazovaný z fyzické strukturální mapy (mdRef v dmdSec a amdSec, file v fileSec).
+Podporované algoritmy (CHECKSUMTYPE): MD5, SHA-1, SHA-256, SHA-384, SHA-512.
+Chybějící soubor a soubor jiné než deklarované velikosti hlásí pravidlo <<DAAIP2024_fls01,fls01>>.
+
+[[DAAIP2024_fls08]]
+== fls08
+
+[horizontal]
+
+Pravidlo:: Kontrolní součty souborů uvedené v PREMIS odpovídají hodnotám uvedeným v METS.xml.
+Kód:: fls08
+Zdroj:: CZDAX-PMP0101, CZDAX-PMP0104
+Popis chyby:: Kontrolní součet souboru uvedený v PREMIS neodpovídá hodnotě uvedené v METS.xml.
+Aktivní:: AIP, metadatový DIP, úplný DIP, změnový SIP
+
+Objekt PREMIS typu soubor se k souboru váže lokálním identifikátorem rovným atributu ID elementu file nebo mdSec v METS.xml (CZDAX-PMP0102).
+Porovnává se každá fixity s algoritmem uvedeným v CHECKSUMTYPE (sha512 odpovídá SHA-512) ve všech souborech PREMIS balíčku,
+u objektu smí být uvedena jen aktuální a platná metadata (CZDAX-PMP0101).
+Kontrolní součty podle jiných algoritmů se nekontrolují.
+
+[[DAAIP2024_fls09]]
+== fls09
+
+[horizontal]
+
+Pravidlo:: Velikosti souborů uvedené v PREMIS odpovídají hodnotám uvedeným v METS.xml.
+Kód:: fls09
+Zdroj:: CZDAX-PMP0101, CZDAX-PMP0105
+Popis chyby:: Velikost souboru uvedená v PREMIS neodpovídá hodnotě uvedené v METS.xml.
+Aktivní:: AIP, metadatový DIP, úplný DIP, změnový SIP
+
+Objekt PREMIS se určuje stejně jako v pravidle <<DAAIP2024_fls08,fls08>>, kontroluje se každá velikost ve všech souborech PREMIS balíčku.
+
 
 :leveloffset: -1

@@ -10,6 +10,9 @@ import cz.zaf.earkvalidator.layers.fls.fls00_09.Rule03;
 import cz.zaf.earkvalidator.layers.fls.fls00_09.Rule04;
 import cz.zaf.earkvalidator.layers.fls.fls00_09.Rule05;
 import cz.zaf.earkvalidator.layers.fls.fls00_09.Rule06;
+import cz.zaf.earkvalidator.layers.fls.fls00_09.Rule07;
+import cz.zaf.earkvalidator.layers.fls.fls00_09.Rule08;
+import cz.zaf.earkvalidator.layers.fls.fls00_09.Rule09;
 import cz.zaf.earkvalidator.profile.DAAIP2024Profile;
 
 public class FlsTest extends AipValidatorTestBase  {
@@ -21,53 +24,29 @@ public class FlsTest extends AipValidatorTestBase  {
     void testFls_01_OK01() {
     	testFls("OK1/8b58672e-7893-45c3-ab37-2b133389329d",
                 ValidationStatus.OK,
-                new String[] { Rule01.CODE, Rule02.CODE, Rule03.CODE, Rule05.CODE },
+                new String[] { Rule01.CODE, Rule02.CODE, Rule03.CODE, Rule05.CODE, Rule07.CODE, Rule08.CODE, Rule09.CODE },
                 new String[] {});
     }	
 
+    /**
+     * Rozšířený AIP:
+     * <ul>
+     * <li>dokumentace a schémata,</li>
+     * <li>PACKAGE-INFO.xml s událostmi exp a ipc,</li>
+     * <li>kontextuální archivní popis podle profilu CZ_EAD3_PROFILE_20240301,
+     * kontrola profilem kontextuálního popisu (#69),</li>
+     * <li>objekt popsaný ve dvou souborech PREMIS (PREMIS.xml a PREMIS2.xml) se shodným
+     * součtem a velikostí, navíc součet sha256, který se s METS.xml neporovnává (#72).</li>
+     * </ul>
+     */
     @Test
     void testFls_01_OK02() {
+    	String path = PATH_TESTDATA + "/OK2/8b58672e-7893-45c3-ab37-2b133389329d";
     	testFls("OK2/8b58672e-7893-45c3-ab37-2b133389329d",
                 ValidationStatus.OK,
-                new String[] { Rule01.CODE, Rule02.CODE, Rule03.CODE, Rule05.CODE },
+                new String[] { Rule01.CODE, Rule02.CODE, Rule03.CODE, Rule05.CODE, Rule07.CODE, Rule08.CODE, Rule09.CODE },
                 new String[] {});
-    }	
-
-    /**
-     * Změnový balíček s PREMIS.xml obsahujícím událost vzniku
-     * kontextuálního popisu (CZDAP-IPM0002), #68
-     */
-    @Test
-    void testFls_04_OK04() {
-    	testFlsSipChange("OK4/04ccc520-c5a9-4c9f-a83f-28d91fd37aa7",
-                ValidationStatus.OK,
-                new String[] { Rule01.CODE, Rule02.CODE, Rule04.CODE, Rule05.CODE, Rule06.CODE },
-                new String[] {});
-    	// vcetne vnorenych kontrol PACKAGE-INFO.xml, PREMIS.xml a EAD-CONTEXT.xml
-    	testFull(PATH_TESTDATA + "/OK4/04ccc520-c5a9-4c9f-a83f-28d91fd37aa7",
-    			DAAIP2024Profile.SIP_CHANGE, true);
-    	testAip(PATH_TESTDATA + "/OK4/04ccc520-c5a9-4c9f-a83f-28d91fd37aa7",
-    			DAAIP2024Profile.SIP_CHANGE,
-    			cz.zaf.premisvalidator.ValidationLayers.OBSAH,
-    			ValidationStatus.OK,
-    			new String[] { cz.zaf.premisvalidator.layers.obs.obs00_09.Rule02.CODE },
-    			new String[] {},
-    			PREMIS_PATH);
-    	testEadContext(PATH_TESTDATA + "/OK4/04ccc520-c5a9-4c9f-a83f-28d91fd37aa7",
-    			DAAIP2024Profile.SIP_CHANGE, ValidationStatus.OK);
-    }
-
-    /**
-     * AIP s kontextuálním archivním popisem, kontrola profilem
-     * kontextuálního popisu (#69).
-     */
-    @Test
-    void testFls_05_OK05() {
-    	String path = PATH_TESTDATA + "/OK5/8b58672e-7893-45c3-ab37-2b133389329d";
-    	testFls("OK5/8b58672e-7893-45c3-ab37-2b133389329d",
-                ValidationStatus.OK,
-                new String[] { Rule01.CODE, Rule02.CODE, Rule03.CODE, Rule05.CODE },
-                new String[] {});
+    	// vcetne vnorenych kontrol PACKAGE-INFO.xml, PREMIS.xml, PREMIS2.xml, pruvodka.xml a EAD-CONTEXT.xml
     	testFull(path, DAAIP2024Profile.AIP, true);
     	testEadContext(path, DAAIP2024Profile.AIP, ValidationStatus.OK);
     }
@@ -81,7 +60,7 @@ public class FlsTest extends AipValidatorTestBase  {
     	String path = PATH_TESTDATA + "/07-KONTROLA SOUBORU/05-CHYBA01/04ccc520-c5a9-4c9f-a83f-28d91fd37aa7";
     	testFlsSipChange("07-KONTROLA SOUBORU/05-CHYBA01/04ccc520-c5a9-4c9f-a83f-28d91fd37aa7",
                 ValidationStatus.OK,
-                new String[] { Rule01.CODE, Rule02.CODE, Rule04.CODE, Rule05.CODE, Rule06.CODE },
+                new String[] { Rule01.CODE, Rule02.CODE, Rule04.CODE, Rule05.CODE, Rule06.CODE, Rule07.CODE, Rule08.CODE, Rule09.CODE },
                 new String[] {});
     	testEadContext(path, DAAIP2024Profile.SIP_CHANGE, ValidationStatus.ERROR);
     	testFull(path, DAAIP2024Profile.SIP_CHANGE, false);
@@ -95,45 +74,43 @@ public class FlsTest extends AipValidatorTestBase  {
     	String path = PATH_TESTDATA + "/07-KONTROLA SOUBORU/05-CHYBA02/8b58672e-7893-45c3-ab37-2b133389329d";
     	testFls("07-KONTROLA SOUBORU/05-CHYBA02/8b58672e-7893-45c3-ab37-2b133389329d",
                 ValidationStatus.OK,
-                new String[] { Rule01.CODE, Rule02.CODE, Rule03.CODE, Rule05.CODE },
+                new String[] { Rule01.CODE, Rule02.CODE, Rule03.CODE, Rule05.CODE, Rule07.CODE, Rule08.CODE, Rule09.CODE },
                 new String[] {});
     	testEadContext(path, DAAIP2024Profile.AIP, ValidationStatus.ERROR);
     	testFull(path, DAAIP2024Profile.AIP, false);
     }
 
     /**
-     * Změnový balíček s kontextuálním popisem s volitelným control/filedesc/titlestmt/subtitle
-     * (obs5a, #71). Subtitle se mimo archivní pomůcku uvádí volitelně, obs999 jej nehlásí.
+     * Změnový balíček:
+     * <ul>
+     * <li>PREMIS.xml s událostí vzniku kontextuálního popisu (CZDAP-IPM0002, #68),</li>
+     * <li>kontextuální popis kontrolovaný profilem kontextuálního popisu (obs35, #69),</li>
+     * <li>volitelný control/filedesc/titlestmt/subtitle, který obs999 nehlásí (obs5a, #71),</li>
+     * <li>profil CZ_EAD3_PROFILE_20260501 (#70): jiné datace DISPATCH a DELIVERY (obs56),
+     * barevnost COLOR a písmo WRITING (obs74b), legenda LEGEND u druhu lio (obs74c).</li>
+     * </ul>
      */
     @Test
-    void testFls_05_OK06() {
-    	String path = PATH_TESTDATA + "/OK6/04ccc520-c5a9-4c9f-a83f-28d91fd37aa7";
-    	testFlsSipChange("OK6/04ccc520-c5a9-4c9f-a83f-28d91fd37aa7",
+    void testFls_05_OK03() {
+    	String path = PATH_TESTDATA + "/OK3/04ccc520-c5a9-4c9f-a83f-28d91fd37aa7";
+    	testFlsSipChange("OK3/04ccc520-c5a9-4c9f-a83f-28d91fd37aa7",
                 ValidationStatus.OK,
-                new String[] { Rule01.CODE, Rule02.CODE, Rule04.CODE, Rule05.CODE, Rule06.CODE },
+                new String[] { Rule01.CODE, Rule02.CODE, Rule04.CODE, Rule05.CODE, Rule06.CODE, Rule07.CODE, Rule08.CODE, Rule09.CODE },
                 new String[] {});
+    	// vcetne vnorenych kontrol PACKAGE-INFO.xml, PREMIS.xml a EAD-CONTEXT.xml
     	testFull(path, DAAIP2024Profile.SIP_CHANGE, true);
-    	testEadContextSubtitle(path, ValidationStatus.OK);
-    }
-
-    /**
-     * Změnový balíček s kontextuálním popisem podle profilu CZ_EAD3_PROFILE_20260501 (#70):
-     * jiné datace DISPATCH a DELIVERY (obs56), barevnost COLOR a písmo WRITING (obs74b),
-     * legenda LEGEND u druhu lio (obs74c).
-     */
-    @Test
-    void testFls_05_OK07() {
-    	String path = PATH_TESTDATA + "/OK7/04ccc520-c5a9-4c9f-a83f-28d91fd37aa7";
-    	testFlsSipChange("OK7/04ccc520-c5a9-4c9f-a83f-28d91fd37aa7",
-                ValidationStatus.OK,
-                new String[] { Rule01.CODE, Rule02.CODE, Rule04.CODE, Rule05.CODE, Rule06.CODE },
-                new String[] {});
-    	testFull(path, DAAIP2024Profile.SIP_CHANGE, true);
+    	testAip(path, DAAIP2024Profile.SIP_CHANGE,
+    			cz.zaf.premisvalidator.ValidationLayers.OBSAH,
+    			ValidationStatus.OK,
+    			new String[] { cz.zaf.premisvalidator.layers.obs.obs00_09.Rule02.CODE },
+    			new String[] {},
+    			PREMIS_PATH);
     	testAip(path, DAAIP2024Profile.SIP_CHANGE,
     			cz.zaf.eadvalidator.ap2023.ValidationLayers.OBSAH,
     			ValidationStatus.OK,
     			new String[] {
     					cz.zaf.eadvalidator.ap2023.layers.obs.obs00_09.Rule05a.CODE,
+    					cz.zaf.eadvalidator.ap2023.layers.obs.obs30_39.Rule35.CODE,
     					cz.zaf.eadvalidator.ap2023.layers.obs.obs50_59.Rule56.CODE,
     					cz.zaf.eadvalidator.ap2023.layers.obs.obs70_79.Rule74b.CODE,
     					cz.zaf.eadvalidator.ap2023.layers.obs.obs70_79.Rule74c.CODE,
@@ -150,7 +127,7 @@ public class FlsTest extends AipValidatorTestBase  {
     	String path = PATH_TESTDATA + "/07-KONTROLA SOUBORU/05-CHYBA03/04ccc520-c5a9-4c9f-a83f-28d91fd37aa7";
     	testFlsSipChange("07-KONTROLA SOUBORU/05-CHYBA03/04ccc520-c5a9-4c9f-a83f-28d91fd37aa7",
                 ValidationStatus.OK,
-                new String[] { Rule01.CODE, Rule02.CODE, Rule04.CODE, Rule05.CODE, Rule06.CODE },
+                new String[] { Rule01.CODE, Rule02.CODE, Rule04.CODE, Rule05.CODE, Rule06.CODE, Rule07.CODE, Rule08.CODE, Rule09.CODE },
                 new String[] {});
     	testFull(path, DAAIP2024Profile.SIP_CHANGE, false);
     	testEadContextSubtitle(path, ValidationStatus.ERROR);
@@ -268,6 +245,95 @@ public class FlsTest extends AipValidatorTestBase  {
                 ValidationStatus.ERROR,
                 new String[] { Rule01.CODE },
                 new String[] { Rule02.CODE });
+    }
+
+    /**
+     * Chybný kontrolní součet v METS.xml u dmdSec/mdRef (#72).
+     */
+    @Test
+    void testFls_07_CHYBA01() {
+    	testFls07Error("07-CHYBA01");
+    }
+
+    /**
+     * Chybný kontrolní součet v METS.xml u amdSec/digiprovMD/mdRef (#72).
+     */
+    @Test
+    void testFls_07_CHYBA02() {
+    	testFls07Error("07-CHYBA02");
+    }
+
+    /**
+     * Chybný kontrolní součet v METS.xml u fileSec/fileGrp/file (#72).
+     */
+    @Test
+    void testFls_07_CHYBA03() {
+    	testFls07Error("07-CHYBA03");
+    }
+
+    private void testFls07Error(String dir) {
+    	String path = "07-KONTROLA SOUBORU/" + dir + "/8b58672e-7893-45c3-ab37-2b133389329d";
+    	testFls(path,
+                ValidationStatus.ERROR,
+                new String[] { Rule01.CODE, Rule02.CODE, Rule03.CODE, Rule05.CODE, Rule08.CODE, Rule09.CODE },
+                new String[] { Rule07.CODE });
+    }
+
+    /**
+     * Kontrolní součet v PREMIS se liší od METS.xml (#72).
+     */
+    @Test
+    void testFls_08_CHYBA01() {
+    	testFls("07-KONTROLA SOUBORU/08-CHYBA01/8b58672e-7893-45c3-ab37-2b133389329d",
+                ValidationStatus.ERROR,
+                new String[] { Rule01.CODE, Rule02.CODE, Rule03.CODE, Rule05.CODE, Rule07.CODE, Rule09.CODE },
+                new String[] { Rule08.CODE });
+    }
+
+    /**
+     * Objekt je popsán ve dvou souborech PREMIS, novější PREMIS2.xml uvádí správný
+     * součet, starší PREMIS.xml zastaralý. Zastaralá hodnota je chybou (CZDAX-PMP0101, #72).
+     */
+    @Test
+    void testFls_08_CHYBA02() {
+    	testFls("07-KONTROLA SOUBORU/08-CHYBA02/8b58672e-7893-45c3-ab37-2b133389329d",
+                ValidationStatus.ERROR,
+                new String[] { Rule01.CODE, Rule02.CODE, Rule03.CODE, Rule05.CODE, Rule07.CODE, Rule09.CODE },
+                new String[] { Rule08.CODE });
+    }
+
+    /**
+     * Objekt je popsán ve dvou souborech PREMIS, novější PREMIS2.xml uvádí správnou
+     * velikost, starší PREMIS.xml zastaralou. Zastaralá hodnota je chybou (CZDAX-PMP0101, #72).
+     */
+    @Test
+    void testFls_09_CHYBA02() {
+    	testFls("07-KONTROLA SOUBORU/09-CHYBA02/8b58672e-7893-45c3-ab37-2b133389329d",
+                ValidationStatus.ERROR,
+                new String[] { Rule01.CODE, Rule02.CODE, Rule03.CODE, Rule05.CODE, Rule07.CODE, Rule08.CODE },
+                new String[] { Rule09.CODE });
+    }
+
+    /**
+     * Velikost v PREMIS se liší od METS.xml (#72).
+     */
+    @Test
+    void testFls_09_CHYBA01() {
+    	testFls("07-KONTROLA SOUBORU/09-CHYBA01/8b58672e-7893-45c3-ab37-2b133389329d",
+                ValidationStatus.ERROR,
+                new String[] { Rule01.CODE, Rule02.CODE, Rule03.CODE, Rule05.CODE, Rule07.CODE, Rule08.CODE },
+                new String[] { Rule09.CODE });
+    }
+
+    /**
+     * Chybějící PREMIS.xml hlásí jen fls01, fls08 a fls09 jej přeskočí.
+     */
+    @Test
+    void testFls_01_CHYBA01_premis() {
+    	testFls("07-KONTROLA SOUBORU/01-CHYBA01/8b58672e-7893-45c3-ab37-2b133389329d",
+                ValidationStatus.ERROR,
+                new String[] { Rule07.CODE, Rule08.CODE, Rule09.CODE },
+                new String[] { Rule01.CODE });
     }
 
     private void testFls(String path,
