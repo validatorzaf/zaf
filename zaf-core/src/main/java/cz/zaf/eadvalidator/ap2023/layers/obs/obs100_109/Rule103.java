@@ -15,9 +15,15 @@ import java.util.Map;
 public class Rule103 extends EadRule {
 
     static final public String CODE = "obs103";
-    static final public String RULE_TEXT = "Atributy \"linkrole\" a \"linktitle\" elementu <relation>, který má atribut \"relationtype\" o hodnotě \"cpfrelation\" nebo \"resourcerelation\", obsahují povolené hodnoty (viz karta Tabulka rolí), které si vzájemně odpovídají. Atribut \"linktitle\" může obsahovat jinou hodnotu než povoluje Tabulka rolí.";
-    static final public String RULE_ERROR = "Atributy \"linkrole\" a \"linktitle\" elementu <relation>, který má atribut \"relationtype\" o hodnotě \"cpfrelation\" nebo \"resourcerelation\", obsahují nepovolené hodnoty. Případně si jejich hodnoty vzájemně neodpovídají.";
+    static final public String RULE_TEXT = "Atributy \"linkrole\" a \"linktitle\" elementu <relation>, který má atribut \"relationtype\" o hodnotě \"cpfrelation\" nebo \"resourcerelation\", obsahují povolené hodnoty (viz karta Tabulka rolí), které si vzájemně odpovídají. Atribut \"linktitle\" může obsahovat jinou hodnotu než povoluje Tabulka rolí. Role zpracovatel (PROCESSOR) se podle profilu používá jen v inherentním popisu pro zachycení zpracovatele, mimo inherentní popis není povolena.";
+    static final public String RULE_ERROR = "Atributy \"linkrole\" a \"linktitle\" elementu <relation>, který má atribut \"relationtype\" o hodnotě \"cpfrelation\" nebo \"resourcerelation\", obsahují nepovolené hodnoty. Případně si jejich hodnoty vzájemně neodpovídají. Případně je role zpracovatel (PROCESSOR) uvedena mimo inherentní popis.";
     static final public String RULE_SOURCE = "Část 8.2 a 8.2.3 profilu EAD3 MV ČR";
+
+    /**
+     * Role zpracovatel - podle profilu (8.2, Tabulka rolí, březen 2026) se používá
+     * jen v inherentním popisu pro zachycení zpracovatele. Povolena pravidlem obs103a.
+     */
+    static final public String ROLE_PROCESSOR = "PROCESSOR";
 
     private static final Map<String, String> allowed = new HashMap<>();
 
@@ -96,8 +102,19 @@ public class Rule103 extends EadRule {
         allowed.put("CAPTURED_ENTITY", "obrazově a/nebo zvukově zachycená entita");
     }
 
+    /**
+     * Příznak povolení role zpracovatel (PROCESSOR)
+     */
+    private final boolean processorAllowed;
+
     public Rule103() {
-        super(CODE, RULE_TEXT, RULE_ERROR, RULE_SOURCE);
+        this(CODE, RULE_TEXT, RULE_ERROR, RULE_SOURCE, false);
+    }
+
+    protected Rule103(String code, String ruleText, String ruleError, String ruleSource,
+                      boolean processorAllowed) {
+        super(code, ruleText, ruleError, ruleSource);
+        this.processorAllowed = processorAllowed;
     }
 
     @Override
@@ -131,14 +148,17 @@ public class Rule103 extends EadRule {
                     if (StringUtils.isEmpty(linkrole) || StringUtils.isEmpty(linktitle)) {
                         throw new ZafException(BaseCode.CHYBI_HODNOTA_ATRIBUTU, "Nenalezena požadovaná hodnota atributu.", ctx.formatEadPosition(relation));
                     }
-                    boolean containsRole = allowed.containsKey(linkrole);
+                    if (ROLE_PROCESSOR.equals(linkrole) && !processorAllowed) {
+                        throw new ZafException(BaseCode.CHYBNA_HODNOTA_ATRIBUTU,
+                                "Role zpracovatel (PROCESSOR) se používá jen v inherentním popisu.",
+                                ctx.formatEadPosition(relation));
+                    }
+                    boolean containsRole = processorAllowed && ROLE_PROCESSOR.equals(linkrole)
+                            || allowed.containsKey(linkrole);
                     if (!containsRole) {
                         throw new ZafException(BaseCode.CHYBNA_HODNOTA_ATRIBUTU, "Nenalezena požadovaná hodnota atributu linkrole.", ctx.formatEadPosition(relation));
                     }
-                    String title = allowed.get(linkrole);
-                    if (!StringUtils.equals(title, linktitle)) {
-                        //může mít cokoli nezávisle na tabulce
-                    }
+                    // linktitle může obsahovat i jinou hodnotu než uvádí Tabulka rolí
                     ctx.markValidatedAttributeOnly(relation, "linkrole");
                 }
             } catch (ZafException e) {

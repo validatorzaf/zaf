@@ -1,18 +1,13 @@
 package cz.zaf.eadvalidator.ap2023.layers.obs.obs70_79;
 
-import org.apache.commons.lang3.StringUtils;
+import java.util.Set;
 
 import cz.zaf.common.exceptions.ZafException;
 import cz.zaf.common.exceptions.codes.BaseCode;
-import cz.zaf.eadvalidator.ap2023.EadRule;
-import cz.zaf.schema.ead3.Archdesc;
-import cz.zaf.schema.ead3.Did;
 import cz.zaf.schema.ead3.Physdescstructured;
 import cz.zaf.schema.ead3.Physfacet;
-import java.io.Serializable;
-import java.util.List;
 
-public class Rule74d extends EadRule {
+public class Rule74d extends PhysfacetRuleBase {
 
     static final public String CODE = "obs74d";
     static final public String RULE_TEXT = """
@@ -20,87 +15,25 @@ public class Rule74d extends EadRule {
     může obsahovat element <physfacet> s atributem "localtype" s hodnotou EXTRA_PART a hodnotou elementu "ANALOG" nebo "DIGITAL".
     Element <physfacet> obsahuje pouze prostý text a s vybranou hodnotou atributu se může vyskytovat nejvýše jednou.
     """;
-    static final public String RULE_ERROR = "Některý element <physfacet>, který je obsažen v elementu <physdescstructured> s atributem \"physdescstructuredtype\" o hodnotě \"materialtype\" a zároveň atributem \"coverage\" o hodnotě \"whole\", nemá atribut \"localtype\", obsahuje nepovolenou hodnotu anebo má nepovolený výskyt.";
     static final public String RULE_SOURCE = "Část 6.2.1 profilu EAD3 MV ČR";
 
+    static final String EXTRA_PART = "EXTRA_PART";
+
+    static final Set<String> EXTRA_PART_VALUES = Set.of("ANALOG", "DIGITAL");
+
     public Rule74d() {
-        super(CODE, RULE_TEXT, RULE_ERROR, RULE_SOURCE);
+        super(CODE, RULE_TEXT, RULE_SOURCE);
     }
 
     @Override
-    protected void evalImpl() {
-        Archdesc archDesc = ctx.getEad().getArchdesc();
-        Did didA = archDesc.getDid();
-        validate(didA);
-
-        ctx.getEadLevelIterator().iterate((c, parent) -> {
-            Did didC = c.getDid();
-            validate(didC);
-        });
-
+    protected String getCheckedLocaltype(Physdescstructured physdescstructured, Physfacet physfacet) {
+        return EXTRA_PART.equals(physfacet.getLocaltype()) ? EXTRA_PART : null;
     }
 
-    private void validate(Did did) {
-        List<Object> childList = did.getMDid();
-        for (Object child : childList) {
-            if (child instanceof Physdescstructured physdescstructured) {
-                if (isPhysdescstructured(physdescstructured)) {
-                    checkPhysfacet(physdescstructured);
-                }
-            }
+    @Override
+    protected void validateValue(Physfacet physfacet, String localtype, String value) {
+        if (!EXTRA_PART_VALUES.contains(value)) {
+            throw new ZafException(BaseCode.CHYBNA_HODNOTA_ELEMENTU, "Element physfacet obsahuje nepovolenou hodnotu: " + value + ".", ctx.formatEadPosition(physfacet));
         }
     }
-
-    private boolean isPhysdescstructured(Physdescstructured physdescstructured) {
-        String physdescstructuredtype = physdescstructured.getPhysdescstructuredtype();
-        String coverage = physdescstructured.getCoverage();
-        boolean isAtributes = StringUtils.equals("materialtype", physdescstructuredtype) && StringUtils.equals("whole", coverage);
-        return isAtributes;
-    }
-
-    private void checkPhysfacet(Physdescstructured physdescstructured) {
-        List<Object> physfacetOrDimensions = physdescstructured.getPhysfacetOrDimensions();
-        Physfacet found = null;
-        for (Object object : physfacetOrDimensions) {
-            if (object instanceof Physfacet physfacet) {
-                String localtype = physfacet.getLocaltype();
-                if (!StringUtils.isEmpty(localtype)) {
-                    if (localtype.equals("EXTRA_PART")) {
-                        try {
-                            if (found != null) {
-                                throw new ZafException(BaseCode.NEPOVOLENY_ELEMENT, "Nalezen nepovolený element physfacet.", ctx.formatEadPosition(physfacet));
-                            }
-                            found = physfacet;
-                            ctx.markValidatedAttribute(physfacet, "localtype");
-                            ctx.markValidatedContent(physfacet);
-                            chceckContent(physfacet);
-                        } catch (ZafException e) {
-                            // sběr chyby a pokračování v kontrole dalších elementů
-                            ctx.addError(e);
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    private void chceckContent(Physfacet physfacet) {
-        List<Serializable> content = physfacet.getContent();
-        if (content.size() != 1) {
-            throw new ZafException(BaseCode.CHYBI_HODNOTA_ELEMENTU, "Chybná hodnota v elementu.", ctx.formatEadPosition(physfacet));
-        }
-        Serializable partContent = content.get(0);
-        if (partContent instanceof String str) {
-            if (StringUtils.isBlank(str)) {
-                throw new ZafException(BaseCode.CHYBI_HODNOTA_ELEMENTU, "Prázdná hodnota elementu.", ctx.formatEadPosition(physfacet));
-            }
-            if (!("ANALOG".equals(str) || "DIGITAL".equals(str))) {
-                throw new ZafException(BaseCode.CHYBNA_HODNOTA_ELEMENTU, "Element physfacet obsahuje nepovolenou hodnotu: " + str + ".", ctx.formatEadPosition(physfacet));
-            }
-
-        } else {
-            throw new ZafException(BaseCode.CHYBI_HODNOTA_ELEMENTU, "Chybný typ hodnoty v elementu.", ctx.formatEadPosition(physfacet));
-        }
-    }
-
 }

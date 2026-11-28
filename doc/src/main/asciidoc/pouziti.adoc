@@ -129,7 +129,39 @@ Pokročilé funkce validátoru je možné řídit pomocí systémových parametr
 *zaf.zip.encoding*::
   Nastavení výchozího kódování pro rozbalování ZIP souborů. Jako výchozí kódování
   je nastaveno *UTF-8*. Dříve se v českém prostředí využívalo jako primární kódování
-  *IBM852*. 
+  *IBM852*.
+
+*zaf.aip.max.size*::
+  Maximální velikost balíčku (součet velikostí všech souborů po rozbalení)
+  pro validaci DAAIP2024, viz <<DAAIP2024_dat06,pravidlo dat06>>.
+  Výchozí hodnota je *10GB*. Hodnota se zadává jako číslo s jednotkou
+  `B`, `KB`, `MB`, `GB` nebo `TB` (např. `20GB`), číslo bez jednotky
+  udává velikost v bajtech. Hodnota `0` limit vypíná. Příklad:
+
+  `-Dzaf.aip.max.size=20GB`
+
+*zaf.aip.max.filecount*::
+  Maximální počet souborů v balíčku pro validaci DAAIP2024,
+  viz <<DAAIP2024_dat07,pravidlo dat07>>. Výchozí hodnota je *50000*.
+  Hodnota `0` limit vypíná. Příklad:
+
+  `-Dzaf.aip.max.filecount=100000`
+
+*zaf.mets.max.size*::
+  Maximální velikost souboru METS.xml, viz <<DAAIP2024_wf02,pravidlo wf02>>,
+  a metadatových souborů PREMIS, viz <<DAAIP2024_PREMIS_komp_wf02,pravidlo komp_wf02>>.
+  Výchozí hodnota je *10MB*. Formát hodnoty je shodný s parametrem
+  *zaf.aip.max.size*. Příklad:
+
+  `-Dzaf.mets.max.size=50MB`
+
+Systémové parametry platí i pro webovou službu (zaf-ws). Zadávají se jako parametr
+JVM před parametrem `-jar`, nikoliv v konfiguračním souboru `zaf-ws.yml`. Příklad:
+
+`java -Dzaf.aip.max.size=20GB -jar zaf-ws.jar`
+
+Při navýšení limitu webové služby je vhodné odpovídajícím způsobem upravit
+i maximální velikost nahrávaného souboru, viz <<pouziti_ws_parametry>>.
 
 
 [[pouziti_priklady]]
@@ -314,13 +346,19 @@ Popis rozhraní je uveden ve formátu OpenAPI (soubor `zaf-api.yaml`). Validace 
 * `GET /validation/status/{validationRequestId}` - stav zpracování požadavku
 * `GET /validation/result/{validationRequestId}` - výsledek validace
 
+Pokud předaný soubor překročí maximální povolenou velikost
+(viz <<pouziti_ws_parametry>>), vrací služba odpověď `413 Content Too Large`
+s popisem chyby ve formátu `application/problem+json` (RFC 9457)
+včetně informace o povoleném limitu.
+
 [[pouziti_ws_ui]]
 === Webové rozhraní
 
 Při zapnutí parametrem `zaf.ui.enabled` je na adrese `/` dostupné webové rozhraní
 pro nahrání balíčku. Rozhraní zobrazuje průběh nahrávání a validace a umožňuje
 stažení výsledku validace. Odkazy jsou relativní, služba proto může být provozována
-i za reverzní proxy s prefixem cesty.
+i za reverzní proxy s prefixem cesty. Velikost vybraného souboru je ověřena před
+zahájením nahrávání, soubor překračující povolený limit se na server vůbec neodesílá.
 
 [[pouziti_ws_parametry]]
 === Konfigurační parametry
@@ -353,6 +391,24 @@ i za reverzní proxy s prefixem cesty.
 
 *spring.servlet.multipart.max-file-size*, *spring.servlet.multipart.max-request-size*::
   Maximální velikost nahrávaného souboru (standardní parametry Spring Boot).
+  Výchozí hodnota je `10GB`, shodně s výchozím limitem velikosti balíčku
+  dle pravidla dat06. Hodnotu lze snížit i zvýšit.
+  Je-li před službou reverzní proxy, musí odpovídající
+  velikost požadavku povolovat i ona (např. pro nginx `client_max_body_size`,
+  jehož výchozí hodnota je 1 MB).
+
+*server.tomcat.max-swallow-size*::
+  Množství dat odmítnutého požadavku, které server načte a zahodí (standardní
+  parametr Spring Boot). Výchozí hodnota je `-1` (bez omezení), aby klient po
+  překročení limitu velikosti souboru vždy obdržel odpověď s chybou 413.
+  Při nižší hodnotě server spojení předčasně ukončí a klient obdrží pouze
+  obecnou chybu komunikace.
+
+*spring.servlet.multipart.location*::
+  Adresář pro dočasné uložení nahrávaného souboru (standardní parametr Spring Boot).
+  Výchozí je systémový dočasný adresář. Na disku je potřeba počítat až
+  s trojnásobkem velikosti balíčku (dočasný soubor, kopie v pracovním adresáři
+  a rozbalený obsah).
 
 Příklad konfigurace (`zaf-ws.yml`):
 
@@ -361,8 +417,8 @@ Příklad konfigurace (`zaf-ws.yml`):
 spring:
   servlet:
     multipart:
-      max-file-size: 100MB
-      max-request-size: 100MB
+      max-file-size: 2GB
+      max-request-size: 2GB
 
 zaf:
   workdir:

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<premis xmlns="http://www.loc.gov/premis/v3"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.loc.gov/premis/v3 http://www.loc.gov/standards/premis/premis.xsd"
+        version="3.0">
+  <!-- Vkladany kontextualni archivni popis, identifikator = ID dmdSec -->
+  <object xsi:type="file">
+    <objectIdentifier>
+      <objectIdentifierType>local</objectIdentifierType>
+      <objectIdentifierValue>uuid-d309181f-4c0c-4b9f-9106-6dd0dcfbea66</objectIdentifierValue>
+    </objectIdentifier>
+    <objectCharacteristics>
+      <fixity>
+        <messageDigestAlgorithm>sha512</messageDigestAlgorithm>
+        <messageDigest>5a3f6a92016edb799b97967d04192bf87f87de08e9711822044a29f8dce2e96fe00fda13ebd57ac4ca76db6d22763bdeb4997977e1ab8f29b1f3ac6ac64e3bf5</messageDigest>
+      </fixity>
+      <size>6276</size>
+      <format>
+        <formatDesignation>
+          <formatName>Extensible Markup Language</formatName>
+          <formatVersion>1.0</formatVersion>
+        </formatDesignation>
+        <formatRegistry>
+          <formatRegistryName>PRONOM</formatRegistryName>
+          <formatRegistryKey>fmt/101</formatRegistryKey>
+        </formatRegistry>
+      </format>
+      <format>
+        <formatRegistry>
+          <formatRegistryName>MIME</formatRegistryName>
+          <formatRegistryKey>application/xml</formatRegistryKey>
+        </formatRegistry>
+      </format>
+    </objectCharacteristics>
+    <originalName>EAD-CONTEXT.xml</originalName>
+  </object>
+  <!-- CZDAP-IPM0002: vznik kontextualniho archivniho popisu -->
+  <event>
+    <eventIdentifier>
+      <eventIdentifierType>local</eventIdentifierType>
+      <eventIdentifierValue>uuid-5b0e2a3c-8f41-4d6e-9c27-1a2b3c4d5e6f</eventIdentifierValue>
+    </eventIdentifier>
+    <eventType>cre</eventType>
+    <eventDateTime>2024-10-08T10:41:45+02:00</eventDateTime>
+    <linkingAgentIdentifier>
+      <linkingAgentIdentifierType>local</linkingAgentIdentifierType>
+      <linkingAgentIdentifierValue>uuid-18074e4a-05e5-492b-9a21-a650baca17c8</linkingAgentIdentifierValue>
+      <linkingAgentRole>imp</linkingAgentRole>
+    </linkingAgentIdentifier>
+    <linkingObjectIdentifier>
+      <linkingObjectIdentifierType>local</linkingObjectIdentifierType>
+      <linkingObjectIdentifierValue>uuid-d309181f-4c0c-4b9f-9106-6dd0dcfbea66</linkingObjectIdentifierValue>
+      <linkingObjectRole>out</linkingObjectRole>
+    </linkingObjectIdentifier>
+  </event>
+  <agent>
+    <agentIdentifier>
+      <agentIdentifierType>local</agentIdentifierType>
+      <agentIdentifierValue>uuid-18074e4a-05e5-492b-9a21-a650baca17c8</agentIdentifierValue>
+    </agentIdentifier>
+    <agentName>ELZA</agentName>
+    <agentType>sof</agentType>
+    <agentVersion>3.0</agentVersion>
+  </agent>
+</premis>

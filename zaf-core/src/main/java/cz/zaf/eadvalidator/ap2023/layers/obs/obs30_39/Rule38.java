@@ -31,8 +31,7 @@ public class Rule38 extends EadRule {
     @Override
     protected void evalImpl() {
     	// flag if old type MightExist may be used
-    	tolerateOldLocaltype = (ctx.getProfileRevision()==ProfileRevision.CZ_EAD3_PROFILE_20230601||
-    			ctx.getProfileRevision()==ProfileRevision.CZ_EAD3_PROFILE_20240301);
+    	tolerateOldLocaltype = ctx.isProfileRevisionOlderThan(ProfileRevision.CZ_EAD3_PROFILE_20260501);
     	
         Archdesc archDesc = ctx.getEad().getArchdesc();
         List<Object> archDescChildren = archDesc.getAccessrestrictOrAccrualsOrAcqinfo();

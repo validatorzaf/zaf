@@ -97,8 +97,7 @@ public class Rule31 extends EadRule {
             OffsetDateTime.parse(standarddatetime, DateTimeFormatter.ISO_OFFSET_DATE_TIME);
         } catch (DateTimeParseException e) {
         	dateTimeParseException = e;
-            if(ctx.getProfileRevision()==ProfileRevision.CZ_EAD3_PROFILE_20230601||
-            		ctx.getProfileRevision()==ProfileRevision.CZ_EAD3_PROFILE_20240301) {
+            if(ctx.isProfileRevisionOlderThan(ProfileRevision.CZ_EAD3_PROFILE_20260501)) {
             	// try to parse as an ISO8601 without time zone (valid only for older profiles)
             	try {
             		LocalDateTime.parse(content);

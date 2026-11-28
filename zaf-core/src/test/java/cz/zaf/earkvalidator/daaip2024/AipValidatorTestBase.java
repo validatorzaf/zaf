@@ -99,7 +99,8 @@ public class AipValidatorTestBase {
         }
 
         for (ValidationLayerResult vlr : result.getValidationLayerResults()) {
-            if (vlr.getValidationType() == validationType) {
+            if (vlr.getValidationType() == validationType
+            		&& (innerFileName == null || innerFileName.equals(vlr.getInnerFileName()))) {
                 testAip(inputPath, vlr, status, pravidlaOk, pravidlaChybna, innerFileName);
                 return;
             }

@@ -37,7 +37,7 @@ public class Rule03 extends EadRule {
 		ctx.markValidatedAttributeDom(eadRoot, "xmlns:cam");
 
 		// For profile CZ_EAD3_PROFILE_20260501 and newer, allow both CAM v1 and v2
-		if(ctx.getProfileRevision()==ProfileRevision.CZ_EAD3_PROFILE_20260501) {
+		if(ctx.isProfileRevisionAtLeast(ProfileRevision.CZ_EAD3_PROFILE_20260501)) {
 			if(!CamNS.NS_CAM.equals(value) && !CamNSv2.NS_CAM.equals(value)) {
 				throw new ZafException(BaseCode.CHYBI_HODNOTA_ATRIBUTU, "Chybná hodnota xmlns:cam: "+value);
 			}

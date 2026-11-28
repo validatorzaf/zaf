@@ -34,6 +34,7 @@
         <messageDigest>88DF182D958BCFB7F95B392543654BA1D070DEBDCB982E7856D08BB0C6B1069E89A2F8B44BABE125E1A7F5383DB06778CBC249BE0380555BF2969EA89500FF94</messageDigest>
         <messageDigestOriginator>uuid-18074e4a-05e5-492b-9a21-a650baca17c8</messageDigestOriginator>
       </fixity>
+      <size>44056</size>
       <!-- Rozpoznané formatRegistry jsou: PRONOM (preferováno), MIME, FDD
            Pokud formát není v PRONOM ev. jiném registru uvede se textově v formatDesignation
            V případě nerozponaného formát se uvádí pevná hodnota neznámý

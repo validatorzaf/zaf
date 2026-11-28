@@ -17,12 +17,14 @@ import cz.zaf.eadvalidator.ap2023.layers.obs.obs00_09.Rule03;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs00_09.Rule04;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs00_09.Rule04a;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs00_09.Rule05;
+import cz.zaf.eadvalidator.ap2023.layers.obs.obs00_09.Rule05a;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs00_09.Rule06;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs00_09.Rule07;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs00_09.Rule08;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs00_09.Rule09;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs100_109.Rule101;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs100_109.Rule103;
+import cz.zaf.eadvalidator.ap2023.layers.obs.obs100_109.Rule103a;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs100_109.Rule104;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs100_109.Rule104a;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs100_109.Rule105;
@@ -317,6 +319,98 @@ public class EadValidatorL05Test extends EadValidatorTestBase {
                 new String[]{Rule01.CODE, Rule02.CODE, Rule03.CODE, Rule04.CODE,
                     Rule60.CODE, Rule61.CODE, Rule62.CODE, Rule63.CODE, Rule64.CODE, Rule65.CODE, Rule66.CODE, Rule67.CODE, Rule68.CODE, Rule69.CODE, Rule72.CODE},
                 new String[]{Rule05.CODE});
+    }
+
+    /**
+     * Pravidla, která musí projít u inherentního popisu odvozeného z 056_OK1.xml
+     * (obs5a: volitelný subtitle mimo archivní pomůcku).
+     */
+    static final String[] OBS5A_OK_RULES = {
+            Rule01.CODE, Rule03.CODE, Rule04.CODE, Rule04a.CODE, Rule14.CODE, Rule16.CODE, Rule18.CODE, Rule19.CODE,
+            Rule20.CODE, Rule21.CODE, Rule22.CODE, Rule24a.CODE, Rule25.CODE,
+            Rule31.CODE, Rule35a.CODE, Rule36a.CODE, Rule36b.CODE, Rule37a.CODE, Rule38.CODE,
+            Rule42.CODE, Rule43.CODE, Rule44.CODE, Rule45a.CODE, Rule49.CODE,
+            Rule50.CODE, Rule50a.CODE, Rule51.CODE, Rule52.CODE, Rule53.CODE, Rule54.CODE, Rule55.CODE, Rule56.CODE, Rule57.CODE, Rule58.CODE,
+            Rule60.CODE, Rule61.CODE, Rule62.CODE, Rule63.CODE, Rule64.CODE, Rule65.CODE, Rule66.CODE, Rule67.CODE, Rule68.CODE, Rule69.CODE,
+            Rule70.CODE, Rule71.CODE, Rule72.CODE, Rule73.CODE, Rule74.CODE, Rule74a.CODE, Rule74b.CODE, Rule74c.CODE, Rule74d.CODE, Rule75.CODE, Rule77.CODE, Rule78.CODE, Rule79.CODE,
+            Rule80.CODE, Rule83.CODE, Rule84.CODE, Rule85.CODE, Rule89.CODE,
+            Rule93.CODE, Rule94.CODE, Rule95.CODE, Rule96.CODE, Rule96a.CODE, Rule97.CODE, Rule98.CODE,
+            Rule101.CODE, Rule103.CODE, Rule104a.CODE, Rule106.CODE
+    };
+
+    @Test
+    void testObs_05a_OK01() {
+        // jeden subtitle s prostou textovou hodnotou, obs999 jej nehlásí
+        String[] okRules = Arrays.copyOf(OBS5A_OK_RULES, OBS5A_OK_RULES.length + 2);
+        okRules[OBS5A_OK_RULES.length] = Rule05a.CODE;
+        okRules[OBS5A_OK_RULES.length + 1] = Rule999.CODE;
+        testInherent("05-KONTROLA OBSAHU/005a_OK1.xml",
+                ValidationStatus.OK,
+                okRules,
+                new String[]{});
+    }
+
+    @Test
+    void testObs_05a_OK02() {
+        // subtitle neuveden - mimo archivní pomůcku je volitelný
+        String[] okRules = Arrays.copyOf(OBS5A_OK_RULES, OBS5A_OK_RULES.length + 2);
+        okRules[OBS5A_OK_RULES.length] = Rule05a.CODE;
+        okRules[OBS5A_OK_RULES.length + 1] = Rule999.CODE;
+        testInherent("05-KONTROLA OBSAHU/056_OK1.xml",
+                ValidationStatus.OK,
+                okRules,
+                new String[]{});
+    }
+
+    @Test
+    void testObs_05a_chyba01() {
+        // opakovaný subtitle
+        testInherent("05-KONTROLA OBSAHU/005a_chyba1.xml",
+                ValidationStatus.ERROR,
+                OBS5A_OK_RULES,
+                new String[]{Rule05a.CODE});
+        assertObs5aError("05-KONTROLA OBSAHU/005a_chyba1.xml", BaseCode.DUPLICITA);
+    }
+
+    @Test
+    void testObs_05a_chyba02() {
+        // subtitle se smíšeným obsahem (vnořený emph)
+        testInherent("05-KONTROLA OBSAHU/005a_chyba2.xml",
+                ValidationStatus.ERROR,
+                OBS5A_OK_RULES,
+                new String[]{Rule05a.CODE});
+        assertObs5aError("05-KONTROLA OBSAHU/005a_chyba2.xml", BaseCode.CHYBNA_HODNOTA_ELEMENTU);
+    }
+
+    @Test
+    void testObs_05a_chyba03() {
+        // subtitle jen s bílými znaky; subtitle je označen jako ověřený, obs999 jej nehlásí
+        String[] okRules = Arrays.copyOf(OBS5A_OK_RULES, OBS5A_OK_RULES.length + 1);
+        okRules[OBS5A_OK_RULES.length] = Rule999.CODE;
+        testInherent("05-KONTROLA OBSAHU/005a_chyba3.xml",
+                ValidationStatus.ERROR,
+                okRules,
+                new String[]{Rule05a.CODE});
+        assertObs5aError("05-KONTROLA OBSAHU/005a_chyba3.xml", BaseCode.CHYBNA_HODNOTA_ELEMENTU);
+    }
+
+    @Test
+    void testObs_05a_pomucka() {
+        // v archivní pomůcce se obs5a nespouští, chybějící subtitle hlásí obs5
+        ValidationLayerResult vlr = validateEad(PATH_TESTDATA + "/05-KONTROLA OBSAHU/005_chyba1.xml",
+                AP2023Profile.FINDING_AID,
+                ValidationLayers.OBSAH);
+        assertEquals(ValidationStatus.ERROR, vlr.getValidationStatus());
+        assertEquals(null, vlr.getPravidlo(Rule05a.CODE));
+        assertEquals(BaseCode.CHYBI_ELEMENT, vlr.getPravidlo(Rule05.CODE).getKodChyby());
+    }
+
+    private void assertObs5aError(String path, BaseCode expectedCode) {
+        ValidationLayerResult vlr = validateEad(PATH_TESTDATA + "/" + path,
+                AP2023Profile.EARK_INHERENT_DESC,
+                ValidationLayers.OBSAH);
+        RuleValidationError err = vlr.getPravidlo(Rule05a.CODE);
+        assertEquals(expectedCode, err.getKodChyby(), () -> "Chyba obs5a: " + err);
     }
 
     @Test
@@ -1337,6 +1431,17 @@ public class EadValidatorL05Test extends EadValidatorTestBase {
                 new String[]{Rule56.CODE});
     }
 
+    @Test
+    void testObs_56_OK01() {
+        // všechny typy jiných datací dle profilu, vč. DISPATCH, DELIVERY, PROCESSING, CLOSING (únor 2025)
+        String[] okRules = Arrays.copyOf(OBS57_OK_RULES, OBS57_OK_RULES.length + 1);
+        okRules[OBS57_OK_RULES.length] = Rule57.CODE;
+        testInherent("05-KONTROLA OBSAHU/056_OK1.xml",
+                ValidationStatus.OK,
+                okRules,
+                new String[]{});
+    }
+
     static final String[] OBS57_OK_RULES = {
             Rule01.CODE, Rule03.CODE, Rule04.CODE, Rule04a.CODE, Rule14.CODE, Rule16.CODE, Rule18.CODE, Rule19.CODE,
             Rule20.CODE, Rule21.CODE, Rule22.CODE, Rule24a.CODE, Rule25.CODE,
@@ -1808,6 +1913,33 @@ public class EadValidatorL05Test extends EadValidatorTestBase {
     }
 
     @Test
+    void testObs_74a_OK01() {
+        // profil 2026: koroborace a pořadí otisku u typářů a otisků, počet otisků i u listin
+        testInherent("05-KONTROLA OBSAHU/074a_OK1.xml",
+                ValidationStatus.OK,
+                OBS57_OK_RULES,
+                new String[]{});
+    }
+
+    @Test
+    void testObs_74a_OK02() {
+        // profil 2024: tolerance koroborace a pořadí otisku u listin
+        testInherent("05-KONTROLA OBSAHU/074a_OK2.xml",
+                ValidationStatus.OK,
+                OBS57_OK_RULES,
+                new String[]{});
+    }
+
+    @Test
+    void testObs_74a_chyba02() {
+        // profil 2026: koroborace u listiny není povolena
+        testInherent("05-KONTROLA OBSAHU/074a_chyba2.xml",
+                ValidationStatus.ERROR,
+                new String[]{Rule74.CODE, Rule74a.CODE, Rule74b.CODE, Rule74c.CODE},
+                new String[]{Rule999.CODE});
+    }
+
+    @Test
     void testObs_74b_chyba01() {
         testPomucka("05-KONTROLA OBSAHU/074b_chyba1.xml",
                 ValidationStatus.ERROR,
@@ -1843,6 +1975,53 @@ public class EadValidatorL05Test extends EadValidatorTestBase {
                     Rule60.CODE, Rule61.CODE, Rule62.CODE, Rule63.CODE, Rule64.CODE, Rule65.CODE, Rule66.CODE, Rule67.CODE, Rule68.CODE, Rule69.CODE,
                     Rule70.CODE, Rule71.CODE, Rule72.CODE, Rule73.CODE, Rule74.CODE, Rule74a.CODE, Rule74b.CODE},
                 new String[]{Rule74c.CODE});
+    }
+
+    @Test
+    void testObs_74_OK01() {
+        // profil 2026: legenda u libovolného druhu (item, ele, otd), písmo WRITING,
+        // strukturovaná podoba techniky vč. barevnosti COLOR, popis obrazu u otd
+        testInherent("05-KONTROLA OBSAHU/074_OK1.xml",
+                ValidationStatus.OK,
+                OBS57_OK_RULES,
+                new String[]{});
+    }
+
+    @Test
+    void testObs_74b_OK01() {
+        // profil 2024: tolerance původních hodnot WRITTING a COLOUR,
+        // kombinace textové a strukturované podoby techniky není vynucována
+        testInherent("05-KONTROLA OBSAHU/074b_OK1.xml",
+                ValidationStatus.OK,
+                OBS57_OK_RULES,
+                new String[]{});
+    }
+
+    @Test
+    void testObs_74b_chyba03() {
+        // profil 2026: kombinace TECHNIQUE a COLOR
+        testInherent("05-KONTROLA OBSAHU/074b_chyba3.xml",
+                ValidationStatus.ERROR,
+                new String[]{Rule74.CODE, Rule74a.CODE, Rule74c.CODE},
+                new String[]{Rule74b.CODE});
+    }
+
+    @Test
+    void testObs_74b_chyba04() {
+        // profil 2026: odřádkování ve strukturované podobě
+        testInherent("05-KONTROLA OBSAHU/074b_chyba4.xml",
+                ValidationStatus.ERROR,
+                new String[]{Rule74.CODE, Rule74a.CODE, Rule74c.CODE},
+                new String[]{Rule74b.CODE});
+    }
+
+    @Test
+    void testObs_74b_chyba05() {
+        // profil 2026: původní hodnota WRITTING není povolena
+        testInherent("05-KONTROLA OBSAHU/074b_chyba5.xml",
+                ValidationStatus.ERROR,
+                new String[]{Rule74.CODE, Rule74a.CODE, Rule74b.CODE, Rule74c.CODE},
+                new String[]{Rule999.CODE});
     }
 
     @Test
@@ -2343,6 +2522,33 @@ public class EadValidatorL05Test extends EadValidatorTestBase {
     }
 
     @Test
+    void testObs_103_chyba02_kontext() {
+        // role zpracovatel (PROCESSOR) se používá jen v inherentním popisu
+        testKontext("05-KONTROLA OBSAHU/103_chyba2.xml",
+                ValidationStatus.ERROR,
+                new String[]{Rule101.CODE, Rule104a.CODE},
+                new String[]{Rule103.CODE});
+    }
+
+    @Test
+    void testObs_103a_OK01_inherent() {
+        // role zpracovatel (PROCESSOR) v inherentním popisu
+        testInherent("05-KONTROLA OBSAHU/103a_OK1.xml",
+                ValidationStatus.OK,
+                new String[]{Rule101.CODE, Rule103a.CODE, Rule104a.CODE, Rule105.CODE, Rule999.CODE},
+                new String[]{});
+    }
+
+    @Test
+    void testObs_103a_chyba01_inherent() {
+        // neplatná role v inherentním popisu
+        testInherent("05-KONTROLA OBSAHU/103a_chyba1.xml",
+                ValidationStatus.ERROR,
+                new String[]{Rule101.CODE, Rule104a.CODE, Rule105.CODE},
+                new String[]{Rule103a.CODE});
+    }
+
+    @Test
     void testObs_104_chyba01() {
         testPomucka("05-KONTROLA OBSAHU/104_chyba1.xml",
                 ValidationStatus.ERROR,
@@ -2358,7 +2564,8 @@ public class EadValidatorL05Test extends EadValidatorTestBase {
                     Rule93.CODE, Rule94.CODE, Rule95.CODE, Rule97.CODE,
                     Rule103.CODE
                 },
-                new String[]{Rule104.CODE});
+                // obs104 je dočasně nahrazeno obs104a (slabé entity, elzasw/ead3doc#62)
+                new String[]{Rule104a.CODE});
     }
 
     @Test
@@ -2367,6 +2574,53 @@ public class EadValidatorL05Test extends EadValidatorTestBase {
                 ValidationStatus.ERROR,
                 new String[]{},
                 new String[]{Rule104a.CODE});
+    }
+
+    // Slabé entity (8.2.3) jsou do rozhodnutí elzasw/ead3doc#62 dočasně povoleny ve všech profilech
+    static final String[] WEAK_ENTITY_OK_RULES = new String[] {
+            Rule101.CODE, Rule103.CODE, Rule104a.CODE, Rule105.CODE, Rule999.CODE
+    };
+
+    @Test
+    void testObs_104a_OK01_pomucka() {
+        testPomucka("05-KONTROLA OBSAHU/104a_OK1.xml",
+                ValidationStatus.OK,
+                WEAK_ENTITY_OK_RULES,
+                new String[]{});
+    }
+
+    @Test
+    void testObs_104a_OK02_popis() {
+        testPopis("05-KONTROLA OBSAHU/104a_OK2.xml",
+                ValidationStatus.OK,
+                WEAK_ENTITY_OK_RULES,
+                new String[]{});
+    }
+
+    @Test
+    void testObs_104a_OK03_kontext() {
+        // kontextový popis se slabými entitami (vč. zděděné)
+        testKontext("05-KONTROLA OBSAHU/104a_OK3.xml",
+                ValidationStatus.OK,
+                WEAK_ENTITY_OK_RULES,
+                new String[]{});
+    }
+
+    @Test
+    void testObs_105_OK01_inherent() {
+        // úplně popsaná entita v inherentním popisu
+        testInherent("05-KONTROLA OBSAHU/105_OK1.xml",
+                ValidationStatus.OK,
+                WEAK_ENTITY_OK_RULES,
+                new String[]{});
+    }
+
+    @Test
+    void testObs_105_chyba02_inherent() {
+        testInherent("05-KONTROLA OBSAHU/105_chyba2.xml",
+                ValidationStatus.ERROR,
+                new String[]{Rule101.CODE, Rule103.CODE, Rule104a.CODE},
+                new String[]{Rule105.CODE});
     }
 
     @Test
@@ -2446,6 +2700,13 @@ public class EadValidatorL05Test extends EadValidatorTestBase {
             String[] oks,
             String[] fails) {
         testObs(path, AP2023Profile.EARK_INHERENT_DESC, status, oks, fails);
+    }
+
+    private void testKontext(String path,
+            ValidationStatus status,
+            String[] oks,
+            String[] fails) {
+        testObs(path, AP2023Profile.EARK_CONTEXTUAL_DESC, status, oks, fails);
     }
 
     private void testObs(String path,

@@ -8,3 +8,15 @@ První verze pravidel
 
 * Upraveno pravidlo <<DAAIP2024_dat02,dat02>> - při chybné struktuře balíčku v kontejneru ZIP je hlášena srozumitelná chyba (dříve neočekávané selhání validace)
 * Balíček s METS dle E-ARK CSIP bez platného atributu PROFILE je nově automaticky rozpoznán jako DA/AIP a chybu hlásí pravidlo <<DAAIP2024_obs05,obs05>> (dříve chyba "Unknown validation profile")
+
+== v3, 28.11.2026
+
+* Upraveno pravidlo <<DAAIP2024_fls04,fls04>> - změnový SIP smí kromě PACKAGE-INFO.xml obsahovat další soubory PREMIS (např. PREMIS.xml), které se kontrolují jako metadata (dříve chyba "Nepodporovaný typ PREMIS")
+* Nové pravidlo <<DAAIP2024_fls06,fls06>> - ve změnovém SIP musí být vznik každého kontextuálního archivního popisu zdokumentován událostí v souboru PREMIS (CZDAP-IPM0002)
+* Upraveno pravidlo <<DAAIP2024_fls05,fls05>> - kontextuální archivní popis (dmdSec s GROUPID="CONTEXTUAL") se kontroluje profilem kontextuálního popisu (dříve profilem inherentního popisu, např. archdesc musí mít level="fonds"); pravidlo se nově uplatní i ve změnovém SIP, kde se EAD-CONTEXT.xml dříve nekontroloval
+* Nové pravidlo <<DAAIP2024_fls07,fls07>> - kontrolní součty souborů musí odpovídat hodnotám uvedeným v METS.xml (dříve se kontrolovala jen přítomnost atributů CHECKSUM a CHECKSUMTYPE)
+* Nová pravidla <<DAAIP2024_fls08,fls08>> a <<DAAIP2024_fls09,fls09>> - kontrolní součty (sha512) a velikosti souborů uvedené v PREMIS musí odpovídat hodnotám v METS.xml (CZDAX-PMP0101, CZDAX-PMP0104, CZDAX-PMP0105)
+* Upraveno pravidlo <<DAAIP2024_obs33,obs33>> - atribut CHECKSUMTYPE u mets/fileSec/fileGrp/file musí mít hodnotu SHA-512 (CZDAX-PMT0521), dříve se kontrolovala jen jeho přítomnost
+* Upraveno pravidlo <<DAAIP2024_fls01,fls01>> - odkaz na soubor mimo adresář balíčku (absolutní cesta nebo `..`) je chybou, dříve byl takový soubor čten a kontrolován
+* Opraveno vyhodnocení celkového výsledku validace - chyba v kterékoli vrstvě kontroly (např. ve vrstvě kontroly souborů) se projeví v celkovém výsledku, dříve ji mohla zakrýt úspěšná vnořená kontrola souboru PREMIS nebo EAD spouštěná po kontrole balíčku
+* Opravena dokumentace pravidel <<DAAIP2024_obs04,obs04>> a <<DAAIP2024_obs04a,obs04a>> - doplněn chybějící popis pravidla obs04 (AIP a DIP), pravidlo obs04a se uplatní jen ve změnovém SIP

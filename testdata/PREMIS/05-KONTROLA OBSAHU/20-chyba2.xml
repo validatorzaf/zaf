@@ -82,7 +82,7 @@
             <agentIdentifierValue>uuid-d94c6d7f-63d9-46d2-8b76-af2de414ad7b</agentIdentifierValue>
         </agentIdentifier>
         <agentName>Abraham, Jan (WHOIS_CISLO_UK: 45218052)</agentName>
-        <agentType>org</agentType>
+        <agentType>per</agentType>
     </agent>
 </premis>
 

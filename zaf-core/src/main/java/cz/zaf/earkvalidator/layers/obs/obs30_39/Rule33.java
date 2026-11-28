@@ -15,6 +15,7 @@ import cz.zaf.earkvalidator.eark.ValidatorId;
 import cz.zaf.schema.mets_1_12_1.FileType;
 import cz.zaf.schema.mets_1_12_1.MetsType.FileSec;
 import cz.zaf.schema.mets_1_12_1.MetsType.FileSec.FileGrp;
+import cz.zaf.schemas.mets.MetsNS;
 
 public class Rule33 extends AipRule {
 	public static final String CODE = "obs33";
@@ -83,7 +84,10 @@ public class Rule33 extends AipRule {
 		//CZDAX-PMT0521
 		String checksumType = file.getCHECKSUMTYPE();
 		if(StringUtils.isEmpty(checksumType)) {
-			throw new ZafException(BaseCode.CHYBI_ATRIBUT, "Nenalezen atribut mets/filesec/fileGrp/file/@CHECKSUMTYPE.", ctx.formatMetsPosition(file));						
+			throw new ZafException(BaseCode.CHYBI_ATRIBUT, "Nenalezen atribut mets/filesec/fileGrp/file/@CHECKSUMTYPE.", ctx.formatMetsPosition(file));
+		}
+		if(!MetsNS.CHECKSUMTYPE_SHA_512.equals(checksumType)) {
+			throw new ZafException(BaseCode.CHYBNA_HODNOTA_ATRIBUTU, "Atribut mets/filesec/fileGrp/file/@CHECKSUMTYPE nemá hodnotu SHA-512, hodnota: "+checksumType+".", ctx.formatMetsPosition(file));
 		}
 		//CZDAX-PMT0522
 		String ownerid = file.getOWNERID();
