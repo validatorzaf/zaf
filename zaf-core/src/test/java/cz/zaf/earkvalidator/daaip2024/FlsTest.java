@@ -102,6 +102,46 @@ public class FlsTest extends AipValidatorTestBase  {
     }
 
     /**
+     * Změnový balíček s kontextuálním popisem s volitelným control/filedesc/titlestmt/subtitle
+     * (obs5a, #71). Subtitle se mimo archivní pomůcku uvádí volitelně, obs999 jej nehlásí.
+     */
+    @Test
+    void testFls_05_OK06() {
+    	String path = PATH_TESTDATA + "/OK6/04ccc520-c5a9-4c9f-a83f-28d91fd37aa7";
+    	testFlsSipChange("OK6/04ccc520-c5a9-4c9f-a83f-28d91fd37aa7",
+                ValidationStatus.OK,
+                new String[] { Rule01.CODE, Rule02.CODE, Rule04.CODE, Rule05.CODE, Rule06.CODE },
+                new String[] {});
+    	testFull(path, DAAIP2024Profile.SIP_CHANGE, true);
+    	testEadContextSubtitle(path, ValidationStatus.OK);
+    }
+
+    /**
+     * Změnový balíček s kontextuálním popisem s opakovaným subtitle (obs5a, #71).
+     */
+    @Test
+    void testFls_05_CHYBA03() {
+    	String path = PATH_TESTDATA + "/07-KONTROLA SOUBORU/05-CHYBA03/04ccc520-c5a9-4c9f-a83f-28d91fd37aa7";
+    	testFlsSipChange("07-KONTROLA SOUBORU/05-CHYBA03/04ccc520-c5a9-4c9f-a83f-28d91fd37aa7",
+                ValidationStatus.OK,
+                new String[] { Rule01.CODE, Rule02.CODE, Rule04.CODE, Rule05.CODE, Rule06.CODE },
+                new String[] {});
+    	testFull(path, DAAIP2024Profile.SIP_CHANGE, false);
+    	testEadContextSubtitle(path, ValidationStatus.ERROR);
+    }
+
+    private void testEadContextSubtitle(String path, ValidationStatus status) {
+    	String obs5a = cz.zaf.eadvalidator.ap2023.layers.obs.obs00_09.Rule05a.CODE;
+    	String obs999 = cz.zaf.eadvalidator.ap2023.layers.obs.obs900_999.Rule999.CODE;
+    	testAip(path, DAAIP2024Profile.SIP_CHANGE,
+    			cz.zaf.eadvalidator.ap2023.ValidationLayers.OBSAH,
+    			status,
+    			status == ValidationStatus.OK ? new String[] { obs5a, obs999 } : new String[] {},
+    			status == ValidationStatus.OK ? new String[] {} : new String[] { obs5a },
+    			EAD_CONTEXT_PATH);
+    }
+
+    /**
      * Kontrola obsahu EAD-CONTEXT.xml ve vnořené kontrole EAD.
      * Pravidlo obs35 je jen v profilu kontextuálního popisu.
      */
