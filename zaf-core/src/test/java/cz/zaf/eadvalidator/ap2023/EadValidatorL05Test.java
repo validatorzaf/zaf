@@ -1819,6 +1819,33 @@ public class EadValidatorL05Test extends EadValidatorTestBase {
     }
 
     @Test
+    void testObs_74a_OK01() {
+        // profil 2026: koroborace a pořadí otisku u typářů a otisků, počet otisků i u listin
+        testInherent("05-KONTROLA OBSAHU/074a_OK1.xml",
+                ValidationStatus.OK,
+                OBS57_OK_RULES,
+                new String[]{});
+    }
+
+    @Test
+    void testObs_74a_OK02() {
+        // profil 2024: tolerance koroborace a pořadí otisku u listin
+        testInherent("05-KONTROLA OBSAHU/074a_OK2.xml",
+                ValidationStatus.OK,
+                OBS57_OK_RULES,
+                new String[]{});
+    }
+
+    @Test
+    void testObs_74a_chyba02() {
+        // profil 2026: koroborace u listiny není povolena
+        testInherent("05-KONTROLA OBSAHU/074a_chyba2.xml",
+                ValidationStatus.ERROR,
+                new String[]{Rule74.CODE, Rule74a.CODE, Rule74b.CODE, Rule74c.CODE},
+                new String[]{Rule999.CODE});
+    }
+
+    @Test
     void testObs_74b_chyba01() {
         testPomucka("05-KONTROLA OBSAHU/074b_chyba1.xml",
                 ValidationStatus.ERROR,

@@ -852,15 +852,13 @@ Aktivní:: archivní pomůcka, archivní popis, inherentní popis v balíčku, k
 
 [horizontal]
 
-Pravidlo:: Každý element <physdescstructured> s atributem "physdescstructuredtype" o hodnotě "materialtype" a zároveň atributem "coverage" o hodnotě "whole",
-který obsahuje element <unittype> s některou z následujících hodnot:
-* lio
-* lip,
+Pravidlo:: Každý element <physdescstructured> s atributem "physdescstructuredtype" o hodnotě "materialtype" a zároveň atributem "coverage" o hodnotě "whole"
 může obsahovat element <physfacet> s atributem "localtype" o některé z následujících hodnot:
-* CORROBORATIO
-* IMPRINT_COUNT
-* IMPRINT_ORDER.
+* CORROBORATIO, pokud obsahuje element <unittype> s hodnotou pec, raz nebo otd,
+* IMPRINT_COUNT, pokud obsahuje element <unittype> s hodnotou lio, lip, pec, raz nebo otd,
+* IMPRINT_ORDER, pokud obsahuje element <unittype> s hodnotou pec, raz nebo otd.
 Element <physfacet> obsahuje pouze prostý text a s vybranou hodnotou atributu se může vyskytovat nejvýše jednou.
+Pro profily vydané před květnem 2026 jsou hodnoty CORROBORATIO a IMPRINT_ORDER tolerovány také u elementu <unittype> s hodnotou lio nebo lip.
 
 Kód:: obs74a
 Zdroj:: Část 6.4, 6.5 a 6.6 profilu EAD3 MV ČR

@@ -44,5 +44,6 @@
 
 * Upraveno pravidlo <<AP2023_obs56>> - doplněny typy jiných datací dle profilu EAD3 (únor 2025): DISPATCH (datace odeslání), DELIVERY (datace doručení), PROCESSING (datace vyřízení), CLOSING (datace uzavření)
 * Upraveno pravidlo <<AP2023_obs74>> - hodnota LEGEND přesunuta do pravidla <<AP2023_obs74c>>, pravidlo kontroluje jen IMPRINT_IMAGE u druhů pec, raz, otd
+* Upraveno pravidlo <<AP2023_obs74a>> - druhy archiválií podle příkladů profilu a ZP: koroborace (CORROBORATIO) a pořadí otisku (IMPRINT_ORDER) u druhů pec, raz, otd (dříve jen lio, lip), počet otisků (IMPRINT_COUNT) u druhů lio, lip, pec, raz, otd; pro profily před květnem 2026 tolerovány CORROBORATIO a IMPRINT_ORDER také u lio, lip
 * Upraveno pravidlo <<AP2023_obs74b>> - doplněna barevnost COLOR, písmo podle profilu z března 2026 jako WRITING (dříve WRITTING); pro profily od května 2026 kontrola, že textová podoba techniky (TECHNIQUE) není kombinována se strukturovanou podobou a hodnoty strukturované podoby neobsahují odřádkování; pro profily před květnem 2026 tolerovány hodnoty WRITTING a COLOUR
 * Upraveno pravidlo <<AP2023_obs74c>> - legenda (LEGEND) povolena u libovolného druhu archiválie, profil prvek popisu na druh neomezuje
