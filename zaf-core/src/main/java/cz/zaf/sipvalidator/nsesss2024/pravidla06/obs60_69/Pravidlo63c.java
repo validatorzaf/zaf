@@ -31,6 +31,7 @@ public class Pravidlo63c extends K06PravidloBase {
     protected void kontrola() {
         List<Element> zakladniEntity = metsParser.getZakladniEntity();
         int aktualniRok = this.kontrola.getLocalDate().getYear();
+        Date zacatekRoku = parseDatum(aktualniRok + "-01-01");
         if (!CollectionUtils.isEmpty(zakladniEntity)) {
             for (Element elZaklEntita : zakladniEntity) {
                 String zaklEntName = elZaklEntita.getNodeName();
@@ -40,7 +41,10 @@ public class Pravidlo63c extends K06PravidloBase {
                         nastavChybu(BaseCode.CHYBI_ELEMENT, "Nenalezen element <nsesss:Datum>.", getMistoChyby(elZaklEntita), getEntityId(elZaklEntita));
                     } else {
                         String datumStr = elDatum.getTextContent();
-                        if (!jeNizsiNez(elDatum, datumStr, aktualniRok)) {
+                        Date datum = parseDatum(datumStr);
+                        if (datum == null) {
+                            nastavChybu(BaseCode.CHYBNA_HODNOTA_ELEMENTU, "Element <nsesss:Datum> obsahuje datum v nesprávném formátu: " + datumStr + ".", getMistoChyby(elDatum), getEntityId(elZaklEntita));
+                        } else if (!datum.before(zacatekRoku)) {
                             nastavChybu(BaseCode.CHYBNA_HODNOTA_ELEMENTU, "Element <nsesss:Datum> obsahuje datum, jehož rok není nižší než aktuální rok: " + datumStr + ".", getMistoChyby(elDatum), getEntityId(elZaklEntita));
                         }
                     }
@@ -49,19 +53,15 @@ public class Pravidlo63c extends K06PravidloBase {
         }
     }
 
-    private static boolean jeNizsiNez(Element elDatum, String dateStr, int aktualniRok) {
-        boolean valid;
+    /**
+     * @return datum nebo null, pokud hodnota není ve formátu yyyy-MM-dd
+     */
+    private static Date parseDatum(String datumStr) {
         try {
-            Date date = DateUtils.parseDate(dateStr, "yyyy-MM-dd");
-            Date limit = DateUtils.parseDate(aktualniRok + "-01-01", "yyyy-MM-dd");
-            valid = date.before(limit);
-            return valid;
-
+            return DateUtils.parseDate(datumStr, "yyyy-MM-dd");
         } catch (ParseException e) {
-            nastavChybu(BaseCode.CHYBNA_HODNOTA_ELEMENTU,
-                    "Element <nsesss:Datum> obsahuje datum v nesprávném formátu: " + dateStr + ".", elDatum);
+            return null;
         }
-        return false;
     }
 
 }

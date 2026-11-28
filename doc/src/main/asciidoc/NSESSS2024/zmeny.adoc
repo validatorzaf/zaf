@@ -28,3 +28,4 @@
 == v5, 28.11.2026
 
 * Opraven popis chyby pravidel <<NSESSS2024_obs63a,obs63a>>, <<NSESSS2024_obs63b,obs63b>> a <<NSESSS2024_obs63c,obs63c>> (dříve chybně „Chybí odůvodnění vyřízení jiným způsobem.“) a hlášení chyby u roku, který není nižší než aktuální rok; v dokumentaci opraven zdroj pravidel na § 15 odst. 3 vyhlášky č. 259/2012 Sb.
+* Pravidla obs63a, obs63b a obs63c uvádí identifikátor základní entity i u chyby nesprávného formátu data
