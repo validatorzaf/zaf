@@ -25,7 +25,7 @@
         <digiprovMD ID="uuid-072714bb-17a2-4aca-a83e-6c7d547f955e" GROUPID="PRESERVATION" STATUS="CURRENT">
             <mdRef xlink:type="simple" xlink:href="metadata/preservation/PACKAGE-INFO.xml" MDTYPE="PREMIS" LOCTYPE="URL" MIMETYPE="application/xml" 
                    SIZE="3656" 
-                   CHECKSUM="dd5062ecb1e00d38e3f0bf38904854d165b243754f65e9fe269ea2e3cb1c158ecc82b5845bca8b9dc446ff43228566a726b0caf0bda21ef0de43499be77eb385" CHECKSUMTYPE="SHA-512" CREATED="2024-10-08T10:41:45+02:00"/>
+                   CHECKSUM="f92c6bcb0ec8a1d5baf56fa4d3d9feb677a23fdcc37ceeaffcf14bb117c7d7a0c03d38b50a25e53893647c899d01b1e957a11c64df12ca1c60e0c5e82cf4b277" CHECKSUMTYPE="SHA-512" CREATED="2024-10-08T10:41:45+02:00"/>
         </digiprovMD>
     </amdSec>
     <structMap ID="uuid-23650ffd-46ee-427d-bdee-00a6d378c6b9" TYPE="PHYSICAL" LABEL="CSIP">
