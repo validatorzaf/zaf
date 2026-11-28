@@ -117,6 +117,32 @@ public class FlsTest extends AipValidatorTestBase  {
     }
 
     /**
+     * Změnový balíček s kontextuálním popisem podle profilu CZ_EAD3_PROFILE_20260501 (#70):
+     * jiné datace DISPATCH a DELIVERY (obs56), barevnost COLOR a písmo WRITING (obs74b),
+     * legenda LEGEND u druhu lio (obs74c).
+     */
+    @Test
+    void testFls_05_OK07() {
+    	String path = PATH_TESTDATA + "/OK7/04ccc520-c5a9-4c9f-a83f-28d91fd37aa7";
+    	testFlsSipChange("OK7/04ccc520-c5a9-4c9f-a83f-28d91fd37aa7",
+                ValidationStatus.OK,
+                new String[] { Rule01.CODE, Rule02.CODE, Rule04.CODE, Rule05.CODE, Rule06.CODE },
+                new String[] {});
+    	testFull(path, DAAIP2024Profile.SIP_CHANGE, true);
+    	testAip(path, DAAIP2024Profile.SIP_CHANGE,
+    			cz.zaf.eadvalidator.ap2023.ValidationLayers.OBSAH,
+    			ValidationStatus.OK,
+    			new String[] {
+    					cz.zaf.eadvalidator.ap2023.layers.obs.obs00_09.Rule05a.CODE,
+    					cz.zaf.eadvalidator.ap2023.layers.obs.obs50_59.Rule56.CODE,
+    					cz.zaf.eadvalidator.ap2023.layers.obs.obs70_79.Rule74b.CODE,
+    					cz.zaf.eadvalidator.ap2023.layers.obs.obs70_79.Rule74c.CODE,
+    					cz.zaf.eadvalidator.ap2023.layers.obs.obs900_999.Rule999.CODE },
+    			new String[] {},
+    			EAD_CONTEXT_PATH);
+    }
+
+    /**
      * Změnový balíček s kontextuálním popisem s opakovaným subtitle (obs5a, #71).
      */
     @Test
