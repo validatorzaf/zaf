@@ -2536,7 +2536,8 @@ public class EadValidatorL05Test extends EadValidatorTestBase {
                     Rule93.CODE, Rule94.CODE, Rule95.CODE, Rule97.CODE,
                     Rule103.CODE
                 },
-                new String[]{Rule104.CODE});
+                // obs104 je dočasně nahrazeno obs104a (slabé entity, elzasw/ead3doc#62)
+                new String[]{Rule104a.CODE});
     }
 
     @Test
@@ -2545,6 +2546,53 @@ public class EadValidatorL05Test extends EadValidatorTestBase {
                 ValidationStatus.ERROR,
                 new String[]{},
                 new String[]{Rule104a.CODE});
+    }
+
+    // Slabé entity (8.2.3) jsou do rozhodnutí elzasw/ead3doc#62 dočasně povoleny ve všech profilech
+    static final String[] WEAK_ENTITY_OK_RULES = new String[] {
+            Rule101.CODE, Rule103.CODE, Rule104a.CODE, Rule105.CODE, Rule999.CODE
+    };
+
+    @Test
+    void testObs_104a_OK01_pomucka() {
+        testPomucka("05-KONTROLA OBSAHU/104a_OK1.xml",
+                ValidationStatus.OK,
+                WEAK_ENTITY_OK_RULES,
+                new String[]{});
+    }
+
+    @Test
+    void testObs_104a_OK02_popis() {
+        testPopis("05-KONTROLA OBSAHU/104a_OK2.xml",
+                ValidationStatus.OK,
+                WEAK_ENTITY_OK_RULES,
+                new String[]{});
+    }
+
+    @Test
+    void testObs_104a_OK03_kontext() {
+        // kontextový popis se slabými entitami (vč. zděděné)
+        testKontext("05-KONTROLA OBSAHU/104a_OK3.xml",
+                ValidationStatus.OK,
+                WEAK_ENTITY_OK_RULES,
+                new String[]{});
+    }
+
+    @Test
+    void testObs_105_OK01_inherent() {
+        // úplně popsaná entita v inherentním popisu
+        testInherent("05-KONTROLA OBSAHU/105_OK1.xml",
+                ValidationStatus.OK,
+                WEAK_ENTITY_OK_RULES,
+                new String[]{});
+    }
+
+    @Test
+    void testObs_105_chyba02_inherent() {
+        testInherent("05-KONTROLA OBSAHU/105_chyba2.xml",
+                ValidationStatus.ERROR,
+                new String[]{Rule101.CODE, Rule103.CODE, Rule104a.CODE},
+                new String[]{Rule105.CODE});
     }
 
     @Test
@@ -2624,6 +2672,13 @@ public class EadValidatorL05Test extends EadValidatorTestBase {
             String[] oks,
             String[] fails) {
         testObs(path, AP2023Profile.EARK_INHERENT_DESC, status, oks, fails);
+    }
+
+    private void testKontext(String path,
+            ValidationStatus status,
+            String[] oks,
+            String[] fails) {
+        testObs(path, AP2023Profile.EARK_CONTEXTUAL_DESC, status, oks, fails);
     }
 
     private void testObs(String path,

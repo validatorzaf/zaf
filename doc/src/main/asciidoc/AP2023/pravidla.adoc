@@ -1185,7 +1185,7 @@ Pravidlo:: Element <relation>, který má atribut "relationtype" o hodnotě "cpf
 Kód:: obs104
 Zdroj:: Část 8.2.1 a 8.2.2 profilu EAD3 MV ČR
 Popis chyby:: Element <relation>, který má atribut "relationtype" o hodnotě "cpfrelation" nebo "resourcerelation", neobsahuje element <relationentry> a/nebo element <descriptivenote>. Případně je element <relationentry> prázdný.
-Aktivní:: archivní pomůcka, archivní popis, kontextový popis v balíčku
+Aktivní:: neaktivní
 
 [[AP2023_obs104a]]
 == obs104a
@@ -1196,7 +1196,7 @@ Pravidlo:: Element <relation>, který má atribut "relationtype" o hodnotě "cpf
 Kód:: obs104a
 Zdroj:: Část 8.2.3 profilu EAD3 MV ČR
 Popis chyby:: Element <relation>, který má atribut "relationtype" o hodnotě "cpfrelation" nebo "resourcerelation", neobsahuje element <relationentry>.
-Aktivní:: inherentní popis v balíčku
+Aktivní:: archivní pomůcka, archivní popis, inherentní popis v balíčku, kontextový popis v balíčku
 
 [[AP2023_obs105]]
 == obs105
@@ -1207,7 +1207,7 @@ Pravidlo:: Element <descriptivenote> obsahuje právě jeden element <p>, který 
 Kód:: obs105
 Zdroj:: Část 8.2.1 a 8.2.2 profilu EAD3 MV ČR
 Popis chyby:: Element <descriptivenote> neobsahuje právě jeden element <p> nebo element <p> neobsahuje právě jeden element <ptr>. Případně element <ptr> nemá atribut "target" nebo tento atribut neobsahuje požadovanou hodnotu.
-Aktivní:: archivní pomůcka, archivní popis, kontextový popis v balíčku
+Aktivní:: archivní pomůcka, archivní popis, inherentní popis v balíčku, kontextový popis v balíčku
 
 [[AP2023_obs106]]
 == obs106
