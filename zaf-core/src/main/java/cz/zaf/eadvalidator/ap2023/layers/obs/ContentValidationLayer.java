@@ -14,6 +14,7 @@ import cz.zaf.eadvalidator.ap2023.layers.obs.obs00_09.Rule03;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs00_09.Rule04;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs00_09.Rule04a;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs00_09.Rule05;
+import cz.zaf.eadvalidator.ap2023.layers.obs.obs00_09.Rule05a;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs00_09.Rule06;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs00_09.Rule07;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs00_09.Rule08;
@@ -120,6 +121,7 @@ public class ContentValidationLayer extends BaseValidationLayer<EadValidationCon
             Rule03.class,
             Rule04.class,
             Rule04a.class,
+            Rule05a.class,
             Rule14.class,
             Rule16.class,
             Rule18.class,
@@ -292,6 +294,7 @@ public class ContentValidationLayer extends BaseValidationLayer<EadValidationCon
             Rule03.class,
             Rule04.class,
             Rule04a.class,
+            Rule05a.class,
             Rule14.class,
             Rule16.class,
             Rule18.class,
@@ -370,6 +373,7 @@ public class ContentValidationLayer extends BaseValidationLayer<EadValidationCon
             Rule03.class,
             Rule04.class,
             Rule04a.class,
+            Rule05a.class,
             Rule14.class,
             Rule16.class,
             Rule18.class,

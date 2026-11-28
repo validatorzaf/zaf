@@ -17,6 +17,7 @@ import cz.zaf.eadvalidator.ap2023.layers.obs.obs00_09.Rule03;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs00_09.Rule04;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs00_09.Rule04a;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs00_09.Rule05;
+import cz.zaf.eadvalidator.ap2023.layers.obs.obs00_09.Rule05a;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs00_09.Rule06;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs00_09.Rule07;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs00_09.Rule08;
@@ -317,6 +318,98 @@ public class EadValidatorL05Test extends EadValidatorTestBase {
                 new String[]{Rule01.CODE, Rule02.CODE, Rule03.CODE, Rule04.CODE,
                     Rule60.CODE, Rule61.CODE, Rule62.CODE, Rule63.CODE, Rule64.CODE, Rule65.CODE, Rule66.CODE, Rule67.CODE, Rule68.CODE, Rule69.CODE, Rule72.CODE},
                 new String[]{Rule05.CODE});
+    }
+
+    /**
+     * Pravidla, která musí projít u inherentního popisu odvozeného z 056_OK1.xml
+     * (obs5a: volitelný subtitle mimo archivní pomůcku).
+     */
+    static final String[] OBS5A_OK_RULES = {
+            Rule01.CODE, Rule03.CODE, Rule04.CODE, Rule04a.CODE, Rule14.CODE, Rule16.CODE, Rule18.CODE, Rule19.CODE,
+            Rule20.CODE, Rule21.CODE, Rule22.CODE, Rule24a.CODE, Rule25.CODE,
+            Rule31.CODE, Rule35a.CODE, Rule36a.CODE, Rule36b.CODE, Rule37a.CODE, Rule38.CODE,
+            Rule42.CODE, Rule43.CODE, Rule44.CODE, Rule45a.CODE, Rule49.CODE,
+            Rule50.CODE, Rule50a.CODE, Rule51.CODE, Rule52.CODE, Rule53.CODE, Rule54.CODE, Rule55.CODE, Rule56.CODE, Rule57.CODE, Rule58.CODE,
+            Rule60.CODE, Rule61.CODE, Rule62.CODE, Rule63.CODE, Rule64.CODE, Rule65.CODE, Rule66.CODE, Rule67.CODE, Rule68.CODE, Rule69.CODE,
+            Rule70.CODE, Rule71.CODE, Rule72.CODE, Rule73.CODE, Rule74.CODE, Rule74a.CODE, Rule74b.CODE, Rule74c.CODE, Rule74d.CODE, Rule75.CODE, Rule77.CODE, Rule78.CODE, Rule79.CODE,
+            Rule80.CODE, Rule83.CODE, Rule84.CODE, Rule85.CODE, Rule89.CODE,
+            Rule93.CODE, Rule94.CODE, Rule95.CODE, Rule96.CODE, Rule96a.CODE, Rule97.CODE, Rule98.CODE,
+            Rule101.CODE, Rule103.CODE, Rule104a.CODE, Rule106.CODE
+    };
+
+    @Test
+    void testObs_05a_OK01() {
+        // jeden subtitle s prostou textovou hodnotou, obs999 jej nehlásí
+        String[] okRules = Arrays.copyOf(OBS5A_OK_RULES, OBS5A_OK_RULES.length + 2);
+        okRules[OBS5A_OK_RULES.length] = Rule05a.CODE;
+        okRules[OBS5A_OK_RULES.length + 1] = Rule999.CODE;
+        testInherent("05-KONTROLA OBSAHU/005a_OK1.xml",
+                ValidationStatus.OK,
+                okRules,
+                new String[]{});
+    }
+
+    @Test
+    void testObs_05a_OK02() {
+        // subtitle neuveden - mimo archivní pomůcku je volitelný
+        String[] okRules = Arrays.copyOf(OBS5A_OK_RULES, OBS5A_OK_RULES.length + 2);
+        okRules[OBS5A_OK_RULES.length] = Rule05a.CODE;
+        okRules[OBS5A_OK_RULES.length + 1] = Rule999.CODE;
+        testInherent("05-KONTROLA OBSAHU/056_OK1.xml",
+                ValidationStatus.OK,
+                okRules,
+                new String[]{});
+    }
+
+    @Test
+    void testObs_05a_chyba01() {
+        // opakovaný subtitle
+        testInherent("05-KONTROLA OBSAHU/005a_chyba1.xml",
+                ValidationStatus.ERROR,
+                OBS5A_OK_RULES,
+                new String[]{Rule05a.CODE});
+        assertObs5aError("05-KONTROLA OBSAHU/005a_chyba1.xml", BaseCode.DUPLICITA);
+    }
+
+    @Test
+    void testObs_05a_chyba02() {
+        // subtitle se smíšeným obsahem (vnořený emph)
+        testInherent("05-KONTROLA OBSAHU/005a_chyba2.xml",
+                ValidationStatus.ERROR,
+                OBS5A_OK_RULES,
+                new String[]{Rule05a.CODE});
+        assertObs5aError("05-KONTROLA OBSAHU/005a_chyba2.xml", BaseCode.CHYBNA_HODNOTA_ELEMENTU);
+    }
+
+    @Test
+    void testObs_05a_chyba03() {
+        // subtitle jen s bílými znaky; subtitle je označen jako ověřený, obs999 jej nehlásí
+        String[] okRules = Arrays.copyOf(OBS5A_OK_RULES, OBS5A_OK_RULES.length + 1);
+        okRules[OBS5A_OK_RULES.length] = Rule999.CODE;
+        testInherent("05-KONTROLA OBSAHU/005a_chyba3.xml",
+                ValidationStatus.ERROR,
+                okRules,
+                new String[]{Rule05a.CODE});
+        assertObs5aError("05-KONTROLA OBSAHU/005a_chyba3.xml", BaseCode.CHYBNA_HODNOTA_ELEMENTU);
+    }
+
+    @Test
+    void testObs_05a_pomucka() {
+        // v archivní pomůcce se obs5a nespouští, chybějící subtitle hlásí obs5
+        ValidationLayerResult vlr = validateEad(PATH_TESTDATA + "/05-KONTROLA OBSAHU/005_chyba1.xml",
+                AP2023Profile.FINDING_AID,
+                ValidationLayers.OBSAH);
+        assertEquals(ValidationStatus.ERROR, vlr.getValidationStatus());
+        assertEquals(null, vlr.getPravidlo(Rule05a.CODE));
+        assertEquals(BaseCode.CHYBI_ELEMENT, vlr.getPravidlo(Rule05.CODE).getKodChyby());
+    }
+
+    private void assertObs5aError(String path, BaseCode expectedCode) {
+        ValidationLayerResult vlr = validateEad(PATH_TESTDATA + "/" + path,
+                AP2023Profile.EARK_INHERENT_DESC,
+                ValidationLayers.OBSAH);
+        RuleValidationError err = vlr.getPravidlo(Rule05a.CODE);
+        assertEquals(expectedCode, err.getKodChyby(), () -> "Chyba obs5a: " + err);
     }
 
     @Test

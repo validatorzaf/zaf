@@ -167,6 +167,17 @@ Zdroj:: Část 2.3 profilu EAD3 MV ČR
 Popis chyby:: Element <titlestmt> neobsahuje právě jeden element <subtitle>. Případně element <subtitle> neobsahuje prostou textovou hodnotu.
 Aktivní:: archivní pomůcka
 
+[[AP2023_obs5a]]
+== obs5a
+
+[horizontal]
+
+Pravidlo:: Element <titlestmt> obsahuje nejvýše jeden element <subtitle>. Pokud je uveden, obsahuje prostou textovou hodnotu.
+Kód:: obs5a
+Zdroj:: Část 2.3 profilu EAD3 MV ČR
+Popis chyby:: Element <titlestmt> obsahuje více elementů <subtitle>, případně element <subtitle> neobsahuje prostou textovou hodnotu.
+Aktivní:: archivní popis, inherentní popis v balíčku, kontextový popis v balíčku
+
 [[AP2023_obs6]]
 == obs6
 
