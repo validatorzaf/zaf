@@ -9,6 +9,8 @@ import java.util.List;
 
 import org.apache.commons.codec.digest.DigestUtils;
 
+import cz.zaf.schemas.mets.MetsNS;
+
 /**
  * Algoritmy kontrolních součtů souborů balíčku.
  *
@@ -23,7 +25,7 @@ public final class ChecksumAlgorithms {
 	 * Podporované hodnoty mets/@CHECKSUMTYPE. Shodují se s názvy
 	 * algoritmů v java.security.MessageDigest.
 	 */
-	public static final List<String> SUPPORTED_METS_TYPES = List.of("MD5", "SHA-1", "SHA-256", "SHA-384", "SHA-512");
+	public static final List<String> SUPPORTED_METS_TYPES = List.of("MD5", "SHA-1", "SHA-256", "SHA-384", MetsNS.CHECKSUMTYPE_SHA_512);
 
 	private ChecksumAlgorithms() {
 	}

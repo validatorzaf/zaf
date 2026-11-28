@@ -158,10 +158,7 @@ public class Rule103 extends EadRule {
                     if (!containsRole) {
                         throw new ZafException(BaseCode.CHYBNA_HODNOTA_ATRIBUTU, "Nenalezena požadovaná hodnota atributu linkrole.", ctx.formatEadPosition(relation));
                     }
-                    String title = allowed.get(linkrole);
-                    if (!StringUtils.equals(title, linktitle)) {
-                        //může mít cokoli nezávisle na tabulce
-                    }
+                    // linktitle může obsahovat i jinou hodnotu než uvádí Tabulka rolí
                     ctx.markValidatedAttributeOnly(relation, "linkrole");
                 }
             } catch (ZafException e) {

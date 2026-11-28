@@ -36,7 +36,7 @@ public class Rule01 extends AipRule {
 		}
 		// check existence of the file
 		if(!Files.isRegularFile(filePath)) {
-			throw new ZafException(BaseCode.CHYBI_KOMPONENTA, "Nenalezen soubor: "+filePath,
+			throw new ZafException(BaseCode.CHYBI_KOMPONENTA, "Nenalezen soubor: "+fileRef.href(),
 					ctx.formatMetsPosition(fileRef.srcObj()));
 		}
 		Long expectedSize = fileRef.size();
@@ -48,7 +48,7 @@ public class Rule01 extends AipRule {
 							ctx.formatMetsPosition(fileRef.srcObj()));
 				}
 			} catch (IOException e) {
-				throw new ZafException(BaseCode.CHYBNA_KOMPONENTA, "Chyba IO, cesta: "+filePath, e);
+				throw new ZafException(BaseCode.CHYBNA_KOMPONENTA, "Chyba IO, cesta: "+fileRef.href(), e);
 			}
 		}
 		// kontrolní součet ověřuje fls07

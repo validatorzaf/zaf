@@ -10,47 +10,24 @@ import cz.zaf.schema.ead3.Did;
 import cz.zaf.schema.ead3.Relation;
 import cz.zaf.schema.ead3.Relations;
 import cz.zaf.schema.ead3.Unitdatestructured;
-import java.util.Arrays;
 import java.util.List;
 
 public class Rule56 extends EadRule {
 
-    static final public String CODE = "obs56";
-    static final public String RULE_TEXT = "Hodnota atributu \"localtype\" elementu <daterange>, který je obsažený v elementu <unitdatestructured> odpovídá některé z následujících hodnot: "
-            + " CONTENT"
-            + " DECLARED"
-            + " ORIGIN"
-            + " COPY"
-            + " SEALING"
-            + " ACT_PUBLISHING"
-            + " INSERT"
-            + " MOLD_CREATION"
-            + " USAGE"
-            + " PUBLISHING"
-            + " MAP_UPDATE"
-            + " CAPTURING"
-            + " RECORDING"
-            + " AWARDING"
-            + " AWARD_CER"
-            + " WITHDRAWAL"
-            + " LEGALLY_EFFECTIVE_FROM"
-            + " VALID_FROM"
-            + " LEGALLY_EFFECTIVE_TO"
-            + " VALID_TO"
-            + " DISPATCH"
-            + " DELIVERY"
-            + " PROCESSING"
-            + " CLOSING";
-
-    static final public String RULE_ERROR = "Atribut \"localtype\" některého elementu <daterange> v elementu <unitdatestructured> má atribut \"localtype\", který obsahuje nepovolenou hodnotu.";
-    static final public String RULE_SOURCE = "Část 5.8 a 6.1 profilu EAD3 MV ČR";
-
-    static final List<String> validValues = Arrays.asList(
+    static final List<String> validValues = List.of(
             "CONTENT", "DECLARED", "ORIGIN", "COPY", "SEALING", "ACT_PUBLISHING", "INSERT", "MOLD_CREATION", "USAGE", "PUBLISHING",
             "MAP_UPDATE", "CAPTURING", "RECORDING", "AWARDING", "AWARD_CER", "WITHDRAWAL", "LEGALLY_EFFECTIVE_FROM", "VALID_FROM", "LEGALLY_EFFECTIVE_TO", "VALID_TO",
             // profil EAD3, únor 2025: datace odeslání, doručení, vyřízení, uzavření
             "DISPATCH", "DELIVERY", "PROCESSING", "CLOSING"
     );
+
+    static final public String CODE = "obs56";
+    // výčet hodnot se sestaví z validValues, aby se seznamy nemohly rozejít
+    static final public String RULE_TEXT = "Hodnota atributu \"localtype\" elementu <daterange>, který je obsažený v elementu <unitdatestructured> odpovídá některé z následujících hodnot: "
+            + String.join(" ", validValues);
+
+    static final public String RULE_ERROR = "Atribut \"localtype\" některého elementu <daterange> v elementu <unitdatestructured> má atribut \"localtype\", který obsahuje nepovolenou hodnotu.";
+    static final public String RULE_SOURCE = "Část 5.8 a 6.1 profilu EAD3 MV ČR";
 
     public Rule56() {
         super(CODE, RULE_TEXT, RULE_ERROR, RULE_SOURCE);

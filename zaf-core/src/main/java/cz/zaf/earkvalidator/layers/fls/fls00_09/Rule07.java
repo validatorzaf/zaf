@@ -58,7 +58,7 @@ public class Rule07 extends AipRule {
 			}
 			actual = ChecksumAlgorithms.digestHex(checksumType, filePath);
 		} catch (IOException e) {
-			throw new ZafException(BaseCode.CHYBNA_KOMPONENTA, "Chyba IO, cesta: " + filePath, e);
+			throw new ZafException(BaseCode.CHYBNA_KOMPONENTA, "Chyba IO, cesta: " + fileRef.href(), e);
 		}
 
 		if (!actual.equalsIgnoreCase(expected.trim())) {
