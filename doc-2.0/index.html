@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="generator" content="Asciidoctor 2.0.20">
-<title>ZAF 2.0.7: Dokumentace</title>
+<title>ZAF 2.0.8: Dokumentace</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700">
 <style>
 /*! Asciidoctor default stylesheet | MIT License | https://asciidoctor.org */
@@ -524,7 +524,7 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 </head>
 <body class="book toc2 toc-left">
 <div id="header">
-<h1>ZAF 2.0.7: Dokumentace</h1>
+<h1>ZAF 2.0.8: Dokumentace</h1>
 <div id="toc" class="toc2">
 <div id="toctitle">Obsah</div>
 <ul class="sectlevel1">
@@ -939,7 +939,54 @@ možné SiegFried spustit.</p>
 je nastaveno <strong>UTF-8</strong>. Dříve se v českém prostředí využívalo jako primární kódování
 <strong>IBM852</strong>.</p>
 </dd>
+<dt class="hdlist1"><strong>zaf.aip.max.size</strong></dt>
+<dd>
+<p>Maximální velikost balíčku (součet velikostí všech souborů po rozbalení)
+pro validaci DAAIP2024, viz <a href="#DAAIP2024_dat06">pravidlo dat06</a>.
+Výchozí hodnota je <strong>10GB</strong>. Hodnota se zadává jako číslo s jednotkou
+<code>B</code>, <code>KB</code>, <code>MB</code>, <code>GB</code> nebo <code>TB</code> (např. <code>20GB</code>), číslo bez jednotky
+udává velikost v bajtech. Hodnota <code>0</code> limit vypíná. Příklad:</p>
+<div class="literalblock">
+<div class="content">
+<pre>`-Dzaf.aip.max.size=20GB`</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><strong>zaf.aip.max.filecount</strong></dt>
+<dd>
+<p>Maximální počet souborů v balíčku pro validaci DAAIP2024,
+viz <a href="#DAAIP2024_dat07">pravidlo dat07</a>. Výchozí hodnota je <strong>50000</strong>.
+Hodnota <code>0</code> limit vypíná. Příklad:</p>
+<div class="literalblock">
+<div class="content">
+<pre>`-Dzaf.aip.max.filecount=100000`</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><strong>zaf.mets.max.size</strong></dt>
+<dd>
+<p>Maximální velikost souboru METS.xml, viz <a href="#DAAIP2024_wf02">pravidlo wf02</a>,
+a metadatových souborů PREMIS, viz <a href="#DAAIP2024_PREMIS_komp_wf02">pravidlo komp_wf02</a>.
+Výchozí hodnota je <strong>10MB</strong>. Formát hodnoty je shodný s parametrem
+<strong>zaf.aip.max.size</strong>. Příklad:</p>
+<div class="literalblock">
+<div class="content">
+<pre>`-Dzaf.mets.max.size=50MB`</pre>
+</div>
+</div>
+</dd>
 </dl>
+</div>
+<div class="paragraph">
+<p>Systémové parametry platí i pro webovou službu (zaf-ws). Zadávají se jako parametr
+JVM před parametrem <code>-jar</code>, nikoliv v konfiguračním souboru <code>zaf-ws.yml</code>. Příklad:</p>
+</div>
+<div class="paragraph">
+<p><code>java -Dzaf.aip.max.size=20GB -jar zaf-ws.jar</code></p>
+</div>
+<div class="paragraph">
+<p>Při navýšení limitu webové služby je vhodné odpovídajícím způsobem upravit
+i maximální velikost nahrávaného souboru, viz <a href="#pouziti_ws_parametry">Konfigurační parametry</a>.</p>
 </div>
 <div class="sect3">
 <h4 id="pouziti_priklady">Příklady volání</h4>
@@ -1116,7 +1163,7 @@ Ty jsou také dostupné v repozitáři pro Maven a je možné je přímo použí
 <pre class="CodeRay highlight"><code data-lang="xml">  <span class="tag">&lt;dependency&gt;</span>
     <span class="tag">&lt;groupId&gt;</span>cz.zaf<span class="tag">&lt;/groupId&gt;</span>
     <span class="tag">&lt;artifactId&gt;</span>zaf-core<span class="tag">&lt;/artifactId&gt;</span>
-    <span class="tag">&lt;version&gt;</span>2.0.7<span class="tag">&lt;/version&gt;</span>
+    <span class="tag">&lt;version&gt;</span>2.0.8<span class="tag">&lt;/version&gt;</span>
   <span class="tag">&lt;/dependency&gt;</span></code></pre>
 </div>
 </div>
@@ -1198,6 +1245,12 @@ zadat i z příkazové řádky, např. <code>--zaf.ui.enabled=true</code>.</p>
 </li>
 </ul>
 </div>
+<div class="paragraph">
+<p>Pokud předaný soubor překročí maximální povolenou velikost
+(viz <a href="#pouziti_ws_parametry">Konfigurační parametry</a>), vrací služba odpověď <code>413 Content Too Large</code>
+s popisem chyby ve formátu <code>application/problem+json</code> (RFC 9457)
+včetně informace o povoleném limitu.</p>
+</div>
 </div>
 <div class="sect3">
 <h4 id="pouziti_ws_ui">Webové rozhraní</h4>
@@ -1205,7 +1258,8 @@ zadat i z příkazové řádky, např. <code>--zaf.ui.enabled=true</code>.</p>
 <p>Při zapnutí parametrem <code>zaf.ui.enabled</code> je na adrese <code>/</code> dostupné webové rozhraní
 pro nahrání balíčku. Rozhraní zobrazuje průběh nahrávání a validace a umožňuje
 stažení výsledku validace. Odkazy jsou relativní, služba proto může být provozována
-i za reverzní proxy s prefixem cesty.</p>
+i za reverzní proxy s prefixem cesty. Velikost vybraného souboru je ověřena před
+zahájením nahrávání, soubor překračující povolený limit se na server vůbec neodesílá.</p>
 </div>
 </div>
 <div class="sect3">
@@ -1247,7 +1301,27 @@ v pracovním adresáři.</p>
 </dd>
 <dt class="hdlist1"><strong>spring.servlet.multipart.max-file-size</strong>, <strong>spring.servlet.multipart.max-request-size</strong></dt>
 <dd>
-<p>Maximální velikost nahrávaného souboru (standardní parametry Spring Boot).</p>
+<p>Maximální velikost nahrávaného souboru (standardní parametry Spring Boot).
+Výchozí hodnota je <code>10GB</code>, shodně s výchozím limitem velikosti balíčku
+dle pravidla dat06. Hodnotu lze snížit i zvýšit.
+Je-li před službou reverzní proxy, musí odpovídající
+velikost požadavku povolovat i ona (např. pro nginx <code>client_max_body_size</code>,
+jehož výchozí hodnota je 1 MB).</p>
+</dd>
+<dt class="hdlist1"><strong>server.tomcat.max-swallow-size</strong></dt>
+<dd>
+<p>Množství dat odmítnutého požadavku, které server načte a zahodí (standardní
+parametr Spring Boot). Výchozí hodnota je <code>-1</code> (bez omezení), aby klient po
+překročení limitu velikosti souboru vždy obdržel odpověď s chybou 413.
+Při nižší hodnotě server spojení předčasně ukončí a klient obdrží pouze
+obecnou chybu komunikace.</p>
+</dd>
+<dt class="hdlist1"><strong>spring.servlet.multipart.location</strong></dt>
+<dd>
+<p>Adresář pro dočasné uložení nahrávaného souboru (standardní parametr Spring Boot).
+Výchozí je systémový dočasný adresář. Na disku je potřeba počítat až
+s trojnásobkem velikosti balíčku (dočasný soubor, kopie v pracovním adresáři
+a rozbalený obsah).</p>
 </dd>
 </dl>
 </div>
@@ -1259,8 +1333,8 @@ v pracovním adresáři.</p>
 <pre class="CodeRay highlight"><code data-lang="yaml"><span class="key">spring</span>:
   <span class="key">servlet</span>:
     <span class="key">multipart</span>:
-      <span class="key">max-file-size</span>: <span class="string"><span class="content">100MB</span></span>
-      <span class="key">max-request-size</span>: <span class="string"><span class="content">100MB</span></span>
+      <span class="key">max-file-size</span>: <span class="string"><span class="content">2GB</span></span>
+      <span class="key">max-request-size</span>: <span class="string"><span class="content">2GB</span></span>
 
 <span class="key">zaf</span>:
   <span class="key">workdir</span>:
@@ -2065,6 +2139,53 @@ Aktivní
 </td>
 <td class="hdlist2">
 <p>archivní pomůcka</p>
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect4">
+<h5 id="AP2023_obs5a">obs5a</h5>
+<div class="hdlist">
+<table>
+<tr>
+<td class="hdlist1">
+Pravidlo
+</td>
+<td class="hdlist2">
+<p>Element &lt;titlestmt&gt; obsahuje nejvýše jeden element &lt;subtitle&gt;. Pokud je uveden, obsahuje prostou textovou hodnotu.</p>
+</td>
+</tr>
+<tr>
+<td class="hdlist1">
+Kód
+</td>
+<td class="hdlist2">
+<p>obs5a</p>
+</td>
+</tr>
+<tr>
+<td class="hdlist1">
+Zdroj
+</td>
+<td class="hdlist2">
+<p>Část 2.3 profilu EAD3 MV ČR</p>
+</td>
+</tr>
+<tr>
+<td class="hdlist1">
+Popis chyby
+</td>
+<td class="hdlist2">
+<p>Element &lt;titlestmt&gt; obsahuje více elementů &lt;subtitle&gt;, případně element &lt;subtitle&gt; neobsahuje prostou textovou hodnotu.</p>
+</td>
+</tr>
+<tr>
+<td class="hdlist1">
+Aktivní
+</td>
+<td class="hdlist2">
+<p>archivní popis, inherentní popis v balíčku, kontextový popis v balíčku</p>
 </td>
 </tr>
 </table>
@@ -4092,7 +4213,7 @@ Aktivní
 Pravidlo
 </td>
 <td class="hdlist2">
-<p>Hodnota atributu "localtype" elementu &lt;daterange&gt;, který je obsažený v elementu &lt;unitdatestructured&gt; odpovídá některé z následujících hodnot:  CONTENT DECLARED ORIGIN COPY SEALING ACT_PUBLISHING INSERT MOLD_CREATION USAGE PUBLISHING MAP_UPDATE CAPTURING RECORDING AWARDING AWARD_CER WITHDRAWAL LEGALLY_EFFECTIVE_FROM VALID_FROM LEGALLY_EFFECTIVE_TO VALID_TO</p>
+<p>Hodnota atributu "localtype" elementu &lt;daterange&gt;, který je obsažený v elementu &lt;unitdatestructured&gt; odpovídá některé z následujících hodnot: CONTENT DECLARED ORIGIN COPY SEALING ACT_PUBLISHING INSERT MOLD_CREATION USAGE PUBLISHING MAP_UPDATE CAPTURING RECORDING AWARDING AWARD_CER WITHDRAWAL LEGALLY_EFFECTIVE_FROM VALID_FROM LEGALLY_EFFECTIVE_TO VALID_TO DISPATCH DELIVERY PROCESSING CLOSING</p>
 </td>
 </tr>
 <tr>
@@ -4903,13 +5024,7 @@ který obsahuje element &lt;unittype&gt; s některou z následujících hodnot:<
 </li>
 <li>
 <p>otd,
-může obsahovat element &lt;physfacet&gt; s atributem "localtype" o některé z následujících hodnot:</p>
-</li>
-<li>
-<p>IMPRINT_IMAGE</p>
-</li>
-<li>
-<p>LEGEND.
+může obsahovat element &lt;physfacet&gt; s atributem "localtype" o hodnotě IMPRINT_IMAGE.
 Element &lt;physfacet&gt; obsahuje pouze prostý text a s vybranou hodnotou atributu se může
 vyskytovat nejvýše jednou.</p>
 </li>
@@ -4930,7 +5045,7 @@ Kód
 Zdroj
 </td>
 <td class="hdlist2">
-<p>Část 6.3 a 6.17 profilu EAD3 MV ČR</p>
+<p>Část 6.3 profilu EAD3 MV ČR</p>
 </td>
 </tr>
 <tr>
@@ -4961,26 +5076,20 @@ Aktivní
 Pravidlo
 </td>
 <td class="hdlist2">
-<p>Každý element &lt;physdescstructured&gt; s atributem "physdescstructuredtype" o hodnotě "materialtype" a zároveň atributem "coverage" o hodnotě "whole",
-který obsahuje element &lt;unittype&gt; s některou z následujících hodnot:</p>
+<p>Každý element &lt;physdescstructured&gt; s atributem "physdescstructuredtype" o hodnotě "materialtype" a zároveň atributem "coverage" o hodnotě "whole"
+může obsahovat element &lt;physfacet&gt; s atributem "localtype" o některé z následujících hodnot:</p>
 <div class="ulist">
 <ul>
 <li>
-<p>lio</p>
+<p>CORROBORATIO, pokud obsahuje element &lt;unittype&gt; s hodnotou pec, raz nebo otd,</p>
 </li>
 <li>
-<p>lip,
-může obsahovat element &lt;physfacet&gt; s atributem "localtype" o některé z následujících hodnot:</p>
+<p>IMPRINT_COUNT, pokud obsahuje element &lt;unittype&gt; s hodnotou lio, lip, pec, raz nebo otd,</p>
 </li>
 <li>
-<p>CORROBORATIO</p>
-</li>
-<li>
-<p>IMPRINT_COUNT</p>
-</li>
-<li>
-<p>IMPRINT_ORDER.
-Element &lt;physfacet&gt; obsahuje pouze prostý text a s vybranou hodnotou atributu se může vyskytovat nejvýše jednou.</p>
+<p>IMPRINT_ORDER, pokud obsahuje element &lt;unittype&gt; s hodnotou pec, raz nebo otd.
+Element &lt;physfacet&gt; obsahuje pouze prostý text a s vybranou hodnotou atributu se může vyskytovat nejvýše jednou.
+Pro profily vydané před květnem 2026 jsou hodnoty CORROBORATIO a IMPRINT_ORDER tolerovány také u elementu &lt;unittype&gt; s hodnotou lio nebo lip.</p>
 </li>
 </ul>
 </div>
@@ -5050,8 +5159,15 @@ může obsahovat element &lt;physfacet&gt; s atributem "localtype" o některé z
 <p>MATERIAL</p>
 </li>
 <li>
-<p>WRITTING.
-Element &lt;physfacet&gt; obsahuje pouze prostý text a s vybranou hodnotou atributu se může vyskytovat nejvýše jednou.</p>
+<p>COLOR</p>
+</li>
+<li>
+<p>WRITING.
+Element &lt;physfacet&gt; obsahuje pouze prostý text a s vybranou hodnotou atributu se může vyskytovat nejvýše jednou.
+Textovou podobu techniky (TECHNIQUE) není možné kombinovat se strukturovanou podobou
+(TECHNIQUE_DETAIL, MEDIUM_ADJUSTMENT, MEDIUM, MATERIAL, COLOR), hodnoty strukturované podoby neobsahují odřádkování.
+Pro profily vydané před květnem 2026 jsou tolerovány hodnoty WRITTING a COLOUR a není vynucován zákaz
+kombinace textové a strukturované podoby ani odřádkování.</p>
 </li>
 </ul>
 </div>
@@ -5070,7 +5186,7 @@ Kód
 Zdroj
 </td>
 <td class="hdlist2">
-<p>Část 6.12.1 a 6.15 profilu EAD3 MV ČR</p>
+<p>Část 6.12, 6.12.1 a 6.15 profilu EAD3 MV ČR</p>
 </td>
 </tr>
 <tr>
@@ -5101,19 +5217,9 @@ Aktivní
 Pravidlo
 </td>
 <td class="hdlist2">
-<p>Každý element &lt;physdescstructured&gt; s atributem "physdescstructuredtype" o hodnotě "materialtype" a zároveň atributem "coverage" o hodnotě "whole", který obsahuje element &lt;unittype&gt; s některou z následujících hodnot:</p>
-<div class="ulist">
-<ul>
-<li>
-<p>gli</p>
-</li>
-<li>
-<p>kre,
-může obsahovat element &lt;physfacet&gt; s atributem "localtype" s hodnotou LEGEND.
+<p>Každý element &lt;physdescstructured&gt; s atributem "physdescstructuredtype" o hodnotě "materialtype" a zároveň atributem "coverage" o hodnotě "whole"
+může obsahovat element &lt;physfacet&gt; s atributem "localtype" s hodnotou LEGEND (bez omezení druhu archiválie).
 Element &lt;physfacet&gt; obsahuje pouze prostý text a s vybranou hodnotou atributu se může vyskytovat nejvýše jednou.</p>
-</li>
-</ul>
-</div>
 </td>
 </tr>
 <tr>
@@ -6213,7 +6319,7 @@ Aktivní
 Pravidlo
 </td>
 <td class="hdlist2">
-<p>Atributy "linkrole" a "linktitle" elementu &lt;relation&gt;, který má atribut "relationtype" o hodnotě "cpfrelation" nebo "resourcerelation", obsahují povolené hodnoty (viz karta Tabulka rolí), které si vzájemně odpovídají. Atribut "linktitle" může obsahovat jinou hodnotu než povoluje Tabulka rolí.</p>
+<p>Atributy "linkrole" a "linktitle" elementu &lt;relation&gt;, který má atribut "relationtype" o hodnotě "cpfrelation" nebo "resourcerelation", obsahují povolené hodnoty (viz karta Tabulka rolí), které si vzájemně odpovídají. Atribut "linktitle" může obsahovat jinou hodnotu než povoluje Tabulka rolí. Role zpracovatel (PROCESSOR) se podle profilu používá jen v inherentním popisu pro zachycení zpracovatele, mimo inherentní popis není povolena.</p>
 </td>
 </tr>
 <tr>
@@ -6237,6 +6343,53 @@ Zdroj
 Popis chyby
 </td>
 <td class="hdlist2">
+<p>Atributy "linkrole" a "linktitle" elementu &lt;relation&gt;, který má atribut "relationtype" o hodnotě "cpfrelation" nebo "resourcerelation", obsahují nepovolené hodnoty. Případně si jejich hodnoty vzájemně neodpovídají. Případně je role zpracovatel (PROCESSOR) uvedena mimo inherentní popis.</p>
+</td>
+</tr>
+<tr>
+<td class="hdlist1">
+Aktivní
+</td>
+<td class="hdlist2">
+<p>archivní pomůcka, archivní popis, kontextový popis v balíčku</p>
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect4">
+<h5 id="AP2023_obs103a">obs103a</h5>
+<div class="hdlist">
+<table>
+<tr>
+<td class="hdlist1">
+Pravidlo
+</td>
+<td class="hdlist2">
+<p>Atributy "linkrole" a "linktitle" elementu &lt;relation&gt;, který má atribut "relationtype" o hodnotě "cpfrelation" nebo "resourcerelation", obsahují povolené hodnoty (viz karta Tabulka rolí), které si vzájemně odpovídají. Atribut "linktitle" může obsahovat jinou hodnotu než povoluje Tabulka rolí. V inherentním popisu je navíc povolena role zpracovatel (PROCESSOR), která se podle profilu používá jen v inherentním popisu pro zachycení zpracovatele.</p>
+</td>
+</tr>
+<tr>
+<td class="hdlist1">
+Kód
+</td>
+<td class="hdlist2">
+<p>obs103a</p>
+</td>
+</tr>
+<tr>
+<td class="hdlist1">
+Zdroj
+</td>
+<td class="hdlist2">
+<p>Část 8.2 a 8.2.3 profilu EAD3 MV ČR</p>
+</td>
+</tr>
+<tr>
+<td class="hdlist1">
+Popis chyby
+</td>
+<td class="hdlist2">
 <p>Atributy "linkrole" a "linktitle" elementu &lt;relation&gt;, který má atribut "relationtype" o hodnotě "cpfrelation" nebo "resourcerelation", obsahují nepovolené hodnoty. Případně si jejich hodnoty vzájemně neodpovídají.</p>
 </td>
 </tr>
@@ -6245,7 +6398,7 @@ Popis chyby
 Aktivní
 </td>
 <td class="hdlist2">
-<p>archivní pomůcka, archivní popis, inherentní popis v balíčku, kontextový popis v balíčku</p>
+<p>inherentní popis v balíčku</p>
 </td>
 </tr>
 </table>
@@ -6292,7 +6445,7 @@ Popis chyby
 Aktivní
 </td>
 <td class="hdlist2">
-<p>archivní pomůcka, archivní popis, kontextový popis v balíčku</p>
+<p>neaktivní</p>
 </td>
 </tr>
 </table>
@@ -6339,7 +6492,7 @@ Popis chyby
 Aktivní
 </td>
 <td class="hdlist2">
-<p>inherentní popis v balíčku</p>
+<p>archivní pomůcka, archivní popis, inherentní popis v balíčku, kontextový popis v balíčku</p>
 </td>
 </tr>
 </table>
@@ -6386,7 +6539,7 @@ Popis chyby
 Aktivní
 </td>
 <td class="hdlist2">
-<p>archivní pomůcka, archivní popis, kontextový popis v balíčku</p>
+<p>archivní pomůcka, archivní popis, inherentní popis v balíčku, kontextový popis v balíčku</p>
 </td>
 </tr>
 </table>
@@ -6576,6 +6729,43 @@ Aktivní
 <ul>
 <li>
 <p>Upraveno pravidlo <a href="#AP2023_obs57">obs57</a> - při uvedení jediného formátu datace v atributu "altrender" (C, Y, YM, D) musí interval odpovídat právě jednomu celku daného formátu (např. "Y" právě jednomu kalendářnímu roku, "D" právě jednomu dni), doplněna kontrola, že hodnota v elementu &lt;todate&gt; je větší než hodnota v elementu &lt;fromdate&gt;</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_v7_28_11_2026">v7, 28.11.2026</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Upraveno pravidlo <a href="#AP2023_obs56">obs56</a> - doplněny typy jiných datací dle profilu EAD3 (únor 2025): DISPATCH (datace odeslání), DELIVERY (datace doručení), PROCESSING (datace vyřízení), CLOSING (datace uzavření)</p>
+</li>
+<li>
+<p>Upraveno pravidlo <a href="#AP2023_obs74">obs74</a> - hodnota LEGEND přesunuta do pravidla <a href="#AP2023_obs74c">obs74c</a>, pravidlo kontroluje jen IMPRINT_IMAGE u druhů pec, raz, otd</p>
+</li>
+<li>
+<p>Upraveno pravidlo <a href="#AP2023_obs74a">obs74a</a> - druhy archiválií podle příkladů profilu a ZP: koroborace (CORROBORATIO) a pořadí otisku (IMPRINT_ORDER) u druhů pec, raz, otd (dříve jen lio, lip), počet otisků (IMPRINT_COUNT) u druhů lio, lip, pec, raz, otd; pro profily před květnem 2026 tolerovány CORROBORATIO a IMPRINT_ORDER také u lio, lip</p>
+</li>
+<li>
+<p>Upraveno pravidlo <a href="#AP2023_obs74b">obs74b</a> - doplněna barevnost COLOR, písmo podle profilu z března 2026 jako WRITING (dříve WRITTING); pro profily od května 2026 kontrola, že textová podoba techniky (TECHNIQUE) není kombinována se strukturovanou podobou a hodnoty strukturované podoby neobsahují odřádkování; pro profily před květnem 2026 tolerovány hodnoty WRITTING a COLOUR</p>
+</li>
+<li>
+<p>Upraveno pravidlo <a href="#AP2023_obs74c">obs74c</a> - legenda (LEGEND) povolena u libovolného druhu archiválie, profil prvek popisu na druh neomezuje</p>
+</li>
+<li>
+<p>Nové pravidlo <a href="#AP2023_obs5a">obs5a</a> - volitelný element &lt;subtitle&gt; mimo archivní pomůcku (profil EAD3, control/filedesc): nejvýše jeden výskyt s prostou textovou hodnotou; pro archivní pomůcku nadále platí <a href="#AP2023_obs5">obs5</a></p>
+</li>
+<li>
+<p>Upraveno pravidlo <a href="#AP2023_obs104a">obs104a</a> - dočasně aktivní ve všech profilech místo pravidla <a href="#AP2023_obs104">obs104</a>, tj. povoleny slabé entity (element &lt;relation&gt; bez elementu &lt;descriptivenote&gt;, část 8.2.3 profilu EAD3) i v archivní pomůcce, archivním popisu a kontextovém popisu v balíčku, a to do rozhodnutí <a href="https://github.com/elzasw/ead3doc/issues/62">elzasw/ead3doc#62</a>; preferován zůstává úplný popis entity s odkazem na její samostatný popis</p>
+</li>
+<li>
+<p>Upraveno pravidlo <a href="#AP2023_obs105">obs105</a> - nově aktivní i pro inherentní popis v balíčku, uvedený odkaz na popis entity (element &lt;descriptivenote&gt;) je kontrolován ve všech profilech</p>
+</li>
+<li>
+<p>Nové pravidlo <a href="#AP2023_obs103a">obs103a</a> - v inherentním popisu v balíčku nahrazuje pravidlo <a href="#AP2023_obs103">obs103</a> a navíc povoluje roli zpracovatel (PROCESSOR), která se podle profilu EAD3 (březen 2026) používá jen v inherentním popisu pro zachycení zpracovatele</p>
+</li>
+<li>
+<p>Upraveno pravidlo <a href="#AP2023_obs103">obs103</a> - role zpracovatel (PROCESSOR) je v archivní pomůcce, archivním popisu a kontextovém popisu v balíčku hlášena jako chyba (jen pro inherentní popis), pravidlo již není aktivní pro inherentní popis v balíčku</p>
 </li>
 </ul>
 </div>
@@ -7483,6 +7673,53 @@ Aktivní
 </div>
 </div>
 <div class="sect4">
+<h5 id="DAAIP2024_obs04">obs04</h5>
+<div class="hdlist">
+<table>
+<tr>
+<td class="hdlist1">
+Pravidlo
+</td>
+<td class="hdlist2">
+<p>V elementu &lt;mets&gt; musí atribut csip:OTHERCONTENTINFORMATIONTYPE mít hodnotu NSESSS nebo Volné soubory.</p>
+</td>
+</tr>
+<tr>
+<td class="hdlist1">
+Kód
+</td>
+<td class="hdlist2">
+<p>obs04</p>
+</td>
+</tr>
+<tr>
+<td class="hdlist1">
+Zdroj
+</td>
+<td class="hdlist2">
+<p>CZDAX-PPR0202, CZDAX-PMT0106, CZDAX-SZB0101, CZDAX-VSB0101</p>
+</td>
+</tr>
+<tr>
+<td class="hdlist1">
+Popis chyby
+</td>
+<td class="hdlist2">
+<p>Atribut csip:OTHERCONTENTINFORMATIONTYPE v elementu &lt;mets&gt; chybí nebo má chybnou hodnotu.</p>
+</td>
+</tr>
+<tr>
+<td class="hdlist1">
+Aktivní
+</td>
+<td class="hdlist2">
+<p>AIP, metadatový DIP, úplný DIP</p>
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect4">
 <h5 id="DAAIP2024_obs04a">obs04a</h5>
 <div class="hdlist">
 <table>
@@ -7523,7 +7760,7 @@ Popis chyby
 Aktivní
 </td>
 <td class="hdlist2">
-<p>AIP, metadatový DIP, úplný DIP, změnový SIP</p>
+<p>změnový SIP</p>
 </td>
 </tr>
 </table>
@@ -9223,6 +9460,10 @@ Aktivní
 </tr>
 </table>
 </div>
+<div class="paragraph">
+<p>Cesta k souboru, která vede mimo adresář balíčku (absolutní cesta nebo použití <code>..</code>), je chybou.
+Takový odkaz hlásí jen toto pravidlo, ostatní kontroly souborů jej přeskočí.</p>
+</div>
 </div>
 <div class="sect4">
 <h5 id="DAAIP2024_fls02">fls02</h5>
@@ -9363,6 +9604,255 @@ Aktivní
 </td>
 </tr>
 </table>
+</div>
+</div>
+<div class="sect4">
+<h5 id="DAAIP2024_fls05">fls05</h5>
+<div class="hdlist">
+<table>
+<tr>
+<td class="hdlist1">
+Pravidlo
+</td>
+<td class="hdlist2">
+<p>Lze zahájit kontroly správnosti souborů ve formátu EAD.</p>
+</td>
+</tr>
+<tr>
+<td class="hdlist1">
+Kód
+</td>
+<td class="hdlist2">
+<p>fls05</p>
+</td>
+</tr>
+<tr>
+<td class="hdlist1">
+Zdroj
+</td>
+<td class="hdlist2">
+<p>CZDAX-PMD0202</p>
+</td>
+</tr>
+<tr>
+<td class="hdlist1">
+Popis chyby
+</td>
+<td class="hdlist2">
+<p>Nepodařilo se připravit kontrolu souborů ve formátu EAD.</p>
+</td>
+</tr>
+<tr>
+<td class="hdlist1">
+Aktivní
+</td>
+<td class="hdlist2">
+<p>AIP, metadatový DIP, úplný DIP, změnový SIP</p>
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect4">
+<h5 id="DAAIP2024_fls06">fls06</h5>
+<div class="hdlist">
+<table>
+<tr>
+<td class="hdlist1">
+Pravidlo
+</td>
+<td class="hdlist2">
+<p>Vznik každého kontextuálního archivního popisu ve změnovém balíčku je zdokumentován událostí v souboru PREMIS.</p>
+</td>
+</tr>
+<tr>
+<td class="hdlist1">
+Kód
+</td>
+<td class="hdlist2">
+<p>fls06</p>
+</td>
+</tr>
+<tr>
+<td class="hdlist1">
+Zdroj
+</td>
+<td class="hdlist2">
+<p>CZDAP-IPM0002, CZDAX-PMP0303, CZDAX-PMP0304</p>
+</td>
+</tr>
+<tr>
+<td class="hdlist1">
+Popis chyby
+</td>
+<td class="hdlist2">
+<p>Vznik kontextuálního archivního popisu není správně zdokumentován.</p>
+</td>
+</tr>
+<tr>
+<td class="hdlist1">
+Aktivní
+</td>
+<td class="hdlist2">
+<p>změnový SIP</p>
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect4">
+<h5 id="DAAIP2024_fls07">fls07</h5>
+<div class="hdlist">
+<table>
+<tr>
+<td class="hdlist1">
+Pravidlo
+</td>
+<td class="hdlist2">
+<p>Kontrolní součty souborů odpovídají hodnotám uvedeným v METS.xml.</p>
+</td>
+</tr>
+<tr>
+<td class="hdlist1">
+Kód
+</td>
+<td class="hdlist2">
+<p>fls07</p>
+</td>
+</tr>
+<tr>
+<td class="hdlist1">
+Zdroj
+</td>
+<td class="hdlist2">
+<p>CZDAX-PMD0103, CZDAX-PMT0314, CZDAX-PMT0415, CZDAX-PMT0520</p>
+</td>
+</tr>
+<tr>
+<td class="hdlist1">
+Popis chyby
+</td>
+<td class="hdlist2">
+<p>Kontrolní součet souboru neodpovídá hodnotě uvedené v METS.xml.</p>
+</td>
+</tr>
+<tr>
+<td class="hdlist1">
+Aktivní
+</td>
+<td class="hdlist2">
+<p>AIP, metadatový DIP, úplný DIP, změnový SIP</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Kontroluje se každý soubor odkazovaný z fyzické strukturální mapy (mdRef v dmdSec a amdSec, file v fileSec).
+Podporované algoritmy (CHECKSUMTYPE): MD5, SHA-1, SHA-256, SHA-384, SHA-512.
+Chybějící soubor a soubor jiné než deklarované velikosti hlásí pravidlo <a href="#DAAIP2024_fls01">fls01</a>.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="DAAIP2024_fls08">fls08</h5>
+<div class="hdlist">
+<table>
+<tr>
+<td class="hdlist1">
+Pravidlo
+</td>
+<td class="hdlist2">
+<p>Kontrolní součty souborů uvedené v PREMIS odpovídají hodnotám uvedeným v METS.xml.</p>
+</td>
+</tr>
+<tr>
+<td class="hdlist1">
+Kód
+</td>
+<td class="hdlist2">
+<p>fls08</p>
+</td>
+</tr>
+<tr>
+<td class="hdlist1">
+Zdroj
+</td>
+<td class="hdlist2">
+<p>CZDAX-PMP0101, CZDAX-PMP0104</p>
+</td>
+</tr>
+<tr>
+<td class="hdlist1">
+Popis chyby
+</td>
+<td class="hdlist2">
+<p>Kontrolní součet souboru uvedený v PREMIS neodpovídá hodnotě uvedené v METS.xml.</p>
+</td>
+</tr>
+<tr>
+<td class="hdlist1">
+Aktivní
+</td>
+<td class="hdlist2">
+<p>AIP, metadatový DIP, úplný DIP, změnový SIP</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Objekt PREMIS typu soubor se k souboru váže lokálním identifikátorem rovným atributu ID elementu file nebo mdSec v METS.xml (CZDAX-PMP0102).
+Porovnává se každá fixity s algoritmem uvedeným v CHECKSUMTYPE (sha512 odpovídá SHA-512) ve všech souborech PREMIS balíčku,
+u objektu smí být uvedena jen aktuální a platná metadata (CZDAX-PMP0101).
+Kontrolní součty podle jiných algoritmů se nekontrolují.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="DAAIP2024_fls09">fls09</h5>
+<div class="hdlist">
+<table>
+<tr>
+<td class="hdlist1">
+Pravidlo
+</td>
+<td class="hdlist2">
+<p>Velikosti souborů uvedené v PREMIS odpovídají hodnotám uvedeným v METS.xml.</p>
+</td>
+</tr>
+<tr>
+<td class="hdlist1">
+Kód
+</td>
+<td class="hdlist2">
+<p>fls09</p>
+</td>
+</tr>
+<tr>
+<td class="hdlist1">
+Zdroj
+</td>
+<td class="hdlist2">
+<p>CZDAX-PMP0101, CZDAX-PMP0105</p>
+</td>
+</tr>
+<tr>
+<td class="hdlist1">
+Popis chyby
+</td>
+<td class="hdlist2">
+<p>Velikost souboru uvedená v PREMIS neodpovídá hodnotě uvedené v METS.xml.</p>
+</td>
+</tr>
+<tr>
+<td class="hdlist1">
+Aktivní
+</td>
+<td class="hdlist2">
+<p>AIP, metadatový DIP, úplný DIP, změnový SIP</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Objekt PREMIS se určuje stejně jako v pravidle <a href="#DAAIP2024_fls08">fls08</a>, kontroluje se každá velikost ve všech souborech PREMIS balíčku.</p>
 </div>
 </div>
 </div>
@@ -10718,6 +11208,40 @@ Aktivní
 </li>
 <li>
 <p>Balíček s METS dle E-ARK CSIP bez platného atributu PROFILE je nově automaticky rozpoznán jako DA/AIP a chybu hlásí pravidlo <a href="#DAAIP2024_obs05">obs05</a> (dříve chyba "Unknown validation profile")</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_v3_28_11_2026">v3, 28.11.2026</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Upraveno pravidlo <a href="#DAAIP2024_fls04">fls04</a> - změnový SIP smí kromě PACKAGE-INFO.xml obsahovat další soubory PREMIS (např. PREMIS.xml), které se kontrolují jako metadata (dříve chyba "Nepodporovaný typ PREMIS")</p>
+</li>
+<li>
+<p>Nové pravidlo <a href="#DAAIP2024_fls06">fls06</a> - ve změnovém SIP musí být vznik každého kontextuálního archivního popisu zdokumentován událostí v souboru PREMIS (CZDAP-IPM0002)</p>
+</li>
+<li>
+<p>Upraveno pravidlo <a href="#DAAIP2024_fls05">fls05</a> - kontextuální archivní popis (dmdSec s GROUPID="CONTEXTUAL") se kontroluje profilem kontextuálního popisu (dříve profilem inherentního popisu, např. archdesc musí mít level="fonds"); pravidlo se nově uplatní i ve změnovém SIP, kde se EAD-CONTEXT.xml dříve nekontroloval</p>
+</li>
+<li>
+<p>Nové pravidlo <a href="#DAAIP2024_fls07">fls07</a> - kontrolní součty souborů musí odpovídat hodnotám uvedeným v METS.xml (dříve se kontrolovala jen přítomnost atributů CHECKSUM a CHECKSUMTYPE)</p>
+</li>
+<li>
+<p>Nová pravidla <a href="#DAAIP2024_fls08">fls08</a> a <a href="#DAAIP2024_fls09">fls09</a> - kontrolní součty (sha512) a velikosti souborů uvedené v PREMIS musí odpovídat hodnotám v METS.xml (CZDAX-PMP0101, CZDAX-PMP0104, CZDAX-PMP0105)</p>
+</li>
+<li>
+<p>Upraveno pravidlo <a href="#DAAIP2024_obs33">obs33</a> - atribut CHECKSUMTYPE u mets/fileSec/fileGrp/file musí mít hodnotu SHA-512 (CZDAX-PMT0521), dříve se kontrolovala jen jeho přítomnost</p>
+</li>
+<li>
+<p>Upraveno pravidlo <a href="#DAAIP2024_fls01">fls01</a> - odkaz na soubor mimo adresář balíčku (absolutní cesta nebo <code>..</code>) je chybou, dříve byl takový soubor čten a kontrolován</p>
+</li>
+<li>
+<p>Opraveno vyhodnocení celkového výsledku validace - chyba v kterékoli vrstvě kontroly (např. ve vrstvě kontroly souborů) se projeví v celkovém výsledku, dříve ji mohla zakrýt úspěšná vnořená kontrola souboru PREMIS nebo EAD spouštěná po kontrole balíčku</p>
+</li>
+<li>
+<p>Opravena dokumentace pravidel <a href="#DAAIP2024_obs04">obs04</a> a <a href="#DAAIP2024_obs04a">obs04a</a> - doplněn chybějící popis pravidla obs04 (AIP a DIP), pravidlo obs04a se uplatní jen ve změnovém SIP</p>
 </li>
 </ul>
 </div>
@@ -15864,7 +16388,7 @@ Aktivní
 <div class="ulist">
 <ul>
 <li>
-<p>Podmíněné zpracování pravidel <a href="#obs99">[obs99]</a>, <a href="#obs105">obs105</a>, <a href="#obs107">obs107</a>. Kontrola se neprovádí, pokud byla základní entita vyřízena/uzavřena do 31. 7. 2012 včetně.</p>
+<p>Podmíněné zpracování pravidel obs99 (nyní <a href="#kom4">kom4</a>), <a href="#obs105">obs105</a>, <a href="#obs107">obs107</a>. Kontrola se neprovádí, pokud byla základní entita vyřízena/uzavřena do 31. 7. 2012 včetně.</p>
 </li>
 </ul>
 </div>
@@ -18946,7 +19470,7 @@ Kód
 Zdroj
 </td>
 <td class="hdlist2">
-<p>Příloha č. 2 NSESSS, nsesss-common.xsd, ř. 1360.</p>
+<p>§ 15 odst. 3 vyhlášky č. 259/2012 Sb.</p>
 </td>
 </tr>
 <tr>
@@ -18954,7 +19478,7 @@ Zdroj
 Popis chyby
 </td>
 <td class="hdlist2">
-<p>Chybí odůvodnění vyřízení jiným způsobem.</p>
+<p>Rok vyřízení dokumentu není nižší než aktuální rok.</p>
 </td>
 </tr>
 <tr>
@@ -18993,7 +19517,7 @@ Kód
 Zdroj
 </td>
 <td class="hdlist2">
-<p>Příloha č. 2 NSESSS, nsesss-common.xsd, ř. 1360.</p>
+<p>§ 15 odst. 3 vyhlášky č. 259/2012 Sb.</p>
 </td>
 </tr>
 <tr>
@@ -19001,7 +19525,7 @@ Zdroj
 Popis chyby
 </td>
 <td class="hdlist2">
-<p>Chybí odůvodnění vyřízení jiným způsobem.</p>
+<p>Rok vyřízení/uzavření spisu není nižší než aktuální rok.</p>
 </td>
 </tr>
 <tr>
@@ -19040,7 +19564,7 @@ Kód
 Zdroj
 </td>
 <td class="hdlist2">
-<p>Příloha č. 2 NSESSS, nsesss-common.xsd, ř. 1360.</p>
+<p>§ 15 odst. 3 vyhlášky č. 259/2012 Sb.</p>
 </td>
 </tr>
 <tr>
@@ -19048,7 +19572,7 @@ Zdroj
 Popis chyby
 </td>
 <td class="hdlist2">
-<p>Chybí odůvodnění vyřízení jiným způsobem.</p>
+<p>Rok uzavření dílu není nižší než aktuální rok.</p>
 </td>
 </tr>
 <tr>
@@ -21686,13 +22210,26 @@ Aktivní
 </ul>
 </div>
 </div>
+<div class="sect3">
+<h4 id="_v5_28_11_2026">v5, 28.11.2026</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Opraven popis chyby pravidel <a href="#NSESSS2024_obs63a">obs63a</a>, <a href="#NSESSS2024_obs63b">obs63b</a> a <a href="#NSESSS2024_obs63c">obs63c</a> (dříve chybně „Chybí odůvodnění vyřízení jiným způsobem.“) a hlášení chyby u roku, který není nižší než aktuální rok; v dokumentaci opraven zdroj pravidel na § 15 odst. 3 vyhlášky č. 259/2012 Sb.</p>
+</li>
+<li>
+<p>Pravidla obs63a, obs63b a obs63c uvádí identifikátor základní entity i u chyby nesprávného formátu data</p>
+</li>
+</ul>
+</div>
+</div>
 </div>
 </div>
 </div>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-10-02 04:56:55 UTC
+Last updated 2026-11-28 16:04:28 UTC
 </div>
 </div>
 </body>
