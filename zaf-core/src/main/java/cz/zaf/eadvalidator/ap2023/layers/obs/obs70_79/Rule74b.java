@@ -74,7 +74,7 @@ public class Rule74b extends PhysfacetRuleBase {
 
     @Override
     protected void prepare() {
-        strict = ctx.getProfileRevision() == ProfileRevision.CZ_EAD3_PROFILE_20260501;
+        strict = ctx.isProfileRevisionAtLeast(ProfileRevision.CZ_EAD3_PROFILE_20260501);
     }
 
     @Override

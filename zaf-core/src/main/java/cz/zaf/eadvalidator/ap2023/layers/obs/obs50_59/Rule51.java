@@ -218,8 +218,7 @@ public class Rule51 extends EadRule {
         	if(EadNS.LEVEL_ITEM.equals(childLevel)) {
                 // Exception for older profiles
         		// allow also start of new group
-                if(ctx.getProfileRevision()==ProfileRevision.CZ_EAD3_PROFILE_20230601||
-                		ctx.getProfileRevision()==ProfileRevision.CZ_EAD3_PROFILE_20240301) {
+                if(ctx.isProfileRevisionOlderThan(ProfileRevision.CZ_EAD3_PROFILE_20260501)) {
                 	if(parentRef.length()<ref.length()) {
                         // prepare suffix with leading slashes
                         String suffix = ref.substring(parentRef.length());

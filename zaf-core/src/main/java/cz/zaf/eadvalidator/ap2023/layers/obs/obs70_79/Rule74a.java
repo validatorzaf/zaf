@@ -59,7 +59,7 @@ public class Rule74a extends PhysfacetRuleBase {
 
     @Override
     protected void prepare() {
-        allowed = ctx.getProfileRevision() == ProfileRevision.CZ_EAD3_PROFILE_20260501 ? ALLOWED : ALLOWED_OLD;
+        allowed = ctx.isProfileRevisionAtLeast(ProfileRevision.CZ_EAD3_PROFILE_20260501) ? ALLOWED : ALLOWED_OLD;
     }
 
     @Override
