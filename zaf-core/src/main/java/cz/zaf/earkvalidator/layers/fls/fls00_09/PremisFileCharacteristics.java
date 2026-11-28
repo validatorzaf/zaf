@@ -1,7 +1,5 @@
 package cz.zaf.earkvalidator.layers.fls.fls00_09;
 
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -9,11 +7,9 @@ import java.util.Map;
 import java.util.function.BiConsumer;
 
 import cz.zaf.common.exceptions.ZafException;
-import cz.zaf.common.exceptions.codes.BaseCode;
 import cz.zaf.earkvalidator.AipValidationContext;
 import cz.zaf.earkvalidator.eark.PremisConstants;
-import cz.zaf.premisvalidator.PremisValidationContext;
-import cz.zaf.schema.mets_1_12_1.MdSecType.MdRef;
+import cz.zaf.earkvalidator.layers.fls.fls00_09.PremisFiles.PremisFile;
 import cz.zaf.schema.premis3.File;
 import cz.zaf.schema.premis3.FixityComplexType;
 import cz.zaf.schema.premis3.ObjectCharacteristicsComplexType;
@@ -36,20 +32,15 @@ public class PremisFileCharacteristics {
 	 * Hodnota nalezená v souboru PREMIS
 	 *
 	 * @param value hodnota
-	 * @param premisHref cesta k souboru PREMIS v balíčku
-	 * @param position pozice elementu v souboru PREMIS
+	 * @param position pozice elementu včetně cesty k souboru PREMIS
 	 */
-	public record Value<T>(T value, String premisHref, String position) {
-		public String formatPosition() {
-			return "Soubor: " + premisHref + ", " + position;
-		}
+	public record Value<T>(T value, String position) {
 	}
 
 	/**
-	 * Načtený soubor PREMIS s charakteristikami objektů podle lokálního identifikátoru
+	 * Soubor PREMIS s charakteristikami objektů podle lokálního identifikátoru
 	 */
-	private record PremisSource(String href,
-			PremisValidationContext premisCtx,
+	private record PremisSource(PremisFile file,
 			Map<String, List<ObjectCharacteristicsComplexType>> characteristicsById) {
 	}
 
@@ -63,42 +54,25 @@ public class PremisFileCharacteristics {
 	}
 
 	/**
-	 * Načte všechny soubory PREMIS odkazované z METS.xml.
+	 * Připraví charakteristiky ze všech souborů PREMIS odkazovaných z METS.xml.
 	 * Chybějící soubory přeskočí, hlásí je fls01.
 	 *
 	 * @throws ZafException pokud některý soubor PREMIS nelze načíst
 	 */
 	public static PremisFileCharacteristics load(AipValidationContext ctx) {
 		List<PremisSource> sources = new ArrayList<>();
-		for (MdRef mdRef : PremisPrepareRuleBase.findPremisRefs(ctx)) {
-			if (Files.isRegularFile(ctx.getLoader().getAipPath().resolve(mdRef.getHref()))) {
-				sources.add(loadSource(ctx, mdRef));
-			}
+		for (PremisFile file : PremisFiles.get(ctx)) {
+			sources.add(new PremisSource(file, indexById(file)));
 		}
 		return new PremisFileCharacteristics(sources);
 	}
 
-	private static PremisSource loadSource(AipValidationContext ctx, MdRef mdRef) {
-		String href = mdRef.getHref();
-		Path premisPath = ctx.getLoader().getAipPath().resolve(href);
-		PremisValidationContext premisCtx = new PremisValidationContext(premisPath);
-		try {
-			if (premisCtx.getLoader().load() == null) {
-				throw new IllegalStateException("Parsing failed", premisCtx.getLoader().getParserError());
-			}
-			premisCtx.getLoader().loadJaxb();
-		} catch (Exception e) {
-			throw new ZafException(BaseCode.CHYBNA_KOMPONENTA,
-					"Soubor PREMIS nelze načíst: " + href + ".",
-					ctx.formatMetsPosition(mdRef), e);
-		}
-
+	private static Map<String, List<ObjectCharacteristicsComplexType>> indexById(PremisFile premisFile) {
 		Map<String, List<ObjectCharacteristicsComplexType>> characteristicsById = new HashMap<>();
-		for (ObjectComplexType obj : premisCtx.getLoader().getRootObj().getObject()) {
-			if (!(obj instanceof File)) {
+		for (ObjectComplexType obj : premisFile.getRoot().getObject()) {
+			if (!(obj instanceof File file)) {
 				continue;
 			}
-			File file = (File) obj;
 			for (ObjectIdentifierComplexType ident : file.getObjectIdentifier()) {
 				if (ident.getObjectIdentifierType() != null
 						&& PremisConstants.IDENT_TYPE_LOCAL.equals(ident.getObjectIdentifierType().getValue())
@@ -108,7 +82,7 @@ public class PremisFileCharacteristics {
 				}
 			}
 		}
-		return new PremisSource(href, premisCtx, characteristicsById);
+		return characteristicsById;
 	}
 
 	/**
@@ -157,7 +131,7 @@ public class PremisFileCharacteristics {
 			}
 			for (ObjectCharacteristicsComplexType oc : ocs) {
 				extractor.accept(oc, (value, element) -> values.add(
-						new Value<>(value, source.href(), source.premisCtx().formatPosition(element))));
+						new Value<>(value, source.file().formatPosition(element))));
 			}
 		}
 		return values;

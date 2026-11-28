@@ -1,5 +1,6 @@
 package cz.zaf.earkvalidator.layers.fls.fls00_09;
 
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -14,7 +15,6 @@ import cz.zaf.schema.mets_1_12_1.FileType.FLocat;
 import cz.zaf.schema.mets_1_12_1.MdSecType;
 import cz.zaf.schema.mets_1_12_1.MdSecType.MdRef;
 import cz.zaf.schema.mets_1_12_1.MetsType.FileSec.FileGrp;
-import cz.zaf.schema.mets_1_12_1.StructMapType;
 
 /**
  * Soubor balíčku deklarovaný v METS.xml.
@@ -42,15 +42,8 @@ public record MetsFileRef(Object srcObj,
 	 * @throws ZafException pokud fyzická strukturální mapa chybí nebo má neočekávaný obsah
 	 */
 	public static List<MetsFileRef> collect(AipValidationContext ctx) {
-		List<StructMapType> structMaps = ctx.getMets().getStructMap();
-		StructMapType physicalStructMap = structMaps.stream()
-				.filter(sm -> EarkConstants.STRUCTMAP_TYPE_PHYSICAL.equals(sm.getTYPE()))
-				.findFirst().orElse(null);
-		if (physicalStructMap == null) {
-			throw new ZafException(BaseCode.CHYBI_ELEMENT, "Nenalezen element mets/structMap.", ctx.formatMetsPosition(ctx.getMets()));
-		}
 		List<MetsFileRef> result = new ArrayList<>();
-		for (DivType div : physicalStructMap.getDiv().getDiv()) {
+		for (DivType div : ctx.getPhysicalStructMap().getDiv().getDiv()) {
 			String label = div.getLabelValue8();
 			if (EarkConstants.STRUCTMAP_LABEL_SCHEMAS.equals(label) ||
 					EarkConstants.STRUCTMAP_LABEL_DOCUMENTATION.equals(label) ||
@@ -75,6 +68,15 @@ public record MetsFileRef(Object srcObj,
 			}
 		}
 		return result;
+	}
+
+	/**
+	 * Cesta k souboru v balíčku.
+	 *
+	 * @return cesta nebo null, pokud odkaz vede mimo balíček (hlásí fls01)
+	 */
+	public Path resolve(AipValidationContext ctx) {
+		return ctx.resolveInPackage(href);
 	}
 
 	private static MetsFileRef of(MdSecType mdSec) {

@@ -13,8 +13,8 @@ import cz.zaf.earkvalidator.AipRule;
 /**
  * Kontrolní součty souborů odpovídají hodnotám uvedeným v METS.xml.
  *
- * Chybějící soubor a soubor jiné než deklarované velikosti hlásí fls01,
- * zde se přeskočí a součet se nepočítá.
+ * Chybějící soubor, soubor jiné než deklarované velikosti a odkaz mimo
+ * balíček hlásí fls01, zde se přeskočí a součet se nepočítá.
  */
 public class Rule07 extends AipRule {
 	public static final String CODE = "fls07";
@@ -47,10 +47,10 @@ public class Rule07 extends AipRule {
 					ctx.formatMetsPosition(fileRef.srcObj()));
 		}
 
-		Path filePath = ctx.getLoader().getAipPath().resolve(fileRef.href());
+		Path filePath = fileRef.resolve(ctx);
 		String actual;
 		try {
-			if (!Files.isRegularFile(filePath)) {
+			if (filePath == null || !Files.isRegularFile(filePath)) {
 				return;
 			}
 			if (fileRef.size() != null && Files.size(filePath) != fileRef.size()) {

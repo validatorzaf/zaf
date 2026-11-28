@@ -239,6 +239,19 @@ public class FlsTest extends AipValidatorTestBase  {
                 new String[] { Rule01.CODE });
     }	
 
+    /**
+     * Odkaz na soubor mimo balíček (representations/submission/data/komponenty/../../../../../priloha.pdf).
+     * Cesta projde kontrolou předpony v obs30, soubor existuje a odpovídá
+     * deklarované velikosti i součtu, odkaz hlásí jen fls01, ostatní pravidla jej přeskočí.
+     */
+    @Test
+    void testFls_01_CHYBA02() {
+    	testFls("07-KONTROLA SOUBORU/01-CHYBA02/8b58672e-7893-45c3-ab37-2b133389329d",
+                ValidationStatus.ERROR,
+                new String[] { Rule02.CODE, Rule03.CODE, Rule05.CODE, Rule07.CODE, Rule08.CODE, Rule09.CODE },
+                new String[] { Rule01.CODE });
+    }
+
     @Test
     void testFls_02_CHYBA01() {
     	testFls("07-KONTROLA SOUBORU/02-CHYBA01/8b58672e-7893-45c3-ab37-2b133389329d",

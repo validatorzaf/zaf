@@ -28,8 +28,12 @@ public class Rule01 extends AipRule {
 	}
 
 	private void checkFile(MetsFileRef fileRef) {
-		Path aipPath = ctx.getLoader().getAipPath();
-		Path filePath = aipPath.resolve(fileRef.href());
+		Path filePath = fileRef.resolve(ctx);
+		// odkaz mimo balíček ostatní pravidla přeskočí, hlásí se zde
+		if(filePath==null) {
+			throw new ZafException(BaseCode.CHYBNA_HODNOTA_ATRIBUTU, "Cesta k souboru vede mimo balíček: "+fileRef.href(),
+					ctx.formatMetsPosition(fileRef.srcObj()));
+		}
 		// check existence of the file
 		if(!Files.isRegularFile(filePath)) {
 			throw new ZafException(BaseCode.CHYBI_KOMPONENTA, "Nenalezen soubor: "+filePath,

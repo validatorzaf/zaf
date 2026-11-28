@@ -1,6 +1,5 @@
 package cz.zaf.earkvalidator.layers.fls.fls00_09;
 
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -11,9 +10,8 @@ import cz.zaf.common.exceptions.codes.BaseCode;
 import cz.zaf.earkvalidator.AipRule;
 import cz.zaf.earkvalidator.eark.EarkCz;
 import cz.zaf.earkvalidator.eark.PremisConstants;
-import cz.zaf.premisvalidator.PremisValidationContext;
+import cz.zaf.earkvalidator.layers.fls.fls00_09.PremisFiles.PremisFile;
 import cz.zaf.schema.mets_1_12_1.MdSecType;
-import cz.zaf.schema.mets_1_12_1.MdSecType.MdRef;
 import cz.zaf.schema.premis3.AgentComplexType;
 import cz.zaf.schema.premis3.EventComplexType;
 import cz.zaf.schema.premis3.File;
@@ -33,7 +31,7 @@ import cz.zaf.schema.premis3.StringPlusAuthority;
  * - událost cre odkazující na tento objekt v roli out,
  * - v této události odkaz v roli imp na agenta typu sof.
  *
- * Pravidlo načítá soubory PREMIS samostatně, protože vnořené kontroly
+ * Soubory PREMIS se čtou přes {@link PremisFiles}, protože vnořené kontroly
  * jednotlivých souborů PREMIS (fls04) se spouští až po kontrole balíčku
  * a každá z nich vidí jen jeden soubor.
  */
@@ -46,19 +44,9 @@ public class Rule06 extends AipRule {
 	/**
 	 * Událost vzniku nalezená v konkrétním souboru PREMIS
 	 */
-	private static class CreEvent {
-		final String premisPath;
-		final PremisValidationContext premisCtx;
-		final EventComplexType event;
-
-		CreEvent(String premisPath, PremisValidationContext premisCtx, EventComplexType event) {
-			this.premisPath = premisPath;
-			this.premisCtx = premisCtx;
-			this.event = event;
-		}
-
+	private record CreEvent(PremisFile premisFile, EventComplexType event) {
 		String formatPosition(Object obj) {
-			return "Soubor: " + premisPath + ", " + premisCtx.formatPosition(obj);
+			return premisFile.formatPosition(obj);
 		}
 	}
 
@@ -80,13 +68,11 @@ public class Rule06 extends AipRule {
 
 		// události vzniku podle ID výstupního objektu
 		Map<String, List<CreEvent>> creEventsByObjectId = new HashMap<>();
-		for (MdRef mdRef : PremisPrepareRuleBase.findPremisRefs(ctx)) {
-			String href = mdRef.getHref();
-			if (PremisPrepareRuleBase.PACKAGE_INFO_PATH.equals(href)) {
+		for (PremisFile premisFile : PremisFiles.get(ctx)) {
+			if (premisFile.isPackageInfo()) {
 				continue;
 			}
-			PremisValidationContext premisCtx = loadPremis(mdRef, href);
-			for (EventComplexType event : premisCtx.getLoader().getRootObj().getEvent()) {
+			for (EventComplexType event : premisFile.getRoot().getEvent()) {
 				if (!PremisConstants.EVENT_TYPE_CRE.equals(getValue(event.getEventType()))) {
 					continue;
 				}
@@ -94,7 +80,7 @@ public class Rule06 extends AipRule {
 					if (PremisConstants.IDENT_TYPE_LOCAL.equals(getValue(objRef.getLinkingObjectIdentifierType()))
 							&& hasRole(objRef.getLinkingObjectRole(), PremisConstants.ROLE_OUT)) {
 						creEventsByObjectId.computeIfAbsent(objRef.getLinkingObjectIdentifierValue(), k -> new ArrayList<>())
-								.add(new CreEvent(href, premisCtx, event));
+								.add(new CreEvent(premisFile, event));
 					}
 				}
 			}
@@ -116,27 +102,11 @@ public class Rule06 extends AipRule {
 		}
 	}
 
-	private PremisValidationContext loadPremis(MdRef mdRef, String href) {
-		Path premisPath = ctx.getLoader().getAipPath().resolve(href);
-		PremisValidationContext premisCtx = new PremisValidationContext(premisPath);
-		try {
-			if (premisCtx.getLoader().load() == null) {
-				throw new IllegalStateException("Parsing failed", premisCtx.getLoader().getParserError());
-			}
-			premisCtx.getLoader().loadJaxb();
-		} catch (Exception e) {
-			throw new ZafException(BaseCode.CHYBNA_KOMPONENTA,
-					"Soubor PREMIS nelze načíst, nelze ověřit vznik kontextuálního archivního popisu: " + href + ".",
-					ctx.formatMetsPosition(mdRef), e);
-		}
-		return premisCtx;
-	}
-
 	/**
 	 * Výstupem události musí být objekt typu soubor popsaný ve stejném souboru PREMIS.
 	 */
 	private void checkFileObject(CreEvent creEvent, String dmdId) {
-		for (ObjectComplexType obj : creEvent.premisCtx.getLoader().getRootObj().getObject()) {
+		for (ObjectComplexType obj : creEvent.premisFile().getRoot().getObject()) {
 			if (obj instanceof File) {
 				for (ObjectIdentifierComplexType ident : ((File) obj).getObjectIdentifier()) {
 					if (PremisConstants.IDENT_TYPE_LOCAL.equals(getValue(ident.getObjectIdentifierType()))
@@ -148,7 +118,7 @@ public class Rule06 extends AipRule {
 		}
 		throw new ZafException(BaseCode.CHYBI_ELEMENT,
 				"Nenalezen objekt typu soubor s lokálním identifikátorem " + dmdId + ".",
-				creEvent.formatPosition(creEvent.event));
+				creEvent.formatPosition(creEvent.event()));
 	}
 
 	/**
@@ -156,7 +126,7 @@ public class Rule06 extends AipRule {
 	 */
 	private void checkSoftwareAgent(CreEvent creEvent) {
 		boolean found = false;
-		for (LinkingAgentIdentifierComplexType agentRef : creEvent.event.getLinkingAgentIdentifier()) {
+		for (LinkingAgentIdentifierComplexType agentRef : creEvent.event().getLinkingAgentIdentifier()) {
 			if (!hasRole(agentRef.getLinkingAgentRole(), PremisConstants.ROLE_IMP)) {
 				continue;
 			}
@@ -166,7 +136,7 @@ public class Rule06 extends AipRule {
 						creEvent.formatPosition(agentRef));
 			}
 			String agentId = agentRef.getLinkingAgentIdentifierValue();
-			AgentComplexType agent = creEvent.premisCtx.getAgentById(PremisConstants.IDENT_TYPE_LOCAL, agentId);
+			AgentComplexType agent = creEvent.premisFile().premisCtx().getAgentById(PremisConstants.IDENT_TYPE_LOCAL, agentId);
 			if (agent == null) {
 				throw new ZafException(BaseCode.CHYBNA_HODNOTA_ELEMENTU,
 						"Nenalezen agent: " + agentId + ".", creEvent.formatPosition(agentRef));
@@ -180,7 +150,7 @@ public class Rule06 extends AipRule {
 		if (!found) {
 			throw new ZafException(BaseCode.CHYBI_ELEMENT,
 					"Nenalezen element event/linkingAgentIdentifier/linkingAgentRole=" + PremisConstants.ROLE_IMP + ".",
-					creEvent.formatPosition(creEvent.event));
+					creEvent.formatPosition(creEvent.event()));
 		}
 	}
 

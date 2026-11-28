@@ -17,3 +17,4 @@ První verze pravidel
 * Nové pravidlo <<DAAIP2024_fls07,fls07>> - kontrolní součty souborů musí odpovídat hodnotám uvedeným v METS.xml (dříve se kontrolovala jen přítomnost atributů CHECKSUM a CHECKSUMTYPE)
 * Nová pravidla <<DAAIP2024_fls08,fls08>> a <<DAAIP2024_fls09,fls09>> - kontrolní součty (sha512) a velikosti souborů uvedené v PREMIS musí odpovídat hodnotám v METS.xml (CZDAX-PMP0101, CZDAX-PMP0104, CZDAX-PMP0105)
 * Upraveno pravidlo <<DAAIP2024_obs33,obs33>> - atribut CHECKSUMTYPE u mets/fileSec/fileGrp/file musí mít hodnotu SHA-512 (CZDAX-PMT0521), dříve se kontrolovala jen jeho přítomnost
+* Upraveno pravidlo <<DAAIP2024_fls01,fls01>> - odkaz na soubor mimo adresář balíčku (absolutní cesta nebo `..`) je chybou, dříve byl takový soubor čten a kontrolován

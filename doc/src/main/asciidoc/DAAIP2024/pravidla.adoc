@@ -634,6 +634,9 @@ Zdroj:: CZDAX-PPR0307
 Popis chyby:: Chybí deklarovaný soubor.
 Aktivní:: AIP, metadatový DIP, úplný DIP, změnový SIP
 
+Cesta k souboru, která vede mimo adresář balíčku (absolutní cesta nebo použití `..`), je chybou.
+Takový odkaz hlásí jen toto pravidlo, ostatní kontroly souborů jej přeskočí.
+
 [[DAAIP2024_fls02]]
 == fls02
 

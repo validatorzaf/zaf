@@ -38,7 +38,7 @@ public class Rule09 extends AipRule {
 					throw new ZafException(BaseCode.CHYBNA_HODNOTA_ELEMENTU,
 							"Odlišná velikost souboru v PREMIS a v METS.xml, cesta: " + fileRef.href()
 									+ ", PREMIS: " + size.value()
-									+ " (" + size.formatPosition() + ")"
+									+ " (" + size.position() + ")"
 									+ ", METS.xml: " + expected,
 							ctx.formatMetsPosition(fileRef.srcObj()));
 				}

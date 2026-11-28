@@ -43,7 +43,7 @@ public class Rule08 extends AipRule {
 							"Odlišný kontrolní součet v PREMIS a v METS.xml, cesta: " + fileRef.href()
 									+ ", algoritmus: " + fileRef.checksumType()
 									+ ", PREMIS: " + digest
-									+ " (" + fixity.formatPosition() + ")"
+									+ " (" + fixity.position() + ")"
 									+ ", METS.xml: " + expected,
 							ctx.formatMetsPosition(fileRef.srcObj()));
 				}
