@@ -1170,11 +1170,22 @@ Aktivní:: archivní pomůcka, archivní popis, inherentní popis v balíčku, k
 
 [horizontal]
 
-Pravidlo:: Atributy "linkrole" a "linktitle" elementu <relation>, který má atribut "relationtype" o hodnotě "cpfrelation" nebo "resourcerelation", obsahují povolené hodnoty (viz karta Tabulka rolí), které si vzájemně odpovídají. Atribut "linktitle" může obsahovat jinou hodnotu než povoluje Tabulka rolí.
+Pravidlo:: Atributy "linkrole" a "linktitle" elementu <relation>, který má atribut "relationtype" o hodnotě "cpfrelation" nebo "resourcerelation", obsahují povolené hodnoty (viz karta Tabulka rolí), které si vzájemně odpovídají. Atribut "linktitle" může obsahovat jinou hodnotu než povoluje Tabulka rolí. Role zpracovatel (PROCESSOR) se podle profilu používá jen v inherentním popisu pro zachycení zpracovatele, mimo inherentní popis není povolena.
 Kód:: obs103
 Zdroj:: Část 8.2 a 8.2.3 profilu EAD3 MV ČR
+Popis chyby:: Atributy "linkrole" a "linktitle" elementu <relation>, který má atribut "relationtype" o hodnotě "cpfrelation" nebo "resourcerelation", obsahují nepovolené hodnoty. Případně si jejich hodnoty vzájemně neodpovídají. Případně je role zpracovatel (PROCESSOR) uvedena mimo inherentní popis.
+Aktivní:: archivní pomůcka, archivní popis, kontextový popis v balíčku
+
+[[AP2023_obs103a]]
+== obs103a
+
+[horizontal]
+
+Pravidlo:: Atributy "linkrole" a "linktitle" elementu <relation>, který má atribut "relationtype" o hodnotě "cpfrelation" nebo "resourcerelation", obsahují povolené hodnoty (viz karta Tabulka rolí), které si vzájemně odpovídají. Atribut "linktitle" může obsahovat jinou hodnotu než povoluje Tabulka rolí. V inherentním popisu je navíc povolena role zpracovatel (PROCESSOR), která se podle profilu používá jen v inherentním popisu pro zachycení zpracovatele.
+Kód:: obs103a
+Zdroj:: Část 8.2 a 8.2.3 profilu EAD3 MV ČR
 Popis chyby:: Atributy "linkrole" a "linktitle" elementu <relation>, který má atribut "relationtype" o hodnotě "cpfrelation" nebo "resourcerelation", obsahují nepovolené hodnoty. Případně si jejich hodnoty vzájemně neodpovídají.
-Aktivní:: archivní pomůcka, archivní popis, inherentní popis v balíčku, kontextový popis v balíčku
+Aktivní:: inherentní popis v balíčku
 
 [[AP2023_obs104]]
 == obs104

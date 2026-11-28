@@ -21,6 +21,7 @@ import cz.zaf.eadvalidator.ap2023.layers.obs.obs00_09.Rule08;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs00_09.Rule09;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs100_109.Rule101;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs100_109.Rule103;
+import cz.zaf.eadvalidator.ap2023.layers.obs.obs100_109.Rule103a;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs100_109.Rule104a;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs100_109.Rule105;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs100_109.Rule106;
@@ -360,7 +361,7 @@ public class ContentValidationLayer extends BaseValidationLayer<EadValidationCon
             Rule97.class,
             Rule98.class,
             Rule101.class,
-            Rule103.class,
+            Rule103a.class, // v inherentním popisu navíc role zpracovatel (PROCESSOR)
             Rule104a.class,
             Rule105.class,
             Rule106.class,

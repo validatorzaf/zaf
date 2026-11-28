@@ -24,6 +24,7 @@ import cz.zaf.eadvalidator.ap2023.layers.obs.obs00_09.Rule08;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs00_09.Rule09;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs100_109.Rule101;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs100_109.Rule103;
+import cz.zaf.eadvalidator.ap2023.layers.obs.obs100_109.Rule103a;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs100_109.Rule104;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs100_109.Rule104a;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs100_109.Rule105;
@@ -2518,6 +2519,33 @@ public class EadValidatorL05Test extends EadValidatorTestBase {
                     Rule93.CODE, Rule94.CODE, Rule95.CODE, Rule97.CODE
                 },
                 new String[]{Rule103.CODE});
+    }
+
+    @Test
+    void testObs_103_chyba02_kontext() {
+        // role zpracovatel (PROCESSOR) se používá jen v inherentním popisu
+        testKontext("05-KONTROLA OBSAHU/103_chyba2.xml",
+                ValidationStatus.ERROR,
+                new String[]{Rule101.CODE, Rule104a.CODE},
+                new String[]{Rule103.CODE});
+    }
+
+    @Test
+    void testObs_103a_OK01_inherent() {
+        // role zpracovatel (PROCESSOR) v inherentním popisu
+        testInherent("05-KONTROLA OBSAHU/103a_OK1.xml",
+                ValidationStatus.OK,
+                new String[]{Rule101.CODE, Rule103a.CODE, Rule104a.CODE, Rule105.CODE, Rule999.CODE},
+                new String[]{});
+    }
+
+    @Test
+    void testObs_103a_chyba01_inherent() {
+        // neplatná role v inherentním popisu
+        testInherent("05-KONTROLA OBSAHU/103a_chyba1.xml",
+                ValidationStatus.ERROR,
+                new String[]{Rule101.CODE, Rule104a.CODE, Rule105.CODE},
+                new String[]{Rule103a.CODE});
     }
 
     @Test
