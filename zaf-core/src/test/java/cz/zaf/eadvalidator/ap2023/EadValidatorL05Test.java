@@ -1857,6 +1857,53 @@ public class EadValidatorL05Test extends EadValidatorTestBase {
     }
 
     @Test
+    void testObs_74_OK01() {
+        // profil 2026: legenda u libovolného druhu (item, ele, otd), písmo WRITING,
+        // strukturovaná podoba techniky vč. barevnosti COLOR, popis obrazu u otd
+        testInherent("05-KONTROLA OBSAHU/074_OK1.xml",
+                ValidationStatus.OK,
+                OBS57_OK_RULES,
+                new String[]{});
+    }
+
+    @Test
+    void testObs_74b_OK01() {
+        // profil 2024: tolerance původních hodnot WRITTING a COLOUR,
+        // kombinace textové a strukturované podoby techniky není vynucována
+        testInherent("05-KONTROLA OBSAHU/074b_OK1.xml",
+                ValidationStatus.OK,
+                OBS57_OK_RULES,
+                new String[]{});
+    }
+
+    @Test
+    void testObs_74b_chyba03() {
+        // profil 2026: kombinace TECHNIQUE a COLOR
+        testInherent("05-KONTROLA OBSAHU/074b_chyba3.xml",
+                ValidationStatus.ERROR,
+                new String[]{Rule74.CODE, Rule74a.CODE, Rule74c.CODE},
+                new String[]{Rule74b.CODE});
+    }
+
+    @Test
+    void testObs_74b_chyba04() {
+        // profil 2026: odřádkování ve strukturované podobě
+        testInherent("05-KONTROLA OBSAHU/074b_chyba4.xml",
+                ValidationStatus.ERROR,
+                new String[]{Rule74.CODE, Rule74a.CODE, Rule74c.CODE},
+                new String[]{Rule74b.CODE});
+    }
+
+    @Test
+    void testObs_74b_chyba05() {
+        // profil 2026: původní hodnota WRITTING není povolena
+        testInherent("05-KONTROLA OBSAHU/074b_chyba5.xml",
+                ValidationStatus.ERROR,
+                new String[]{Rule74.CODE, Rule74a.CODE, Rule74b.CODE, Rule74c.CODE},
+                new String[]{Rule999.CODE});
+    }
+
+    @Test
     void testObs_74d_chyba01() {
         testInherent("05-KONTROLA OBSAHU/074d_chyba1.xml",
                 ValidationStatus.ERROR,

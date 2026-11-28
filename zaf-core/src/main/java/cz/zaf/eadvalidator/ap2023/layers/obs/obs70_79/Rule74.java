@@ -24,15 +24,13 @@ který obsahuje element <unittype> s některou z následujících hodnot:
 - pec
 - raz
 - otd,
-může obsahovat element <physfacet> s atributem "localtype" o některé z následujících hodnot:
-- IMPRINT_IMAGE
-- LEGEND.
+může obsahovat element <physfacet> s atributem "localtype" o hodnotě IMPRINT_IMAGE.
 Element <physfacet> obsahuje pouze prostý text a s vybranou hodnotou atributu se může
 vyskytovat nejvýše jednou.
 """;
     static final public String RULE_ERROR = "Některý element <physfacet>, který je obsažen v elementu <physdescstructured> s atributem \"physdescstructuredtype\" o hodnotě \"materialtype\" a zároveň atributem \"coverage\" o hodnotě \"whole\", nemá atribut \"localtype\", obsahuje nepovolenou hodnotu anebo má nepovolený výskyt.";
-    static final public String RULE_SOURCE = "Část 6.3 a 6.17 profilu EAD3 MV ČR";
-    private final Set<String> allowedPhysfacet = Set.of("IMPRINT_IMAGE", "LEGEND");
+    static final public String RULE_SOURCE = "Část 6.3 profilu EAD3 MV ČR";
+    private final Set<String> allowedPhysfacet = Set.of("IMPRINT_IMAGE");
 
     public Rule74() {
         super(CODE, RULE_TEXT, RULE_ERROR, RULE_SOURCE);

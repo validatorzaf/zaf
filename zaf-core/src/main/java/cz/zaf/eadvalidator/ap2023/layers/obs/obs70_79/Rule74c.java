@@ -9,26 +9,27 @@ import cz.zaf.schema.ead3.Archdesc;
 import cz.zaf.schema.ead3.Did;
 import cz.zaf.schema.ead3.Physdescstructured;
 import cz.zaf.schema.ead3.Physfacet;
-import cz.zaf.schema.ead3.Unittype;
 import java.io.Serializable;
 import java.util.List;
-import java.util.Set;
 
+/**
+ * Legenda, opis, nápis, exerque (část 6.17 profilu).
+ *
+ * Profil neomezuje prvek popisu na konkrétní druh archiválie (příklad v profilu
+ * uvádí unittype "item"), kontrola proto platí pro libovolný element unittype.
+ */
 public class Rule74c extends EadRule {
 
     static final public String CODE = "obs74c";
     static final public String RULE_TEXT = """
-    Každý element <physdescstructured> s atributem "physdescstructuredtype" o hodnotě "materialtype" a zároveň atributem "coverage" o hodnotě "whole", který obsahuje element <unittype> s některou z následujících hodnot:
-    - gli
-    - kre,
+    Každý element <physdescstructured> s atributem "physdescstructuredtype" o hodnotě "materialtype" a zároveň atributem "coverage" o hodnotě "whole"
     může obsahovat element <physfacet> s atributem "localtype" s hodnotou LEGEND.
     Element <physfacet> obsahuje pouze prostý text a s vybranou hodnotou atributu se může vyskytovat nejvýše jednou.
     """;
     static final public String RULE_ERROR = "Některý element <physfacet>, který je obsažen v elementu <physdescstructured> s atributem \"physdescstructuredtype\" o hodnotě \"materialtype\" a zároveň atributem \"coverage\" o hodnotě \"whole\", nemá atribut \"localtype\", obsahuje nepovolenou hodnotu anebo má nepovolený výskyt.";
     static final public String RULE_SOURCE = "Část 6.17 profilu EAD3 MV ČR";
 
-    private final Set<String> allowedPhysfacet = Set.of("LEGEND");
-    private final Set<String> allowedUnitTime = Set.of("gli", "kre");
+    static final String LEGEND = "LEGEND";
 
     public Rule74c() {
         super(CODE, RULE_TEXT, RULE_ERROR, RULE_SOURCE);
@@ -52,15 +53,7 @@ public class Rule74c extends EadRule {
         for (Object child : childList) {
             if (child instanceof Physdescstructured physdescstructured) {
                 if (isPhysdescstructured(physdescstructured)) {
-                    Unittype unittype = physdescstructured.getUnittype();
-                    if (unittype != null) {
-                        String contentUnitType = unittype.getContent();
-                        if (!StringUtils.isEmpty(contentUnitType)) {
-                            if (allowedUnitTime.contains(contentUnitType)) {
-                                checkPhysfacet(physdescstructured);
-                            }
-                        }
-                    }
+                    checkPhysfacet(physdescstructured);
                 }
             }
         }
@@ -69,8 +62,7 @@ public class Rule74c extends EadRule {
     private boolean isPhysdescstructured(Physdescstructured physdescstructured) {
         String physdescstructuredtype = physdescstructured.getPhysdescstructuredtype();
         String coverage = physdescstructured.getCoverage();
-        boolean isAtributes = StringUtils.equals("materialtype", physdescstructuredtype) && StringUtils.equals("whole", coverage);
-        return isAtributes;
+        return StringUtils.equals("materialtype", physdescstructuredtype) && StringUtils.equals("whole", coverage);
     }
 
     private void checkPhysfacet(Physdescstructured physdescstructured) {
@@ -78,21 +70,18 @@ public class Rule74c extends EadRule {
         Physfacet found = null;
         for (Object object : physfacetOrDimensions) {
             if (object instanceof Physfacet physfacet) {
-                String localtype = physfacet.getLocaltype();
-                if (!StringUtils.isEmpty(localtype)) {
-                    if (allowedPhysfacet.contains(localtype)) {
-                        try {
-                            if (found != null) {
-                                throw new ZafException(BaseCode.NEPOVOLENY_ELEMENT, "Nalezen nepovolený element physfacet.", ctx.formatEadPosition(physfacet));
-                            }
-                            found = physfacet;
-                            ctx.markValidatedAttribute(physfacet, "localtype");
-                            ctx.markValidatedContent(physfacet);
-                            chceckContent(found);
-                        } catch (ZafException e) {
-                            // sběr chyby a pokračování v kontrole dalších elementů
-                            ctx.addError(e);
+                if (LEGEND.equals(physfacet.getLocaltype())) {
+                    try {
+                        if (found != null) {
+                            throw new ZafException(BaseCode.NEPOVOLENY_ELEMENT, "Nalezen nepovolený element physfacet.", ctx.formatEadPosition(physfacet));
                         }
+                        found = physfacet;
+                        ctx.markValidatedAttribute(physfacet, "localtype");
+                        ctx.markValidatedContent(physfacet);
+                        chceckContent(physfacet);
+                    } catch (ZafException e) {
+                        // sběr chyby a pokračování v kontrole dalších elementů
+                        ctx.addError(e);
                     }
                 }
             }

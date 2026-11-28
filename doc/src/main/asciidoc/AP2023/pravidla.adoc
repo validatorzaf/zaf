@@ -838,14 +838,12 @@ který obsahuje element <unittype> s některou z následujících hodnot:
 * pec
 * raz
 * otd,
-může obsahovat element <physfacet> s atributem "localtype" o některé z následujících hodnot:
-* IMPRINT_IMAGE
-* LEGEND.
+může obsahovat element <physfacet> s atributem "localtype" o hodnotě IMPRINT_IMAGE.
 Element <physfacet> obsahuje pouze prostý text a s vybranou hodnotou atributu se může
 vyskytovat nejvýše jednou.
 
 Kód:: obs74
-Zdroj:: Část 6.3 a 6.17 profilu EAD3 MV ČR
+Zdroj:: Část 6.3 profilu EAD3 MV ČR
 Popis chyby:: Některý element <physfacet>, který je obsažen v elementu <physdescstructured> s atributem "physdescstructuredtype" o hodnotě "materialtype" a zároveň atributem "coverage" o hodnotě "whole", nemá atribut "localtype", obsahuje nepovolenou hodnotu anebo má nepovolený výskyt.
 Aktivní:: archivní pomůcka, archivní popis, inherentní popis v balíčku, kontextový popis v balíčku
 
@@ -881,11 +879,14 @@ může obsahovat element <physfacet> s atributem "localtype" o některé z násl
 * MEDIUM_ADJUSTMENT
 * MEDIUM
 * MATERIAL
-* WRITTING.
+* COLOR
+* WRITING.
 Element <physfacet> obsahuje pouze prostý text a s vybranou hodnotou atributu se může vyskytovat nejvýše jednou.
+Textovou podobu techniky (TECHNIQUE) není možné kombinovat se strukturovanou podobou (TECHNIQUE_DETAIL, MEDIUM_ADJUSTMENT, MEDIUM, MATERIAL, COLOR), hodnoty strukturované podoby neobsahují odřádkování.
+Pro profily vydané před květnem 2026 jsou tolerovány hodnoty WRITTING a COLOUR a není vynucován zákaz kombinace textové a strukturované podoby ani odřádkování.
 
 Kód:: obs74b
-Zdroj:: Část 6.12.1 a 6.15 profilu EAD3 MV ČR
+Zdroj:: Část 6.12, 6.12.1 a 6.15 profilu EAD3 MV ČR
 Popis chyby:: Některý element <physfacet>, který je obsažen v elementu <physdescstructured> s atributem "physdescstructuredtype" o hodnotě "materialtype" a zároveň atributem "coverage" o hodnotě "whole", nemá atribut "localtype", obsahuje nepovolenou hodnotu anebo má nepovolený výskyt.
 Aktivní:: archivní pomůcka, archivní popis, inherentní popis v balíčku, kontextový popis v balíčku
 
@@ -894,10 +895,8 @@ Aktivní:: archivní pomůcka, archivní popis, inherentní popis v balíčku, k
 
 [horizontal]
 
-Pravidlo:: Každý element <physdescstructured> s atributem "physdescstructuredtype" o hodnotě "materialtype" a zároveň atributem "coverage" o hodnotě "whole", který obsahuje element <unittype> s některou z následujících hodnot:
-* gli
-* kre,
-může obsahovat element <physfacet> s atributem "localtype" s hodnotou LEGEND.
+Pravidlo:: Každý element <physdescstructured> s atributem "physdescstructuredtype" o hodnotě "materialtype" a zároveň atributem "coverage" o hodnotě "whole"
+může obsahovat element <physfacet> s atributem "localtype" s hodnotou LEGEND (bez omezení druhu archiválie).
 Element <physfacet> obsahuje pouze prostý text a s vybranou hodnotou atributu se může vyskytovat nejvýše jednou.
 
 Kód:: obs74c
