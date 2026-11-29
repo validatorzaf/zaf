@@ -778,10 +778,10 @@ Aktivní:: archivní pomůcka, archivní popis, inherentní popis v balíčku, k
 
 [horizontal]
 
-Pravidlo:: Element <relatedmaterial> se může vykytovat pouze jednou a obsahuje právě jeden neprázdný element <p>.
+Pravidlo:: Element <relatedmaterial> se může vyskytovat pouze jednou a obsahuje nejvýše jeden neprázdný element <p> a libovolný počet elementů <archref>, vždy alespoň jeden z těchto elementů. Každý element <archref> obsahuje právě jeden neprázdný element <ref> s atributem "target" o hodnotě, která odkazuje na element <archdesc> nebo <c> téhož souboru (identifikátor ve formátu "uuid-"), nikoli na element <source>.
 Kód:: obs68
 Zdroj:: Část 5.19 profilu EAD3 MV ČR
-Popis chyby:: Některý element <relatedmaterial> neobsahuje právě jeden element <p>. Případně je element <p> prázdný.
+Popis chyby:: Některý element <relatedmaterial> se opakuje, neobsahuje element <p> ani <archref> nebo obsahuje více elementů <p>. Případně je element <p> prázdný nebo některý element <archref> neobsahuje právě jeden neprázdný element <ref> s atributem "target" odkazujícím na element <archdesc> nebo <c>.
 Aktivní:: archivní pomůcka, archivní popis, inherentní popis v balíčku, kontextový popis v balíčku
 
 [[AP2023_obs69]]

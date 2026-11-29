@@ -9,6 +9,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Set;
+import java.util.TreeSet;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -1834,6 +1836,80 @@ public class EadValidatorL05Test extends EadValidatorTestBase {
                     Rule50.CODE, Rule51.CODE, Rule52.CODE, Rule53.CODE, Rule54.CODE,
                     Rule60.CODE, Rule61.CODE, Rule62.CODE, Rule63.CODE, Rule64.CODE, Rule65.CODE, Rule66.CODE, Rule67.CODE},
                 new String[]{Rule68.CODE});
+    }
+
+    // Odkazy na související JP v <relatedmaterial>: <archref>/<ref target> (#80)
+
+    @Test
+    void testObs_68_OK01() {
+        // text odkazů a dva odkazy (na <c> a <archdesc>) v jednom elementu
+        testPomucka("05-KONTROLA OBSAHU/068_OK1.xml",
+                ValidationStatus.OK,
+                new String[]{Rule68.CODE, Rule999.CODE},
+                new String[]{});
+    }
+
+    @Test
+    void testObs_68_OK02() {
+        // jen odkaz bez textu, příklad z profilu
+        testPomucka("05-KONTROLA OBSAHU/068_OK2.xml",
+                ValidationStatus.OK,
+                new String[]{Rule68.CODE, Rule999.CODE},
+                new String[]{});
+    }
+
+    @Test
+    void testObs_68_chyba03() {
+        // target odkazuje na <source>
+        assertObs68Error("05-KONTROLA OBSAHU/068_chyba3.xml", BaseCode.CHYBNA_HODNOTA_ATRIBUTU);
+    }
+
+    @Test
+    void testObs_68_chyba04() {
+        // <ref> bez atributu target
+        assertObs68Error("05-KONTROLA OBSAHU/068_chyba4.xml", BaseCode.CHYBI_ATRIBUT);
+    }
+
+    @Test
+    void testObs_68_chyba05() {
+        // ani <p>, ani <archref>; element <bibref> hlásí obs999
+        assertObs68Error("05-KONTROLA OBSAHU/068_chyba5.xml", BaseCode.CHYBI_ELEMENT, Rule999.CODE);
+    }
+
+    @Test
+    void testObs_68_chyba06() {
+        // <archref> bez <ref>
+        assertObs68Error("05-KONTROLA OBSAHU/068_chyba6.xml", BaseCode.CHYBI_ELEMENT);
+    }
+
+    @Test
+    void testObs_68_chyba07() {
+        // prázdný <ref>, následující odkaz je ověřen a obs999 jej nehlásí
+        assertObs68Error("05-KONTROLA OBSAHU/068_chyba7.xml", BaseCode.CHYBI_HODNOTA_ELEMENTU);
+    }
+
+    @Test
+    void testObs_68_chyba08() {
+        // opakovaný <relatedmaterial>, druhý výskyt hlásí i obs999
+        assertObs68Error("05-KONTROLA OBSAHU/068_chyba8.xml", BaseCode.DUPLICITA, Rule999.CODE);
+    }
+
+    /**
+     * Ověří kód chyby pravidla obs68 a že kromě něj selhala jen uvedená pravidla.
+     * Chybný odkaz nesmí způsobit, že obs999 ohlásí zkontrolované elementy.
+     */
+    private void assertObs68Error(String path, BaseCode expectedCode, String... otherFailedRules) {
+        ValidationLayerResult vlr = validateEad(PATH_TESTDATA + "/" + path,
+                AP2023Profile.FINDING_AID,
+                ValidationLayers.OBSAH);
+        assertEquals(ValidationStatus.ERROR, vlr.getValidationStatus());
+        RuleValidationError err = vlr.getPravidlo(Rule68.CODE);
+        assertNotNull(err, () -> "Pravidlo obs68 nehlásí chybu: " + path);
+        assertEquals(expectedCode, err.getKodChyby(), () -> "Chyba obs68: " + err.getVypisChyby());
+
+        Set<String> expectedFailed = new TreeSet<>(List.of(otherFailedRules));
+        expectedFailed.add(Rule68.CODE);
+        assertEquals(expectedFailed, new TreeSet<>(failedRules(vlr)), () -> "Chyby: " + describeErrors(vlr));
     }
 
     @Test

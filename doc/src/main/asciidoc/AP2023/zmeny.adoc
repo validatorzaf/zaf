@@ -52,3 +52,8 @@
 * Upraveno pravidlo <<AP2023_obs105>> - nově aktivní i pro inherentní popis v balíčku, uvedený odkaz na popis entity (element <descriptivenote>) je kontrolován ve všech profilech
 * Nové pravidlo <<AP2023_obs103a>> - v inherentním popisu v balíčku nahrazuje pravidlo <<AP2023_obs103>> a navíc povoluje roli zpracovatel (PROCESSOR), která se podle profilu EAD3 (březen 2026) používá jen v inherentním popisu pro zachycení zpracovatele
 * Upraveno pravidlo <<AP2023_obs103>> - role zpracovatel (PROCESSOR) je v archivní pomůcce, archivním popisu a kontextovém popisu v balíčku hlášena jako chyba (jen pro inherentní popis), pravidlo již není aktivní pro inherentní popis v balíčku
+
+
+== v8, 29.11.2026
+
+* Upraveno pravidlo <<AP2023_obs68>> - element <relatedmaterial> může vedle nejvýše jednoho elementu <p> obsahovat odkazy na související jednotky popisu téhož souboru (profil EAD3, část Související vlastní JP): libovolný počet elementů <archref>, každý s právě jedním neprázdným elementem <ref>, jehož atribut "target" odkazuje na element <archdesc> nebo <c>; element <relatedmaterial> obsahuje alespoň jeden element <p> nebo <archref>
