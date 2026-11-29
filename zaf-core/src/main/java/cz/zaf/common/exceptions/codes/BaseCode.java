@@ -2,7 +2,13 @@ package cz.zaf.common.exceptions.codes;
 
 public enum BaseCode implements ErrorCode {
 
-    NEZNAMA_CHYBA("Jiná výjimka"),
+    /**
+     * Vnitřní chyba validátoru.
+     *
+     * Pravidlo nebylo možné vyhodnotit kvůli neočekávané výjimce,
+     * nejde o porušení pravidla kontrolovaným souborem.
+     */
+    NEZNAMA_CHYBA("Vnitřní chyba validátoru"),
 
     /**
      * Standardní chybový kód.

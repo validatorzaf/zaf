@@ -190,12 +190,33 @@ public abstract class BaseValidationLayer<T extends ValidationLayerContext, RCtx
                         zafException.getMistoChyby(),
                         zafException.getEntityIds());
         } else if (unknownException != null) {
-            String detailChyby = unknownException.getLocalizedMessage();
-            if(detailChyby==null) {
-            	detailChyby = unknownException.getMessage();
-            }
-            pridejChybu(pravidlo, BaseCode.NEZNAMA_CHYBA, detailChyby, null, null);
+            log.error("Neočekávaná výjimka při vyhodnocení pravidla {}", pravidlo.getCode(), unknownException);
+            pridejChybu(pravidlo, BaseCode.NEZNAMA_CHYBA, formatVnitrniChyba(unknownException), null, null);
         }
+    }
+
+    /**
+     * Prefix of the error message for an unexpected exception in a rule
+     */
+    public static final String VNITRNI_CHYBA_PREFIX = "Pravidlo nebylo možné vyhodnotit (vnitřní chyba validátoru): ";
+
+    /**
+     * Format message of an unexpected exception in a rule.
+     *
+     * Message has to be distinguishable from a rule violation.
+     *
+     * @param e
+     *            unexpected exception
+     * @return error message
+     */
+    static String formatVnitrniChyba(Exception e) {
+        StringBuilder sb = new StringBuilder(VNITRNI_CHYBA_PREFIX);
+        sb.append(e.getClass().getName());
+        String detail = e.getLocalizedMessage();
+        if (StringUtils.isNotEmpty(detail)) {
+            sb.append(": ").append(detail);
+        }
+        return sb.toString();
     }
 
     /**
