@@ -1,6 +1,7 @@
 package cz.zaf.eadvalidator.ap2023;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import java.util.Arrays;
 import java.util.List;
@@ -955,6 +956,14 @@ public class EadValidatorL05Test extends EadValidatorTestBase {
                     Rule31.CODE, Rule35.CODE,
                     Rule60.CODE, Rule61.CODE, Rule62.CODE, Rule63.CODE, Rule64.CODE, Rule65.CODE, Rule66.CODE, Rule67.CODE, Rule68.CODE, Rule69.CODE, Rule72.CODE},
                 new String[]{Rule36.CODE});
+        // <c> bez atributu level: chyba pravidla s místem chyby, ne vnitřní chyba validátoru (#84)
+        ValidationLayerResult vlr = validateEad(PATH_TESTDATA + "/05-KONTROLA OBSAHU/036_chyba1.xml",
+                AP2023Profile.FINDING_AID,
+                ValidationLayers.OBSAH);
+        RuleValidationError err = vlr.getPravidlo(Rule36.CODE);
+        assertEquals(BaseCode.CHYBI_ATRIBUT, err.getKodChyby());
+        assertEquals("Chybí atribut level na elementu", err.getVypisChyby());
+        assertNotNull(err.getMistoChyby());
     }
 
     @Test

@@ -76,11 +76,14 @@ public class Rule36 extends EadRule {
 				// zjisteni aktualni urovne
 				String levelType = c.getLevel();
 				String otherLevel = c.getOtherlevel();
-				ctx.markValidatedAttribute(c, "level");
 		        // Mark did as validated in advance
 		        if(c.getDid()!=null) {
 		        	ctx.markValidatedElement(c.getDid());
 		        }
+				if(StringUtils.isBlank(levelType)) {
+					throw new ZafException(BaseCode.CHYBI_ATRIBUT, "Chybí atribut level na elementu", ctx.formatEadPosition(c));
+				}
+				ctx.markValidatedAttribute(c, "level");
 				if(EadNS.LEVEL_OTHERLEVEL.equals(levelType)) {
 					if(StringUtils.isBlank(otherLevel)) {
 						throw new ZafException(BaseCode.CHYBI_ATRIBUT, "Chybí atribut otherlevel na elementu", ctx.formatEadPosition(c));
