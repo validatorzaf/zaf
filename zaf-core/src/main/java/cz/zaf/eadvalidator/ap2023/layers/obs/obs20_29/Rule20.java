@@ -25,8 +25,11 @@ public class Rule20 extends EadRule {
         Ead ead = ctx.getEad();
         // must exist / ze schematu
         Maintenanceagency magency = ead.getControl().getMaintenanceagency();
-        // ma pouze jeden - hlídá schéma
+        // nejvýše jeden - hlídá schéma, podle schématu je ale nepovinný
         Agencycode agencycode = magency.getAgencycode();
+        if (agencycode == null) {
+            throw new ZafException(BaseCode.CHYBI_ELEMENT, "Chybí element <agencycode>.", ctx.formatEadPosition(magency));
+        }
         String value = agencycode.getLocaltype();
 
         if (StringUtils.isEmpty(value)) {
