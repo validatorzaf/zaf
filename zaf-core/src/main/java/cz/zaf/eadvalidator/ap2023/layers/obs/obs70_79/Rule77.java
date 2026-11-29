@@ -73,15 +73,15 @@ public class Rule77 extends EadRule {
             String contentUnitType = unittype.getContent();
             String contentQuantity = quantity.getContent();
             if (!StringUtils.equals("g", contentUnitType)) {
-                throw new ZafException(BaseCode.CHYBNA_HODNOTA_ELEMENTU, "Element unittype neobsajuje očekávanou hodnotu.", ctx.formatEadPosition(unittype));
+                throw new ZafException(BaseCode.CHYBNA_HODNOTA_ELEMENTU, "Element unittype neobsahuje očekávanou hodnotu.", ctx.formatEadPosition(unittype));
             }
             try {
                 var value = Integer.parseInt(contentQuantity);
                 if (value <= 0) {
-                    throw new ZafException(BaseCode.CHYBNA_HODNOTA_ELEMENTU, "Element quantity neobsajuje kladné celé číslo.", ctx.formatEadPosition(quantity));
+                    throw new ZafException(BaseCode.CHYBNA_HODNOTA_ELEMENTU, "Element quantity neobsahuje kladné celé číslo.", ctx.formatEadPosition(quantity));
                 }
             } catch (NumberFormatException nfe) {
-                throw new ZafException(BaseCode.CHYBNA_HODNOTA_ELEMENTU, "Element quantity neobsajuje očekávanou hodnotu.", ctx.formatEadPosition(quantity));
+                throw new ZafException(BaseCode.CHYBNA_HODNOTA_ELEMENTU, "Element quantity neobsahuje očekávanou hodnotu.", ctx.formatEadPosition(quantity));
             }
             ctx.markValidatedAttribute(physdescstructured, "physdescstructuredtype");
             ctx.markValidatedAttributeOnly(physdescstructured, "otherphysdescstructuredtype");

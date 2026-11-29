@@ -57,3 +57,4 @@
 == v8, 29.11.2026
 
 * Upraveno pravidlo <<AP2023_obs68>> - element <relatedmaterial> může vedle nejvýše jednoho elementu <p> obsahovat odkazy na související jednotky popisu téhož souboru (profil EAD3, část Související vlastní JP): libovolný počet elementů <archref>, každý s právě jedním neprázdným elementem <ref>, jehož atribut "target" odkazuje na element <archdesc> nebo <c>; element <relatedmaterial> obsahuje alespoň jeden element <p> nebo <archref>
+* Upraveno pravidlo <<AP2023_obs83>> - hodnota 1 v elementu <quantity> se u jednotlivosti kontroluje podle úrovně jednotky popisu (element <c> s atributem "level" o hodnotě "item"), nikoli jen u druhu "item" v elementu <unittype>; prázdný element <quantity> u jednotlivosti je chybou; výjimkou je kartotéka ("ktt"), u níž může být uveden počet zásuvek (soulad s pravidlem <<AP2023_obs82>>)
