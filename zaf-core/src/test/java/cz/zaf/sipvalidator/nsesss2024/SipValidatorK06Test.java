@@ -1,11 +1,14 @@
 package cz.zaf.sipvalidator.nsesss2024;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 
+import cz.zaf.common.validation.BaseValidationLayer;
 import cz.zaf.common.result.RuleValidationError;
+import cz.zaf.common.result.ValidationLayerResult;
 import cz.zaf.common.result.ValidationStatus;
 import cz.zaf.sipvalidator.nsesss2024.pravidla06.obs00_09.Pravidlo1;
 import cz.zaf.sipvalidator.nsesss2024.pravidla06.obs00_09.Pravidlo2;
@@ -1515,6 +1518,28 @@ public class SipValidatorK06Test extends SipValidatorTestBase {
                 ZakladniProfilValidace.PREJIMKA,
                 new String[]{},
                 new String[]{Pravidlo54.OBS54});
+    }
+
+    /**
+     * Pokud nejsou načteny základní entity (chyba hlášená jiným pravidlem),
+     * pravidla nesmí skončit vnitřní chybou validátoru (#85).
+     */
+    @Test
+    void testK06_ZakladniEntityNenacteny() {
+        for (String path : new String[]{"obs11-chyba1", "obs11-chyba2", "obs22-chyba", "obs27-chyba"}) {
+            ValidationLayerResult result = validatePackage(PATH_DATA_K06 + "/" + path, LoadType.LT_DIR,
+                    ZakladniProfilValidace.PREJIMKA, TypUrovenKontroly.OBSAHOVA);
+            for (String kodPravidla : new String[]{Pravidlo105.OBS105, Pravidlo67.OBS67}) {
+                RuleValidationError err = result.getPravidlo(kodPravidla);
+                assertTrue(err != null, () -> path + ": chybí chyba pravidla " + kodPravidla);
+                assertEquals("Chybí základní entita/entity. Předpokladem kontroly je existence alespoň jedné základní entity.",
+                        err.getVypisChyby(), () -> path + ", " + kodPravidla);
+            }
+            for (RuleValidationError err : result.getPravidla()) {
+                assertFalse(err.getVypisChyby().startsWith(BaseValidationLayer.VNITRNI_CHYBA_PREFIX),
+                        () -> path + ", " + err.getId() + ": " + err.getVypisChyby());
+            }
+        }
     }
 
     /**
