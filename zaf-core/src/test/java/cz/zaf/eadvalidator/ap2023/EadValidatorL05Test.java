@@ -3,10 +3,15 @@ package cz.zaf.eadvalidator.ap2023;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.List;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import cz.zaf.common.exceptions.codes.BaseCode;
 import cz.zaf.common.result.RuleValidationError;
@@ -113,6 +118,7 @@ import cz.zaf.eadvalidator.ap2023.layers.obs.obs90_99.Rule99;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs900_999.Rule999;
 
 import cz.zaf.eadvalidator.ap2023.profile.AP2023Profile;
+import cz.zaf.validator.TestHelper;
 
 public class EadValidatorL05Test extends EadValidatorTestBase {
 
@@ -2743,6 +2749,86 @@ public class EadValidatorL05Test extends EadValidatorTestBase {
                     Rule101.CODE, Rule103.CODE, Rule104.CODE, Rule105.CODE
                 },
                 new String[]{Rule999.CODE});
+    }
+
+    @Test
+    void testObs_999_OK01() {
+        // dva elementy <p> na jednom řádku, druhý nesmí být hlášen jako neověřený (#81)
+        testPomucka("05-KONTROLA OBSAHU/999_OK1.xml",
+                ValidationStatus.OK,
+                new String[]{Rule60.CODE, Rule63.CODE, Rule999.CODE},
+                new String[]{});
+    }
+
+    // Výsledek kontroly nezávisí na zalomení řádků (#81):
+    // soubor zapsaný na jeden řádek dává stejný výsledek jako původní
+
+    @Test
+    void testObs_OK01_singleLine(@TempDir Path tempDir) throws IOException {
+        assertSingleLineSameResult("sdilene_OK1.xml", AP2023Profile.FINDING_AID, ValidationStatus.OK, tempDir);
+    }
+
+    @Test
+    void testObs_OK02_singleLine(@TempDir Path tempDir) throws IOException {
+        assertSingleLineSameResult("sdilene_OK2.xml", AP2023Profile.ARCH_DESC, ValidationStatus.OK, tempDir);
+    }
+
+    @Test
+    void testObs_OK03_singleLine(@TempDir Path tempDir) throws IOException {
+        assertSingleLineSameResult("sdilene_OK3.xml", AP2023Profile.EARK_INHERENT_DESC, ValidationStatus.OK, tempDir);
+    }
+
+    @Test
+    void testObs_OK04_singleLine(@TempDir Path tempDir) throws IOException {
+        assertSingleLineSameResult("sdilene_OK4.xml", AP2023Profile.FINDING_AID, ValidationStatus.OK, tempDir);
+    }
+
+    @Test
+    void testObs_999_chyba01_singleLine(@TempDir Path tempDir) throws IOException {
+        // nepovolené elementy jsou na jednom řádku hlášeny ve stejném počtu
+        assertSingleLineSameResult("05-KONTROLA OBSAHU/999_chyba1.xml", AP2023Profile.ARCH_DESC, ValidationStatus.ERROR, tempDir);
+    }
+
+    /**
+     * Zapíše soubor na jeden řádek a ověří, že obsahová kontrola skončí
+     * stejně jako u původního souboru: stejný stav, stejná chybující pravidla
+     * a stejný počet neověřených elementů v obs999.
+     */
+    private void assertSingleLineSameResult(String path, AP2023Profile profile,
+            ValidationStatus status, Path tempDir) throws IOException {
+        Path source = TestHelper.getPath(PATH_TESTDATA + "/" + path);
+        String xml = Files.readString(source, StandardCharsets.UTF_8);
+        Path singleLine = tempDir.resolve(source.getFileName());
+        Files.writeString(singleLine, xml.replaceAll("\\R", " "), StandardCharsets.UTF_8);
+
+        ValidationLayerResult expected = validateEad(source, profile, ValidationLayers.OBSAH);
+        ValidationLayerResult actual = validateEad(singleLine, profile, ValidationLayers.OBSAH);
+
+        assertEquals(status, expected.getValidationStatus(), () -> "Původní soubor: " + path);
+        assertEquals(status, actual.getValidationStatus(),
+                () -> "Soubor na jednom řádku: " + path + ", chyby: " + describeErrors(actual));
+        assertEquals(failedRules(expected), failedRules(actual),
+                () -> "Soubor na jednom řádku: " + path + ", chyby: " + describeErrors(actual));
+        assertEquals(unvalidatedCount(expected), unvalidatedCount(actual), () -> "Počet neověřených elementů: " + path);
+    }
+
+    private static List<String> failedRules(ValidationLayerResult vlr) {
+        return vlr.getPravidla().stream().map(RuleValidationError::getId).sorted().toList();
+    }
+
+    private static String describeErrors(ValidationLayerResult vlr) {
+        return vlr.getPravidla().stream()
+                .map(err -> err.getId() + ": " + err.getVypisChyby())
+                .toList().toString();
+    }
+
+    /**
+     * První řádek hlášení obs999 (celkový počet neověřených elementů),
+     * další řádky obsahují polohy závislé na formátování.
+     */
+    private static String unvalidatedCount(ValidationLayerResult vlr) {
+        RuleValidationError err = vlr.getPravidlo(Rule999.CODE);
+        return (err == null) ? null : err.getVypisChyby().lines().findFirst().orElse(null);
     }
 
     private void testPopis(String path,

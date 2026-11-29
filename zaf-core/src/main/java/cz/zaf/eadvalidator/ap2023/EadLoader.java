@@ -11,8 +11,10 @@ import java.util.Objects;
 
 import javax.xml.stream.Location;
 import javax.xml.stream.XMLInputFactory;
+import javax.xml.stream.XMLStreamConstants;
 import javax.xml.stream.XMLStreamException;
 import javax.xml.stream.XMLStreamReader;
+import javax.xml.stream.util.StreamReaderDelegate;
 
 
 import org.slf4j.Logger;
@@ -63,6 +65,12 @@ public class EadLoader implements Closeable, ValidationInput {
 	 * Map unmarshalled object to the original location
 	 */
 	private Map<Object, Location> eadToLocationMap;
+
+	/**
+	 * Map unmarshalled object to the index of its element in document order
+	 * (root element has index 0)
+	 */
+	private Map<Object, Integer> eadToElementIndexMap;
 
     public EadLoader(final Path filePath) {
         this(filePath, new ValidationResultImpl(null, filePath.getFileName().toString()));
@@ -131,27 +139,30 @@ public class EadLoader implements Closeable, ValidationInput {
 		Objects.requireNonNull(document);
 		
 		final Map<Object, Location> jaxbToLocationMap = new HashMap<>();
-		
+		final Map<Object, Integer> jaxbToElementIndexMap = new HashMap<>();
+
 		var unmarshaller = ead3Context.createUnmarshaller();
-		
+
 		// Create XMLEvent stream which can be monitored during unmarshalling
 		try(InputStream fis = Files.newInputStream(filePath)) {
-			XMLStreamReader xsr = xmlInputFactory.createXMLStreamReader(fis);
-			
+			ElementCountingReader xsr = new ElementCountingReader(xmlInputFactory.createXMLStreamReader(fis));
+
 			unmarshaller.setListener(new Listener() {
 				public void beforeUnmarshal(Object target, Object parent) {
 					Location location = xsr.getLocation();
 					if(location!=null) {
 						jaxbToLocationMap.put(target, location);
 					}
-					
+					// the object is created on the start element which was just read
+					jaxbToElementIndexMap.put(target, xsr.getStartElementCount() - 1);
 				}
 			});
-			
+
 			JAXBElement<Ead> eadObject = unmarshaller.unmarshal(xsr, Ead.class);
 			this.ead = eadObject.getValue();
 			this.eadToLocationMap = jaxbToLocationMap;
-		}				
+			this.eadToElementIndexMap = jaxbToElementIndexMap;
+		}
 	}
 	
 	public Ead getEad() {
@@ -165,6 +176,55 @@ public class EadLoader implements Closeable, ValidationInput {
 	public Location getEadLocation(Object obj) {
 		Objects.requireNonNull(this.eadToLocationMap);
 		return eadToLocationMap.get(obj);
+	}
+
+	/**
+	 * Return index of the element from which the object was unmarshalled.
+	 *
+	 * Elements are counted in document order, root element has index 0.
+	 * The index does not depend on formatting of the XML (line breaks,
+	 * indentation), so it identifies the same element in the DOM document.
+	 *
+	 * @return index of the element or -1 if the object was not unmarshalled
+	 *         from the document
+	 */
+	public int getEadElementIndex(Object obj) {
+		Objects.requireNonNull(this.eadToElementIndexMap);
+		Integer index = eadToElementIndexMap.get(obj);
+		return (index != null) ? index : -1;
+	}
+
+	/**
+	 * Stream reader counting start elements which were read.
+	 */
+	private static class ElementCountingReader extends StreamReaderDelegate {
+
+		private int startElementCount;
+
+		ElementCountingReader(XMLStreamReader reader) {
+			super(reader);
+		}
+
+		@Override
+		public int next() throws XMLStreamException {
+			return count(super.next());
+		}
+
+		@Override
+		public int nextTag() throws XMLStreamException {
+			return count(super.nextTag());
+		}
+
+		private int count(int event) {
+			if (event == XMLStreamConstants.START_ELEMENT) {
+				startElementCount++;
+			}
+			return event;
+		}
+
+		int getStartElementCount() {
+			return startElementCount;
+		}
 	}
 
 }
