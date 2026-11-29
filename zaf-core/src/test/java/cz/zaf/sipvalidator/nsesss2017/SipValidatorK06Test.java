@@ -1,7 +1,11 @@
 package cz.zaf.sipvalidator.nsesss2017;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import org.junit.jupiter.api.Test;
 
+import cz.zaf.common.result.RuleValidationError;
 import cz.zaf.common.result.ValidationStatus;
 import cz.zaf.sipvalidator.nsesss2017.pravidla06.obs00_09.Pravidlo1;
 import cz.zaf.sipvalidator.nsesss2017.pravidla06.obs00_09.Pravidlo2;
@@ -1272,6 +1276,24 @@ public class SipValidatorK06Test extends SipValidatorTestBase {
                        ZakladniProfilValidace.PREJIMKA,
                        new String[] {},
                        new String[] { Pravidlo54.OBS54 });
+        assertObs54Chyba("54-chyba7",
+                "Atribut ADMID vede na jinou entitu než atribut DMDID. "
+                + "Entita v dmdSec (DMDID: MP12P00BTZ3Z_MP120C03J2HJ_MP120B04D1FC) má identifikátor (hodnota: MP120B04D1FC, zdroj: Gordic.Ginis.MP12.E), "
+                + "transakční protokol v amdSec (ADMID: amd004) má identifikátor (hodnota: MP120B04D1FC-špatně, zdroj: Gordic.Ginis.MP12.E).",
+                "mets:div", "nsesss:Komponenta", "tp:Identifikator");
+    }
+
+    /**
+     * Ověří text a místo chyby obs54 (#50: hlášení uvádí identifikátory z dmdSec i amdSec).
+     */
+    private void assertObs54Chyba(String path, String expVypisChyby, String... expMistoChyby) {
+        RuleValidationError err = validatePackage(PATH_DATA_K06 + "/" + path, LoadType.LT_DIR,
+                ZakladniProfilValidace.PREJIMKA, TypUrovenKontroly.OBSAHOVA)
+                .getPravidlo(Pravidlo54.OBS54);
+        assertEquals(expVypisChyby, err.getVypisChyby());
+        for (String misto : expMistoChyby) {
+            assertTrue(err.getMistoChyby().contains(misto), () -> "Místo chyby neobsahuje " + misto + ": " + err.getMistoChyby());
+        }
     }
 
     @Test
