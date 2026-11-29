@@ -23,6 +23,14 @@ import cz.zaf.validator.profiles.ValidatorType;
 
 public class ValidatorAp2023 implements Validator, ValidationProfileInfo {
 	
+    /**
+     * Verze pravidel AP2023 uváděná v protokolu.
+     *
+     * Shoduje se s poslední verzí v přehledu změn pravidel
+     * (doc/src/main/asciidoc/AP2023/zmeny.adoc).
+     */
+    public static final String ZAF_RULE_VERSION = "8";
+
     private ValidationSubprofile profilValidace = null;
 	private List<String> excludeChecks = null;
 	
@@ -64,7 +72,7 @@ public class ValidatorAp2023 implements Validator, ValidationProfileInfo {
 
     @Override
     public String getRuleVersion() {
-        return "6";
+        return ZAF_RULE_VERSION;
     }
 
 	public static ValidatorInfo getValidatorInfo() {

@@ -30,8 +30,16 @@ import cz.zaf.premisvalidator.profile.PremisProfile;
 import cz.zaf.validator.profiles.ValidatorType;
 
 public class ValidatorDAAIP2024 implements Validator {
-	
-	private final ValidationProfileInfo validationProfileInfo;	
+
+	/**
+	 * Verze pravidel DAAIP2024 uváděná v protokolu.
+	 *
+	 * Shoduje se s poslední verzí v přehledu změn pravidel
+	 * (doc/src/main/asciidoc/DAAIP2024/zmeny.adoc).
+	 */
+	public static final String ZAF_RULE_VERSION = "4";
+
+	private final ValidationProfileInfo validationProfileInfo;
 	private List<String> excludeChecks = null;
 	private DAAIP2024Profile daaip2024Profile;
 	private final String workDir;
@@ -59,7 +67,7 @@ public class ValidatorDAAIP2024 implements Validator {
 
 			@Override
 			public String getRuleVersion() {
-				return "1";
+				return ZAF_RULE_VERSION;
 			}		
 		}; 
 

@@ -29,3 +29,9 @@
 
 * Opraven popis chyby pravidel <<NSESSS2024_obs63a,obs63a>>, <<NSESSS2024_obs63b,obs63b>> a <<NSESSS2024_obs63c,obs63c>> (dříve chybně „Chybí odůvodnění vyřízení jiným způsobem.“) a hlášení chyby u roku, který není nižší než aktuální rok; v dokumentaci opraven zdroj pravidel na § 15 odst. 3 vyhlášky č. 259/2012 Sb.
 * Pravidla obs63a, obs63b a obs63c uvádí identifikátor základní entity i u chyby nesprávného formátu data
+
+== v6, 29.11.2026
+
+* Změna pravidla <<NSESSS2024_obs54,obs54>> – hlášení neshody atributů ADMID a DMDID v elementu <mets:div> uvádí hodnotu DMDID s identifikátorem entity v dmdSec a hodnotu ADMID s identifikátorem transakčního protokolu v amdSec, místem chyby jsou i oba odkazované elementy a k chybě je připojena identifikace entity; atribut ADMID odkazující na neexistující element <mets:amdSec> je hlášen samostatně
+* Změna pravidel <<NSESSS2024_obs67,obs67>>, <<NSESSS2024_obs105,obs105>> a <<NSESSS2024_obs107,obs107>> – nejsou-li načteny žádné základní entity, hlásí pravidla shodně s ostatními pravidly chybu „Chybí základní entita/entity. Předpokladem kontroly je existence alespoň jedné základní entity.“ (dříve neočekávaná chyba při vyhodnocení pravidla)
+* Neočekávaná chyba při vyhodnocení pravidla je v protokolu odlišena od porušení pravidla, výpis chyby začíná textem „Pravidlo nebylo možné vyhodnotit (vnitřní chyba validátoru)“
