@@ -17,6 +17,7 @@ import org.slf4j.bridge.SLF4JBridgeHandler;
 import cz.zaf.common.result.RuleValidationError;
 import cz.zaf.common.result.ValidationLayerResult;
 import cz.zaf.common.result.ValidationStatus;
+import cz.zaf.common.validation.BaseValidationLayer;
 
 public abstract class TestHelper {
 
@@ -72,6 +73,14 @@ public abstract class TestHelper {
 	        if(!innerFileName.equals(resultInnerFileName)) {
 		        return;
 	        }
+        }
+
+        // pravidlo nesmí skončit neočekávanou výjimkou (vnitřní chyba validátoru, #76)
+        for (RuleValidationError prav : result.getPravidla()) {
+            if (prav.getVypisChyby() != null && prav.getVypisChyby().startsWith(BaseValidationLayer.VNITRNI_CHYBA_PREFIX)) {
+                fail(() -> "Vstup: " + path + ", Pravidlo: " + prav.getId() + ", vnitřní chyba validátoru: "
+                        + prav.getVypisChyby());
+            }
         }
 
         if (stavKontroly != null) {
