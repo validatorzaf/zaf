@@ -2,6 +2,7 @@ package cz.zaf.eadvalidator.ap2023;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -19,6 +20,7 @@ import cz.zaf.common.exceptions.codes.BaseCode;
 import cz.zaf.common.result.RuleValidationError;
 import cz.zaf.common.result.ValidationLayerResult;
 import cz.zaf.common.result.ValidationStatus;
+import cz.zaf.eadvalidator.ap2023.layers.obs.ContentValidationLayer;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs00_09.Rule01;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs00_09.Rule02;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs00_09.Rule03;
@@ -37,6 +39,7 @@ import cz.zaf.eadvalidator.ap2023.layers.obs.obs100_109.Rule104;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs100_109.Rule104a;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs100_109.Rule105;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs100_109.Rule106;
+import cz.zaf.eadvalidator.ap2023.layers.obs.obs100_109.Rule107;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs10_19.Rule11;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs10_19.Rule12;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs10_19.Rule13;
@@ -2690,6 +2693,14 @@ public class EadValidatorL05Test extends EadValidatorTestBase {
     }
 
     @Test
+    void testObs_98_chyba04() {
+        // role entity je v nadřazené JP nezveřejněna, zděděná kopie atribut audience nemá (#77)
+        RuleValidationError err = assertRuleError("05-KONTROLA OBSAHU/098_chyba4.xml", AP2023Profile.FINDING_AID,
+                Rule98.CODE, BaseCode.CHYBNA_HODNOTA_ATRIBUTU);
+        assertTrue(err.getVypisChyby().contains("audience"), () -> "Chyba obs98: " + err.getVypisChyby());
+    }
+
+    @Test
     void testObs_99_chyba01() {
         testPomucka("05-KONTROLA OBSAHU/099_chyba1.xml",
                 ValidationStatus.ERROR,
@@ -2878,6 +2889,118 @@ public class EadValidatorL05Test extends EadValidatorTestBase {
                     Rule103.CODE, Rule104.CODE, Rule105.CODE
                 },
                 new String[]{Rule106.CODE});
+    }
+
+    // Možnost zveřejnění (atribut audience) jednotky popisu, reprodukce a role entity (#77)
+
+    @Test
+    void testObs_107_OK01() {
+        // série a jednotlivost nezveřejněny, část jednotlivosti zveřejněna;
+        // nezveřejněný digitalizát a role entity včetně zděděné kopie
+        testPomucka("05-KONTROLA OBSAHU/107_OK1.xml",
+                ValidationStatus.OK,
+                new String[]{Rule79.CODE, Rule82.CODE, Rule98.CODE, Rule107.CODE, Rule999.CODE},
+                new String[]{});
+    }
+
+    @Test
+    void testObs_107_OK02() {
+        // nezveřejněný archivní soubor, série omezení dědí, jednotlivost je zveřejněna
+        testPomucka("05-KONTROLA OBSAHU/107_OK2.xml",
+                ValidationStatus.OK,
+                new String[]{Rule107.CODE, Rule999.CODE},
+                new String[]{});
+    }
+
+    @Test
+    void testObs_107_OK03_inherent() {
+        // inherentní popis: úrovně kontroluje obs36a, atribut audience je ověřen stejně
+        testInherent("05-KONTROLA OBSAHU/107_OK3.xml",
+                ValidationStatus.OK,
+                new String[]{Rule98.CODE, Rule107.CODE, Rule999.CODE},
+                new String[]{});
+    }
+
+    @Test
+    void testObs_107_chyba01() {
+        // hodnota external u jednotlivosti, nadřazené úrovně jsou zveřejněny
+        assertRuleError("05-KONTROLA OBSAHU/107_chyba1.xml", AP2023Profile.FINDING_AID,
+                Rule107.CODE, BaseCode.CHYBNA_HODNOTA_ATRIBUTU);
+    }
+
+    @Test
+    void testObs_107_chyba02() {
+        // hodnota external na kořeni archivního popisu
+        assertRuleError("05-KONTROLA OBSAHU/107_chyba2.xml", AP2023Profile.FINDING_AID,
+                Rule107.CODE, BaseCode.CHYBNA_HODNOTA_ATRIBUTU);
+    }
+
+    @Test
+    void testObs_107_chyba03() {
+        // hodnota external u digitalizátu
+        assertRuleError("05-KONTROLA OBSAHU/107_chyba3.xml", AP2023Profile.FINDING_AID,
+                Rule107.CODE, BaseCode.CHYBNA_HODNOTA_ATRIBUTU);
+    }
+
+    @Test
+    void testObs_107_chyba04() {
+        // hodnota external u role entity a shodně u její zděděné kopie (obs98 chybu nehlásí)
+        assertRuleError("05-KONTROLA OBSAHU/107_chyba4.xml", AP2023Profile.FINDING_AID,
+                Rule107.CODE, BaseCode.CHYBNA_HODNOTA_ATRIBUTU);
+    }
+
+    @Test
+    void testObs_107_chyba05() {
+        // hodnota external u části jednotlivosti, přestože nadřazená jednotlivost je zveřejněna
+        assertRuleError("05-KONTROLA OBSAHU/107_chyba5.xml", AP2023Profile.FINDING_AID,
+                Rule107.CODE, BaseCode.CHYBNA_HODNOTA_ATRIBUTU);
+    }
+
+    @Test
+    void testObs_107_chyba06() {
+        // atribut audience u souřadnic profil nepřipouští: obs107 jej neověří, hlásí jej obs999
+        ValidationLayerResult vlr = validateEad(PATH_TESTDATA + "/05-KONTROLA OBSAHU/107_chyba6.xml",
+                AP2023Profile.FINDING_AID,
+                ValidationLayers.OBSAH);
+        assertEquals(ValidationStatus.ERROR, vlr.getValidationStatus());
+        assertEquals(List.of(Rule999.CODE), failedRules(vlr), () -> "Chyby: " + describeErrors(vlr));
+    }
+
+    @Test
+    void testObs_107_chyba07_inherent() {
+        // inherentní popis: hodnota external u jednotlivosti, nadřazené úrovně jsou zveřejněny
+        assertRuleError("05-KONTROLA OBSAHU/107_chyba7.xml", AP2023Profile.EARK_INHERENT_DESC,
+                Rule107.CODE, BaseCode.CHYBNA_HODNOTA_ATRIBUTU);
+    }
+
+    @Test
+    void testObs_107_activeInAllProfiles() {
+        for (AP2023Profile profile : AP2023Profile.values()) {
+            boolean active = new ContentValidationLayer(profile, null).createRules().stream()
+                    .anyMatch(rule -> Rule107.CODE.equals(rule.getCode()));
+            assertTrue(active, () -> "Pravidlo obs107 není aktivní v profilu: " + profile.getName());
+        }
+    }
+
+    /**
+     * Ověří kód chyby daného pravidla a že kromě něj selhala jen uvedená pravidla.
+     * Chybná hodnota nesmí způsobit, že obs999 ohlásí zkontrolované atributy.
+     *
+     * @return chyba daného pravidla
+     */
+    private RuleValidationError assertRuleError(String path, AP2023Profile profile, String ruleCode,
+            BaseCode expectedCode, String... otherFailedRules) {
+        ValidationLayerResult vlr = validateEad(PATH_TESTDATA + "/" + path, profile, ValidationLayers.OBSAH);
+        assertEquals(ValidationStatus.ERROR, vlr.getValidationStatus());
+        RuleValidationError err = vlr.getPravidlo(ruleCode);
+        assertNotNull(err, () -> "Pravidlo " + ruleCode + " nehlásí chybu: " + path
+                + ", chyby: " + describeErrors(vlr));
+        assertEquals(expectedCode, err.getKodChyby(), () -> "Chyba " + ruleCode + ": " + err.getVypisChyby());
+
+        Set<String> expectedFailed = new TreeSet<>(List.of(otherFailedRules));
+        expectedFailed.add(ruleCode);
+        assertEquals(expectedFailed, new TreeSet<>(failedRules(vlr)), () -> "Chyby: " + describeErrors(vlr));
+        return err;
     }
 
     @Test

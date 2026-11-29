@@ -517,7 +517,7 @@ Aktivní:: archivní pomůcka, archivní popis, inherentní popis v balíčku, k
 Pravidlo:: Elementy <unittitle>, <scopecontent>, <accruals> nebo <didnote> se mohou vyskytovat vícekrát v rámci rodičovského elementu, pokud se liší hodnotou atributu "lang", existencí atributu "audience" nebo hodnotou atributu "audience", případně mají nastavenu hodnotu atributu localtype v souladu s ostatními pravidly.
 Kód:: obs42
 Zdroj:: Část 3.6 profilu EAD3 MV ČR
-Popis chyby:: Dvojice elementů  <unittitle>, <scopecontent>, <relation>, <accruals> nebo <didnote> na stejné úrovni má špatně uvedené nebo vyplněné atributy "audience".
+Popis chyby:: Dvojice elementů <unittitle>, <scopecontent>, <accruals> nebo <didnote> na stejné úrovni má špatně uvedené nebo vyplněné atributy "audience".
 Aktivní:: archivní pomůcka, archivní popis, inherentní popis v balíčku, kontextový popis v balíčku
 
 [[AP2023_obs43]]
@@ -972,7 +972,7 @@ Aktivní:: archivní pomůcka, archivní popis, inherentní popis v balíčku, k
 [horizontal]
 
 Pravidlo:: Pokud element <physdescstructured> má atribut "physdescstructuredtype" o hodnotě "otherphysdescstructuredtype" a zároveň atribut "otherphysdescstructured" o hodnotě "quantity", má atribut "coverage" o hodnotě "whole".
-Pokud se element nachází na kořeni archivního popisu, element <unittype> obsahuje hodnotu "desc_units". V ostatních případech obsahuje podřízený element <unittype> některou z hodnot "byte", "pieces", "pages" nebo "sheets". Pokud se element nachází na kořeni archivního popisu, podřízený element <quantity> obsahuje součet všech jednotek popisu popsaných pomůckou. V ostatních případech obsahuje podřízený element <quantity> kladné celé číslo.
+Pokud se element nachází na kořeni archivního popisu, element <unittype> obsahuje hodnotu "desc_units". V ostatních případech obsahuje podřízený element <unittype> některou z hodnot "byte", "pieces", "pages" nebo "sheets". Pokud se element nachází na kořeni archivního popisu, podřízený element <quantity> obsahuje součet všech jednotek popisu popsaných pomůckou, a to včetně jednotek popisu, které nejsou zveřejněny (atribut "audience" o hodnotě "internal"). V ostatních případech obsahuje podřízený element <quantity> kladné celé číslo.
 Kód:: obs79
 Zdroj:: Část 6.7.4 profilu EAD3 MV ČR
 Popis chyby:: Element <physdescstructured> s atributem "physdescstructured" o hodnotě "otherphysdescstructuredtype" a zároveň s atributem "otherphysdescstructured" o hodnotě "quantity" má špatně nastavený atribut "coverage" a/nebo v něm obsažené elementy element <unittype> a/nebo <quantity> obsahují nepovolenou hodnotu, příp. je použita hodnota "unit_desc" na jiné úrovni než na kořeni archivního popisu nebo není správně proveden součet jednotek popisu na kořeni archivního souboru.
@@ -1007,7 +1007,7 @@ Aktivní:: archivní pomůcka
 
 [horizontal]
 
-Pravidlo:: Na kořeni archivního popisu se nachází element <physdescstructured> s atributem "physdescstructuredtype" o hodnotě "otherphysdescstructuredtype" a zároveň má atribut "otherphysdescstructuredtype" o hodnotě "UNIT_TYPE" a má atribut "coverage" o hodnotě "part". Pro každý druh archiválie, který se v archivním popisu vyskytuje, je použit právě jeden takovýto blok <physdescstructured>. Podřízený element <unittype> obsahuje některou zkratku zpracovaného druhu archiválie (dle ZP a specifikace v 5.9) a podřízený element <quantity> obsahuje číslo, které je menší nebo rovno součtu hodnot elementů <quantity> všech podřízených jednotek popisu se stejnou hodnotou elementu <unittype>.
+Pravidlo:: Na kořeni archivního popisu se nachází element <physdescstructured> s atributem "physdescstructuredtype" o hodnotě "otherphysdescstructuredtype" a zároveň má atribut "otherphysdescstructuredtype" o hodnotě "UNIT_TYPE" a má atribut "coverage" o hodnotě "part". Pro každý druh archiválie, který se v archivním popisu vyskytuje, je použit právě jeden takovýto blok <physdescstructured>. Podřízený element <unittype> obsahuje některou zkratku zpracovaného druhu archiválie (dle ZP a specifikace v 5.9) a podřízený element <quantity> obsahuje číslo, které je menší nebo rovno součtu hodnot elementů <quantity> všech podřízených jednotek popisu se stejnou hodnotou elementu <unittype>. Do součtu se započítávají i jednotky popisu, které nejsou zveřejněny (atribut "audience" o hodnotě "internal").
 Kód:: obs82
 Zdroj:: Část 3.5 a 4.2 profilu EAD3 MV ČR, část 2.9.3 Základních pravidel
 Popis chyby:: Element <physdescstructured> s atributem "physdescstructured" o hodnotě "otherphysdescstructuredtype" a zároveň s atributem "otherphysdescstructuredtype" o hodnotě "UNIT_TYPE", nemá atribut "coverage" o hodnotě "part" a/nebo se nenachází na kořeni archivního popisu a/nebo pro každý druh archiválie, který se v popisu vyskytuje, není použit právě jeden takovýto blok <physdescstructured> a/nebo podřízený element <unittype> neobsahuje zkratku příslušného druhu archiválie a/nebo podřízený element <quantity> neobsahuje číslo, které je menší nebo rovno součtu příslušných druhů archiválie.
@@ -1139,10 +1139,10 @@ Aktivní:: archivní pomůcka, archivní popis, inherentní popis v balíčku, k
 
 [horizontal]
 
-Pravidlo:: Pokud element <unitdatestructured>, <origination> v elementu <did>, <language>, <container>, <altformavail> nebo <relation> má atribut "altrender", jeho hodnota je "inherited". V nadřazené jednotce popisu musí existovat element se shodnou strukturou jako má element s atributem "altrender", tj. se shodnými atributy včetně všech podřízených elementů, jejich atributů a hodnot. Nadřazený element nemusí mít uveden atribut "altrender".
+Pravidlo:: Pokud element <unitdatestructured>, <origination> v elementu <did>, <language>, <container>, <altformavail> nebo <relation> má atribut "altrender", jeho hodnota je "inherited". V nadřazené jednotce popisu musí existovat element se shodnou strukturou jako má element s atributem "altrender", tj. se shodnými atributy včetně všech podřízených elementů, jejich atributů a hodnot. Shodný musí být i atribut "audience": zděděný element <relation> je nezveřejněn (hodnota "internal") právě tehdy, je-li nezveřejněn element v nadřazené jednotce popisu. Nadřazený element nemusí mít uveden atribut "altrender".
 Kód:: obs98
 Zdroj:: Část 5.2 profilu EAD3 MV ČR
-Popis chyby:: Element <unitdatestructured>, <origination> v elementu <did>, <language>, <container>, <altformavail> nebo <relation> má atribut "altrender" neobsahující hodnotu "inherited". Nebo v nadřazené jednotce popisu neexistuje element se shodnou strukturou jako má element s atributem "altrender", tj. se shodnými atributy včetně všech podřízených elementů, jejich atributů a hodnot.
+Popis chyby:: Element <unitdatestructured>, <origination> v elementu <did>, <language>, <container>, <altformavail> nebo <relation> má atribut "altrender" neobsahující hodnotu "inherited". Nebo v nadřazené jednotce popisu neexistuje element se shodnou strukturou jako má element s atributem "altrender", tj. se shodnými atributy (včetně atributu "audience") včetně všech podřízených elementů, jejich atributů a hodnot.
 Aktivní:: archivní pomůcka, archivní popis, inherentní popis v balíčku, kontextový popis v balíčku
 
 [[AP2023_obs99]]
@@ -1231,6 +1231,17 @@ Pravidlo:: Element <sources> obsahuje alespoň jeden element <source>. Každý e
 Kód:: obs106
 Zdroj:: Část 8.3 profilu EAD3 MV ČR
 Popis chyby:: Element <sources> neobsahuje žádný element <source> nebo element <source> nemá neprázdný atribut "id" a/nebo neobsahuje právě jeden element <objectxmlwrap>. Případně element <source> obsahuje neočekávaný element <sourceentry> nebo <descriptivenote>.
+Aktivní:: archivní pomůcka, archivní popis, inherentní popis v balíčku, kontextový popis v balíčku
+
+[[AP2023_obs107]]
+== obs107
+
+[horizontal]
+
+Pravidlo:: Atribut "audience" (možnost zveřejnění) lze uvést u elementů <archdesc>, <c>, <dao> a u elementu <relation>, který má atribut "relationtype" o hodnotě "cpfrelation" nebo "resourcerelation". U elementů <archdesc>, <dao> a <relation> má atribut hodnotu "internal". U elementu <c> má atribut hodnotu "internal" nebo "external". Hodnotu "external" lze uvést jen u jednotky popisu, jejíž nadřazená jednotka popisu není zveřejněna, tj. nejbližší nadřazený element <c> nebo <archdesc> s uvedeným atributem "audience" má hodnotu "internal".
+Kód:: obs107
+Zdroj:: Část 3.6 profilu EAD3 MV ČR
+Popis chyby:: Atribut "audience" elementu <archdesc>, <dao> nebo <relation> nemá hodnotu "internal". Případně má atribut "audience" elementu <c> hodnotu "external", přestože nadřazená jednotka popisu je zveřejněna.
 Aktivní:: archivní pomůcka, archivní popis, inherentní popis v balíčku, kontextový popis v balíčku
 
 [[AP2023_obs999]]
