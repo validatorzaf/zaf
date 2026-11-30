@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="generator" content="Asciidoctor 2.0.20">
-<title>ZAF 2.0.8: Dokumentace</title>
+<title>ZAF 2.0.9: Dokumentace</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700">
 <style>
 /*! Asciidoctor default stylesheet | MIT License | https://asciidoctor.org */
@@ -524,7 +524,7 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 </head>
 <body class="book toc2 toc-left">
 <div id="header">
-<h1>ZAF 2.0.8: Dokumentace</h1>
+<h1>ZAF 2.0.9: Dokumentace</h1>
 <div id="toc" class="toc2">
 <div id="toctitle">Obsah</div>
 <ul class="sectlevel1">
@@ -1084,16 +1084,23 @@ pouze pro typy validace NSESSS2017 a NSESSS2024.</p>
 <p>Vrstva, která nebyla provedena, protože kontrola skončila již v některé
 z předchozích vrstev, je uvedena se stavem <code>NOT_EXECUTED</code>.</p>
 </div>
+<div class="paragraph">
+<p>Pokud pravidlo nebylo možné vyhodnotit kvůli neočekávané chybě validátoru,
+je uvedeno s kódem chyby <code>NEZNAMA_CHYBA</code> a výpis chyby začíná textem
+„Pravidlo nebylo možné vyhodnotit (vnitřní chyba validátoru)“. Nejde
+o porušení pravidla kontrolovanými daty, vrstva je přesto uvedena
+se stavem <code>ERROR</code>.</p>
+</div>
 <div class="sect3">
 <h4 id="_příklad_výsledku_validace_bez_chyb">Příklad výsledku validace bez chyb</h4>
 <div class="listingblock">
 <div class="content">
 <pre class="CodeRay highlight"><code data-lang="xml"><span class="preprocessor">&lt;?xml version='1.0' encoding='UTF-8'?&gt;</span>
 <span class="tag">&lt;validation</span> <span class="attribute-name">xmlns</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">https://stands.nacr.cz/validation_zaf/v2</span><span class="delimiter">&quot;</span></span> <span class="attribute-name">xmlns:xsi</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">http://www.w3.org/2001/XMLSchema-instance</span><span class="delimiter">&quot;</span></span> <span class="attribute-name">xsi:schemaLocation</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">https://stands.nacr.cz/validation_zaf/v2 https://stands.nacr.cz/validation_zaf/v2/validation_v2.xsd</span><span class="delimiter">&quot;</span></span>
-    <span class="attribute-name">validationIdentifier</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">0dedc85e-839b-4659-b762-fca760299fbc</span><span class="delimiter">&quot;</span></span>
-    <span class="attribute-name">applicationName</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">ZAF</span><span class="delimiter">&quot;</span></span> <span class="attribute-name">applicationVersion</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">2.0.0</span><span class="delimiter">&quot;</span></span> <span class="attribute-name">validationType</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">NSESSS2017</span><span class="delimiter">&quot;</span></span>
-    <span class="attribute-name">validationProfile</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">přejímka</span><span class="delimiter">&quot;</span></span> <span class="attribute-name">rulesVersion</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">6</span><span class="delimiter">&quot;</span></span>
-    <span class="attribute-name">validationTimestamp</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">2025-09-12T16:11:32.011176700Z</span><span class="delimiter">&quot;</span></span><span class="tag">&gt;</span>
+    <span class="attribute-name">validationIdentifier</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">2b7e1a68-53e4-4396-a36f-956956b3f970</span><span class="delimiter">&quot;</span></span>
+    <span class="attribute-name">applicationName</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">ZAF</span><span class="delimiter">&quot;</span></span> <span class="attribute-name">applicationVersion</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">2.0.9</span><span class="delimiter">&quot;</span></span> <span class="attribute-name">validationType</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">NSESSS2017</span><span class="delimiter">&quot;</span></span>
+    <span class="attribute-name">validationProfile</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">přejímka</span><span class="delimiter">&quot;</span></span> <span class="attribute-name">rulesVersion</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">7</span><span class="delimiter">&quot;</span></span>
+    <span class="attribute-name">validationTimestamp</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">2026-11-30T13:00:52.919845400Z</span><span class="delimiter">&quot;</span></span><span class="tag">&gt;</span>
     <span class="tag">&lt;package</span> <span class="attribute-name">fileName</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">01-OK</span><span class="delimiter">&quot;</span></span> <span class="attribute-name">identifier</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">GS_ea183e38-a932-4a68-bb16-4a7871ab56a7</span><span class="delimiter">&quot;</span></span><span class="tag">&gt;</span>
         <span class="tag">&lt;check</span> <span class="attribute-name">name</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">škodlivého kódu</span><span class="delimiter">&quot;</span></span> <span class="attribute-name">status</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">OK</span><span class="delimiter">&quot;</span></span><span class="tag">/&gt;</span>
         <span class="tag">&lt;check</span> <span class="attribute-name">name</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">datové struktury</span><span class="delimiter">&quot;</span></span> <span class="attribute-name">status</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">OK</span><span class="delimiter">&quot;</span></span><span class="tag">/&gt;</span>
@@ -1114,10 +1121,10 @@ z předchozích vrstev, je uvedena se stavem <code>NOT_EXECUTED</code>.</p>
 <div class="content">
 <pre class="CodeRay highlight"><code data-lang="xml"><span class="preprocessor">&lt;?xml version='1.0' encoding='UTF-8'?&gt;</span>
 <span class="tag">&lt;validation</span> <span class="attribute-name">xmlns</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">https://stands.nacr.cz/validation_zaf/v2</span><span class="delimiter">&quot;</span></span> <span class="attribute-name">xmlns:xsi</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">http://www.w3.org/2001/XMLSchema-instance</span><span class="delimiter">&quot;</span></span> <span class="attribute-name">xsi:schemaLocation</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">https://stands.nacr.cz/validation_zaf/v2 https://stands.nacr.cz/validation_zaf/v2/validation_v2.xsd</span><span class="delimiter">&quot;</span></span>
-    <span class="attribute-name">validationIdentifier</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">ebd99d48-e26f-4db4-b42d-5c8325931904</span><span class="delimiter">&quot;</span></span>
-    <span class="attribute-name">applicationName</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">ZAF</span><span class="delimiter">&quot;</span></span> <span class="attribute-name">applicationVersion</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">2.0.0</span><span class="delimiter">&quot;</span></span> <span class="attribute-name">validationType</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">NSESSS2017</span><span class="delimiter">&quot;</span></span>
-    <span class="attribute-name">validationProfile</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">přejímka</span><span class="delimiter">&quot;</span></span> <span class="attribute-name">rulesVersion</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">6</span><span class="delimiter">&quot;</span></span>
-    <span class="attribute-name">validationTimestamp</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">2025-09-12T16:12:49.560197500Z</span><span class="delimiter">&quot;</span></span><span class="tag">&gt;</span>
+    <span class="attribute-name">validationIdentifier</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">ce4fbb0b-65e8-4005-b7ac-a5f34a165b16</span><span class="delimiter">&quot;</span></span>
+    <span class="attribute-name">applicationName</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">ZAF</span><span class="delimiter">&quot;</span></span> <span class="attribute-name">applicationVersion</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">2.0.9</span><span class="delimiter">&quot;</span></span> <span class="attribute-name">validationType</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">NSESSS2017</span><span class="delimiter">&quot;</span></span>
+    <span class="attribute-name">validationProfile</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">přejímka</span><span class="delimiter">&quot;</span></span> <span class="attribute-name">rulesVersion</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">7</span><span class="delimiter">&quot;</span></span>
+    <span class="attribute-name">validationTimestamp</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">2026-11-30T12:59:25.692660700Z</span><span class="delimiter">&quot;</span></span><span class="tag">&gt;</span>
     <span class="tag">&lt;package</span> <span class="attribute-name">fileName</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">104-chyba1</span><span class="delimiter">&quot;</span></span> <span class="attribute-name">identifier</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">GS_ea183e38-a932-4a68-bb16-4a7871ab56a7</span><span class="delimiter">&quot;</span></span><span class="tag">&gt;</span>
         <span class="tag">&lt;check</span> <span class="attribute-name">name</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">škodlivého kódu</span><span class="delimiter">&quot;</span></span> <span class="attribute-name">status</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">OK</span><span class="delimiter">&quot;</span></span><span class="tag">/&gt;</span>
         <span class="tag">&lt;check</span> <span class="attribute-name">name</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">datové struktury</span><span class="delimiter">&quot;</span></span> <span class="attribute-name">status</span>=<span class="string"><span class="delimiter">&quot;</span><span class="content">OK</span><span class="delimiter">&quot;</span></span><span class="tag">/&gt;</span>
@@ -1163,7 +1170,7 @@ Ty jsou také dostupné v repozitáři pro Maven a je možné je přímo použí
 <pre class="CodeRay highlight"><code data-lang="xml">  <span class="tag">&lt;dependency&gt;</span>
     <span class="tag">&lt;groupId&gt;</span>cz.zaf<span class="tag">&lt;/groupId&gt;</span>
     <span class="tag">&lt;artifactId&gt;</span>zaf-core<span class="tag">&lt;/artifactId&gt;</span>
-    <span class="tag">&lt;version&gt;</span>2.0.8<span class="tag">&lt;/version&gt;</span>
+    <span class="tag">&lt;version&gt;</span>2.0.9<span class="tag">&lt;/version&gt;</span>
   <span class="tag">&lt;/dependency&gt;</span></code></pre>
 </div>
 </div>
@@ -3626,7 +3633,7 @@ Zdroj
 Popis chyby
 </td>
 <td class="hdlist2">
-<p>Dvojice elementů  &lt;unittitle&gt;, &lt;scopecontent&gt;, &lt;relation&gt;, &lt;accruals&gt; nebo &lt;didnote&gt; na stejné úrovni má špatně uvedené nebo vyplněné atributy "audience".</p>
+<p>Dvojice elementů &lt;unittitle&gt;, &lt;scopecontent&gt;, &lt;accruals&gt; nebo &lt;didnote&gt; na stejné úrovni má špatně uvedené nebo vyplněné atributy "audience".</p>
 </td>
 </tr>
 <tr>
@@ -4730,7 +4737,7 @@ Aktivní
 Pravidlo
 </td>
 <td class="hdlist2">
-<p>Element &lt;relatedmaterial&gt; se může vykytovat pouze jednou a obsahuje právě jeden neprázdný element &lt;p&gt;.</p>
+<p>Element &lt;relatedmaterial&gt; se může vyskytovat pouze jednou a obsahuje nejvýše jeden neprázdný element &lt;p&gt; a libovolný počet elementů &lt;archref&gt;, vždy alespoň jeden z těchto elementů. Každý element &lt;archref&gt; obsahuje právě jeden neprázdný element &lt;ref&gt; s atributem "target" o hodnotě, která odkazuje na element &lt;archdesc&gt; nebo &lt;c&gt; téhož souboru (identifikátor ve formátu "uuid-"), nikoli na element &lt;source&gt;.</p>
 </td>
 </tr>
 <tr>
@@ -4754,7 +4761,7 @@ Zdroj
 Popis chyby
 </td>
 <td class="hdlist2">
-<p>Některý element &lt;relatedmaterial&gt; neobsahuje právě jeden element &lt;p&gt;. Případně je element &lt;p&gt; prázdný.</p>
+<p>Některý element &lt;relatedmaterial&gt; se opakuje, neobsahuje element &lt;p&gt; ani &lt;archref&gt; nebo obsahuje více elementů &lt;p&gt;. Případně je element &lt;p&gt; prázdný nebo některý element &lt;archref&gt; neobsahuje právě jeden neprázdný element &lt;ref&gt; s atributem "target" odkazujícím na element &lt;archdesc&gt; nebo &lt;c&gt;.</p>
 </td>
 </tr>
 <tr>
@@ -5471,7 +5478,7 @@ Pravidlo
 </td>
 <td class="hdlist2">
 <p>Pokud element &lt;physdescstructured&gt; má atribut "physdescstructuredtype" o hodnotě "otherphysdescstructuredtype" a zároveň atribut "otherphysdescstructured" o hodnotě "quantity", má atribut "coverage" o hodnotě "whole".
-Pokud se element nachází na kořeni archivního popisu, element &lt;unittype&gt; obsahuje hodnotu "desc_units". V ostatních případech obsahuje podřízený element &lt;unittype&gt; některou z hodnot "byte", "pieces", "pages" nebo "sheets". Pokud se element nachází na kořeni archivního popisu, podřízený element &lt;quantity&gt; obsahuje součet všech jednotek popisu popsaných pomůckou. V ostatních případech obsahuje podřízený element &lt;quantity&gt; kladné celé číslo.</p>
+Pokud se element nachází na kořeni archivního popisu, element &lt;unittype&gt; obsahuje hodnotu "desc_units". V ostatních případech obsahuje podřízený element &lt;unittype&gt; některou z hodnot "byte", "pieces", "pages" nebo "sheets". Pokud se element nachází na kořeni archivního popisu, podřízený element &lt;quantity&gt; obsahuje součet všech jednotek popisu popsaných pomůckou, a to včetně jednotek popisu, které nejsou zveřejněny (atribut "audience" o hodnotě "internal"). V ostatních případech obsahuje podřízený element &lt;quantity&gt; kladné celé číslo.</p>
 </td>
 </tr>
 <tr>
@@ -5614,7 +5621,7 @@ Aktivní
 Pravidlo
 </td>
 <td class="hdlist2">
-<p>Na kořeni archivního popisu se nachází element &lt;physdescstructured&gt; s atributem "physdescstructuredtype" o hodnotě "otherphysdescstructuredtype" a zároveň má atribut "otherphysdescstructuredtype" o hodnotě "UNIT_TYPE" a má atribut "coverage" o hodnotě "part". Pro každý druh archiválie, který se v archivním popisu vyskytuje, je použit právě jeden takovýto blok &lt;physdescstructured&gt;. Podřízený element &lt;unittype&gt; obsahuje některou zkratku zpracovaného druhu archiválie (dle ZP a specifikace v 5.9) a podřízený element &lt;quantity&gt; obsahuje číslo, které je menší nebo rovno součtu hodnot elementů &lt;quantity&gt; všech podřízených jednotek popisu se stejnou hodnotou elementu &lt;unittype&gt;.</p>
+<p>Na kořeni archivního popisu se nachází element &lt;physdescstructured&gt; s atributem "physdescstructuredtype" o hodnotě "otherphysdescstructuredtype" a zároveň má atribut "otherphysdescstructuredtype" o hodnotě "UNIT_TYPE" a má atribut "coverage" o hodnotě "part". Pro každý druh archiválie, který se v archivním popisu vyskytuje, je použit právě jeden takovýto blok &lt;physdescstructured&gt;. Podřízený element &lt;unittype&gt; obsahuje některou zkratku zpracovaného druhu archiválie (dle ZP a specifikace v 5.9) a podřízený element &lt;quantity&gt; obsahuje číslo, které je menší nebo rovno součtu hodnot elementů &lt;quantity&gt; všech podřízených jednotek popisu se stejnou hodnotou elementu &lt;unittype&gt;. Do součtu se započítávají i jednotky popisu, které nejsou zveřejněny (atribut "audience" o hodnotě "internal").</p>
 </td>
 </tr>
 <tr>
@@ -5661,7 +5668,7 @@ Aktivní
 Pravidlo
 </td>
 <td class="hdlist2">
-<p>Pokud element &lt;physdescstructured&gt; má atribut "physdescstructured" o hodnotě "materialtype", má atribut "coverage" o hodnotě "whole". Podřízený element &lt;unittype&gt; obsahuje některou zkratku zpracovaného druhu archiválie (dle ZP a specifikace v 5.9), přičemž hodnota "file" je použita jen na úrovni složky, hodnota "item" jen na úrovni jednotlivosti a "itempart" jen na úrovni části jednotlivosti. Podřízený element &lt;quantity&gt; obsahuje kladné celé číslo nebo je prázdný. Pokud tento element &lt;physdescstructured&gt; popisuje jednotku popisu na úrovni jednotlivosti (přímo nadřízený element &lt;c&gt; má atribut "level" o hodnotě "item"), obsahuje element &lt;quantity&gt; hodnotu 1.</p>
+<p>Pokud element &lt;physdescstructured&gt; má atribut "physdescstructured" o hodnotě "materialtype", má atribut "coverage" o hodnotě "whole". Podřízený element &lt;unittype&gt; obsahuje některou zkratku zpracovaného druhu archiválie (dle ZP a specifikace v 5.9), přičemž hodnota "file" je použita jen na úrovni složky, hodnota "item" jen na úrovni jednotlivosti a "itempart" jen na úrovni části jednotlivosti. Podřízený element &lt;quantity&gt; obsahuje kladné celé číslo nebo je prázdný. Pokud tento element &lt;physdescstructured&gt; popisuje jednotku popisu na úrovni jednotlivosti (přímo nadřízený element &lt;c&gt; má atribut "level" o hodnotě "item"), obsahuje element &lt;quantity&gt; hodnotu 1. Výjimkou je kartotéka ("ktt"), jejíž evidenční jednotkou je zásuvka: element &lt;quantity&gt; u ní může obsahovat počet zásuvek.</p>
 </td>
 </tr>
 <tr>
@@ -5685,7 +5692,7 @@ Zdroj
 Popis chyby
 </td>
 <td class="hdlist2">
-<p>Element &lt;physdescstructured&gt; s atributem "physdescstructured" o hodnotě "materialtype", nemá atribut "coverage" o hodnotě "whole" a/nebo podřízený element &lt;unittype&gt; neobsahuje některou ze zkratek evidenčních jednotek a/nebo podřízený element &lt;quantity&gt; neobsahuje kladné celé číslo nebo není prázdný. Případně pokud element &lt;physdescstructured&gt; popisuje jednotku popisu na úrovni jednotlivosti, neobsahuje element &lt;quantity&gt; hodnotu 1.</p>
+<p>Element &lt;physdescstructured&gt; s atributem "physdescstructured" o hodnotě "materialtype", nemá atribut "coverage" o hodnotě "whole" a/nebo podřízený element &lt;unittype&gt; neobsahuje některou ze zkratek evidenčních jednotek a/nebo podřízený element &lt;quantity&gt; neobsahuje kladné celé číslo nebo není prázdný. Případně pokud element &lt;physdescstructured&gt; popisuje jednotku popisu na úrovni jednotlivosti, neobsahuje element &lt;quantity&gt; hodnotu 1 (s výjimkou kartotéky).</p>
 </td>
 </tr>
 <tr>
@@ -6178,7 +6185,7 @@ Aktivní
 Pravidlo
 </td>
 <td class="hdlist2">
-<p>Pokud element &lt;unitdatestructured&gt;, &lt;origination&gt; v elementu &lt;did&gt;, &lt;language&gt;, &lt;container&gt;, &lt;altformavail&gt; nebo &lt;relation&gt; má atribut "altrender", jeho hodnota je "inherited". V nadřazené jednotce popisu musí existovat element se shodnou strukturou jako má element s atributem "altrender", tj. se shodnými atributy včetně všech podřízených elementů, jejich atributů a hodnot. Nadřazený element nemusí mít uveden atribut "altrender".</p>
+<p>Pokud element &lt;unitdatestructured&gt;, &lt;origination&gt; v elementu &lt;did&gt;, &lt;language&gt;, &lt;container&gt;, &lt;altformavail&gt; nebo &lt;relation&gt; má atribut "altrender", jeho hodnota je "inherited". V nadřazené jednotce popisu musí existovat element se shodnou strukturou jako má element s atributem "altrender", tj. se shodnými atributy včetně všech podřízených elementů, jejich atributů a hodnot. Shodný musí být i atribut "audience": zděděný element &lt;relation&gt; je nezveřejněn (hodnota "internal") právě tehdy, je-li nezveřejněn element v nadřazené jednotce popisu. Nadřazený element nemusí mít uveden atribut "altrender".</p>
 </td>
 </tr>
 <tr>
@@ -6202,7 +6209,7 @@ Zdroj
 Popis chyby
 </td>
 <td class="hdlist2">
-<p>Element &lt;unitdatestructured&gt;, &lt;origination&gt; v elementu &lt;did&gt;, &lt;language&gt;, &lt;container&gt;, &lt;altformavail&gt; nebo &lt;relation&gt; má atribut "altrender" neobsahující hodnotu "inherited". Nebo v nadřazené jednotce popisu neexistuje element se shodnou strukturou jako má element s atributem "altrender", tj. se shodnými atributy včetně všech podřízených elementů, jejich atributů a hodnot.</p>
+<p>Element &lt;unitdatestructured&gt;, &lt;origination&gt; v elementu &lt;did&gt;, &lt;language&gt;, &lt;container&gt;, &lt;altformavail&gt; nebo &lt;relation&gt; má atribut "altrender" neobsahující hodnotu "inherited". Nebo v nadřazené jednotce popisu neexistuje element se shodnou strukturou jako má element s atributem "altrender", tj. se shodnými atributy (včetně atributu "audience") včetně všech podřízených elementů, jejich atributů a hodnot.</p>
 </td>
 </tr>
 <tr>
@@ -6593,6 +6600,53 @@ Aktivní
 </div>
 </div>
 <div class="sect4">
+<h5 id="AP2023_obs107">obs107</h5>
+<div class="hdlist">
+<table>
+<tr>
+<td class="hdlist1">
+Pravidlo
+</td>
+<td class="hdlist2">
+<p>Atribut "audience" (možnost zveřejnění) lze uvést u elementů &lt;archdesc&gt;, &lt;c&gt;, &lt;dao&gt; a u elementu &lt;relation&gt;, který má atribut "relationtype" o hodnotě "cpfrelation" nebo "resourcerelation". U elementů &lt;archdesc&gt;, &lt;dao&gt; a &lt;relation&gt; má atribut hodnotu "internal". U elementu &lt;c&gt; má atribut hodnotu "internal" nebo "external". Hodnotu "external" lze uvést jen u jednotky popisu, jejíž nadřazená jednotka popisu není zveřejněna, tj. nejbližší nadřazený element &lt;c&gt; nebo &lt;archdesc&gt; s uvedeným atributem "audience" má hodnotu "internal".</p>
+</td>
+</tr>
+<tr>
+<td class="hdlist1">
+Kód
+</td>
+<td class="hdlist2">
+<p>obs107</p>
+</td>
+</tr>
+<tr>
+<td class="hdlist1">
+Zdroj
+</td>
+<td class="hdlist2">
+<p>Část 3.6 profilu EAD3 MV ČR</p>
+</td>
+</tr>
+<tr>
+<td class="hdlist1">
+Popis chyby
+</td>
+<td class="hdlist2">
+<p>Atribut "audience" elementu &lt;archdesc&gt;, &lt;dao&gt; nebo &lt;relation&gt; nemá hodnotu "internal". Případně má atribut "audience" elementu &lt;c&gt; hodnotu "external", přestože nadřazená jednotka popisu je zveřejněna.</p>
+</td>
+</tr>
+<tr>
+<td class="hdlist1">
+Aktivní
+</td>
+<td class="hdlist2">
+<p>archivní pomůcka, archivní popis, inherentní popis v balíčku, kontextový popis v balíčku</p>
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect4">
 <h5 id="AP2023_obs999">obs999</h5>
 <div class="hdlist">
 <table>
@@ -6766,6 +6820,52 @@ Aktivní
 </li>
 <li>
 <p>Upraveno pravidlo <a href="#AP2023_obs103">obs103</a> - role zpracovatel (PROCESSOR) je v archivní pomůcce, archivním popisu a kontextovém popisu v balíčku hlášena jako chyba (jen pro inherentní popis), pravidlo již není aktivní pro inherentní popis v balíčku</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_v8_30_11_2026">v8, 30.11.2026</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Upraveno pravidlo <a href="#AP2023_obs68">obs68</a> - element &lt;relatedmaterial&gt; může vedle nejvýše jednoho elementu &lt;p&gt; obsahovat odkazy na související jednotky popisu téhož souboru (profil EAD3, část Související vlastní JP): libovolný počet elementů &lt;archref&gt;, každý s právě jedním neprázdným elementem &lt;ref&gt;, jehož atribut "target" odkazuje na element &lt;archdesc&gt; nebo &lt;c&gt;; element &lt;relatedmaterial&gt; obsahuje alespoň jeden element &lt;p&gt; nebo &lt;archref&gt;</p>
+</li>
+<li>
+<p>Upraveno pravidlo <a href="#AP2023_obs83">obs83</a> - hodnota 1 v elementu &lt;quantity&gt; se u jednotlivosti kontroluje podle úrovně jednotky popisu (element &lt;c&gt; s atributem "level" o hodnotě "item"), nikoli jen u druhu "item" v elementu &lt;unittype&gt;; prázdný element &lt;quantity&gt; u jednotlivosti je chybou; výjimkou je kartotéka ("ktt"), u níž může být uveden počet zásuvek (soulad s pravidlem <a href="#AP2023_obs82">obs82</a>)</p>
+</li>
+<li>
+<p>Nové pravidlo <a href="#AP2023_obs107">obs107</a> - možnost zveřejnění (profil EAD3, část Omezení přístupu a podmínky zveřejnění): atribut "audience" je povolen u elementů &lt;archdesc&gt;, &lt;dao&gt; a u rolí entit (element &lt;relation&gt; s atributem "relationtype" o hodnotě "cpfrelation" nebo "resourcerelation"), vždy jen s hodnotou "internal", a u elementu &lt;c&gt; s hodnotou "internal" nebo "external"; hodnotu "external" lze uvést jen u jednotky popisu, jejíž nadřazená jednotka popisu není zveřejněna; atribut na těchto elementech již nehlásí <a href="#AP2023_obs999">obs999</a></p>
+</li>
+<li>
+<p>Upraveno pravidlo <a href="#AP2023_obs98">obs98</a> - zděděný element musí mít shodný i atribut "audience" (nezveřejněná role entity je nezveřejněna i ve zděděné kopii); liší-li se element od nadřazeného jen atributem "audience", uvádí to hlášení chyby</p>
+</li>
+<li>
+<p>Upraveno pravidlo <a href="#AP2023_obs42">obs42</a> - z popisu chyby odstraněn element &lt;relation&gt;, který pravidlo nekontroluje (možnost zveřejnění role entity kontroluje <a href="#AP2023_obs107">obs107</a>)</p>
+</li>
+<li>
+<p>Upřesněna pravidla <a href="#AP2023_obs79">obs79</a> a <a href="#AP2023_obs82">obs82</a> - do součtu jednotek popisu a evidenčních jednotek se započítávají i jednotky popisu, které nejsou zveřejněny (atribut "audience" o hodnotě "internal"); chování pravidel se nemění; profil EAD3 tuto otázku výslovně neřeší, výklad platí do rozhodnutí <a href="https://github.com/elzasw/ead3doc/issues/70">elzasw/ead3doc#70</a></p>
+</li>
+<li>
+<p>Upraveno pravidlo <a href="#AP2023_obs23">obs23</a> - název druhu pomůcky PROZ_INV_SEZNAM v elementu &lt;term&gt; se kontroluje ve znění "prozatímní inventární seznam" podle profilu EAD3 (dříve bylo vyžadováno znění s překlepem "prozatimní inventární seznam")</p>
+</li>
+<li>
+<p>Upravena pravidla <a href="#AP2023_obs20">obs20</a>, <a href="#AP2023_obs21">obs21</a> a <a href="#AP2023_obs51">obs51</a> - chybějící element &lt;agencycode&gt; hlásí pravidlo obs20 jako chybu (dříve neočekávaná chyba při vyhodnocení pravidel); pravidlo obs21 se bez elementu &lt;agencycode&gt; nevyhodnocuje a pravidlo obs51 bez platného čísla archivu (9 číslic) nekontroluje prefix "CZ" a číslo archivu, ostatní části pravidla vyhodnotí</p>
+</li>
+<li>
+<p>Upraveno pravidlo <a href="#AP2023_obs36">obs36</a> - element &lt;c&gt; bez atributu "level" je hlášen jako chyba pravidla a kontrola pokračuje na dalších úrovních popisu (dříve neočekávaná chyba při vyhodnocení pravidla)</p>
+</li>
+<li>
+<p>Upraveno pravidlo <a href="#AP2023_kod1">kod1</a> - XML deklarace bez uvedeného kódování (atribut "encoding") je hlášena jako chyba pravidla (dříve neočekávaná chyba při vyhodnocení pravidla)</p>
+</li>
+<li>
+<p>Upraveno pravidlo <a href="#AP2023_obs999">obs999</a> - element ověřený jiným pravidlem není hlášen jako nepovolený ani tehdy, je-li na jednom řádku více elementů stejného jména; výsledek kontroly nezávisí na zalomení řádků a odsazení XML</p>
+</li>
+<li>
+<p>Upravena pravidla <a href="#AP2023_obs77">obs77</a> a <a href="#AP2023_obs78">obs78</a> - opraven překlep ve výpisu chyby (dříve "neobsajuje", "obsajuje")</p>
+</li>
+<li>
+<p>Neočekávaná chyba při vyhodnocení pravidla je v protokolu odlišena od porušení pravidla, výpis chyby začíná textem "Pravidlo nebylo možné vyhodnotit (vnitřní chyba validátoru)"</p>
 </li>
 </ul>
 </div>
@@ -11246,6 +11346,22 @@ Aktivní
 </ul>
 </div>
 </div>
+<div class="sect3">
+<h4 id="_v4_30_11_2026">v4, 30.11.2026</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Upraveno pravidlo kod01 pro soubor METS (<a href="#DAAIP2024_kod01">kod01</a>) i pro soubory PREMIS (<a href="#DAAIP2024_PREMIS_kod01">kod01</a>) - XML deklarace bez uvedeného kódování (atribut encoding) je hlášena jako chyba pravidla (dříve neočekávaná chyba při vyhodnocení pravidla)</p>
+</li>
+<li>
+<p>Neočekávaná chyba při vyhodnocení pravidla je v protokolu odlišena od porušení pravidla, výpis chyby začíná textem "Pravidlo nebylo možné vyhodnotit (vnitřní chyba validátoru)"</p>
+</li>
+<li>
+<p>Archivní popis ve formátu EAD uložený v balíčku se kontroluje podle pravidel AP2023 pro inherentní a kontextový popis, jejich změny viz <a href="#AP2023_novezmeny">změny pravidel AP2023</a> (verze v8); nově se mj. kontroluje možnost zveřejnění zapsaná atributem "audience" (<a href="#AP2023_obs107">obs107</a>)</p>
+</li>
+</ul>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -11546,7 +11662,7 @@ Popis chyby
 Pravidlo
 </td>
 <td class="hdlist2">
-<p>Soubor obsahuje právě jeden kořenový element &lt;mets:mets&gt;.</p>
+<p>Datový balíček SIP obsahuje právě jeden kořenový element &lt;mets:mets&gt;.</p>
 </td>
 </tr>
 <tr>
@@ -11570,7 +11686,7 @@ Zdroj
 Popis chyby
 </td>
 <td class="hdlist2">
-<p>Chybí kořenový element datového balíčku SIP.</p>
+<p>Datový balíček SIP neobsahuje kořenový element &lt;mets:mets&gt;.</p>
 </td>
 </tr>
 </table>
@@ -16420,6 +16536,22 @@ Aktivní
 <li>
 <p>Přesun pravidel pro kontrolu komponent do samostatné vrstvy: <a href="#kom1">kom1</a> (dříve obs48), <a href="#kom2">kom2</a> (dříve obs47),
 <a href="#kom3">kom3</a> (dříve obs45), <a href="#kom4">kom4</a> (dříve obs99)</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_v7_30_11_2026">v7, 30.11.2026</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Změna pravidla <a href="#obs54">obs54</a> - hlášení neshody atributů ADMID a DMDID v elementu &lt;mets:div&gt; uvádí hodnotu DMDID s identifikátorem entity v dmdSec a hodnotu ADMID s identifikátorem transakčního protokolu v amdSec, místem chyby jsou i oba odkazované elementy a k chybě je připojena identifikace entity; atribut ADMID odkazující na neexistující element &lt;mets:amdSec&gt; je hlášen samostatně</p>
+</li>
+<li>
+<p>Změna pravidel <a href="#obs105">obs105</a> a <a href="#obs107">obs107</a> - nejsou-li načteny žádné základní entity, hlásí pravidla shodně s ostatními pravidly chybu "Chybí základní entita/entity. Předpokladem kontroly je existence alespoň jedné základní entity." (dříve neočekávaná chyba při vyhodnocení pravidla)</p>
+</li>
+<li>
+<p>Neočekávaná chyba při vyhodnocení pravidla je v protokolu odlišena od porušení pravidla, výpis chyby začíná textem "Pravidlo nebylo možné vyhodnotit (vnitřní chyba validátoru)"</p>
 </li>
 </ul>
 </div>
@@ -22223,13 +22355,29 @@ Aktivní
 </ul>
 </div>
 </div>
+<div class="sect3">
+<h4 id="_v6_30_11_2026">v6, 30.11.2026</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Změna pravidla <a href="#NSESSS2024_obs54">obs54</a> – hlášení neshody atributů ADMID a DMDID v elementu &lt;mets:div&gt; uvádí hodnotu DMDID s identifikátorem entity v dmdSec a hodnotu ADMID s identifikátorem transakčního protokolu v amdSec, místem chyby jsou i oba odkazované elementy a k chybě je připojena identifikace entity; atribut ADMID odkazující na neexistující element &lt;mets:amdSec&gt; je hlášen samostatně</p>
+</li>
+<li>
+<p>Změna pravidel <a href="#NSESSS2024_obs67">obs67</a>, <a href="#NSESSS2024_obs105">obs105</a> a <a href="#NSESSS2024_obs107">obs107</a> – nejsou-li načteny žádné základní entity, hlásí pravidla shodně s ostatními pravidly chybu „Chybí základní entita/entity. Předpokladem kontroly je existence alespoň jedné základní entity.“ (dříve neočekávaná chyba při vyhodnocení pravidla)</p>
+</li>
+<li>
+<p>Neočekávaná chyba při vyhodnocení pravidla je v protokolu odlišena od porušení pravidla, výpis chyby začíná textem „Pravidlo nebylo možné vyhodnotit (vnitřní chyba validátoru)“</p>
+</li>
+</ul>
+</div>
+</div>
 </div>
 </div>
 </div>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-11-28 16:04:28 UTC
+Last updated 2026-11-30 13:59:16 UTC
 </div>
 </div>
 </body>

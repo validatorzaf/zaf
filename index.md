@@ -27,7 +27,7 @@ Dokumentace k validátoru je součástí jednotlivých sestavení. Aktuální do
 
 ### Aktuální verze
 
-Výdána verze 2.0.8
+Výdána verze 2.0.9
 
 [Online validátor na webu](https://www.lightcomp.cz/zaf)
 
