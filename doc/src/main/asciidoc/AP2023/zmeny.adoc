@@ -54,7 +54,7 @@
 * Upraveno pravidlo <<AP2023_obs103>> - role zpracovatel (PROCESSOR) je v archivní pomůcce, archivním popisu a kontextovém popisu v balíčku hlášena jako chyba (jen pro inherentní popis), pravidlo již není aktivní pro inherentní popis v balíčku
 
 
-== v8, 29.11.2026
+== v8, 30.11.2026
 
 * Upraveno pravidlo <<AP2023_obs68>> - element <relatedmaterial> může vedle nejvýše jednoho elementu <p> obsahovat odkazy na související jednotky popisu téhož souboru (profil EAD3, část Související vlastní JP): libovolný počet elementů <archref>, každý s právě jedním neprázdným elementem <ref>, jehož atribut "target" odkazuje na element <archdesc> nebo <c>; element <relatedmaterial> obsahuje alespoň jeden element <p> nebo <archref>
 * Upraveno pravidlo <<AP2023_obs83>> - hodnota 1 v elementu <quantity> se u jednotlivosti kontroluje podle úrovně jednotky popisu (element <c> s atributem "level" o hodnotě "item"), nikoli jen u druhu "item" v elementu <unittype>; prázdný element <quantity> u jednotlivosti je chybou; výjimkou je kartotéka ("ktt"), u níž může být uveden počet zásuvek (soulad s pravidlem <<AP2023_obs82>>)
@@ -67,4 +67,5 @@
 * Upraveno pravidlo <<AP2023_obs36>> - element <c> bez atributu "level" je hlášen jako chyba pravidla a kontrola pokračuje na dalších úrovních popisu (dříve neočekávaná chyba při vyhodnocení pravidla)
 * Upraveno pravidlo <<AP2023_kod1>> - XML deklarace bez uvedeného kódování (atribut "encoding") je hlášena jako chyba pravidla (dříve neočekávaná chyba při vyhodnocení pravidla)
 * Upraveno pravidlo <<AP2023_obs999>> - element ověřený jiným pravidlem není hlášen jako nepovolený ani tehdy, je-li na jednom řádku více elementů stejného jména; výsledek kontroly nezávisí na zalomení řádků a odsazení XML
+* Upravena pravidla <<AP2023_obs77>> a <<AP2023_obs78>> - opraven překlep ve výpisu chyby (dříve "neobsajuje", "obsajuje")
 * Neočekávaná chyba při vyhodnocení pravidla je v protokolu odlišena od porušení pravidla, výpis chyby začíná textem "Pravidlo nebylo možné vyhodnotit (vnitřní chyba validátoru)"

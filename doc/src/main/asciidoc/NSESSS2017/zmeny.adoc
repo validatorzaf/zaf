@@ -27,7 +27,7 @@
  * Přesun pravidel pro kontrolu komponent do samostatné vrstvy: <<kom1>> (dříve obs48), <<kom2>> (dříve obs47),
    <<kom3>> (dříve obs45), <<kom4>> (dříve obs99)
 
-== v7, 29.11.2026
+== v7, 30.11.2026
 
 * Změna pravidla <<obs54>> - hlášení neshody atributů ADMID a DMDID v elementu <mets:div> uvádí hodnotu DMDID s identifikátorem entity v dmdSec a hodnotu ADMID s identifikátorem transakčního protokolu v amdSec, místem chyby jsou i oba odkazované elementy a k chybě je připojena identifikace entity; atribut ADMID odkazující na neexistující element <mets:amdSec> je hlášen samostatně
 * Změna pravidel <<obs105>> a <<obs107>> - nejsou-li načteny žádné základní entity, hlásí pravidla shodně s ostatními pravidly chybu "Chybí základní entita/entity. Předpokladem kontroly je existence alespoň jedné základní entity." (dříve neočekávaná chyba při vyhodnocení pravidla)
