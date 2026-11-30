@@ -31,7 +31,7 @@ public class Pravidlo67 extends K06PravidloBase {
 
     @Override
     protected void kontrola() {
-        List<Element> zakladniEntity = metsParser.getZakladniEntity();
+        List<Element> zakladniEntity = predpokladZakladniEntity();
         for (Element zakladniEntita : zakladniEntity) {
             String zeName = zakladniEntita.getNodeName();
             if (zeName.equals(NsesssV4.DIL)) {

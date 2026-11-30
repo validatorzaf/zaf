@@ -110,7 +110,7 @@ public class Pravidlo107 extends K06PravidloBase {
             return;
         }
 
-        List<Element> zaklEntity = metsParser.getZakladniEntity();        
+        List<Element> zaklEntity = predpokladZakladniEntity();
         // overeni datumu uzavreni/vyrizeni
         Set<Element> povoleneZaklEntity = zaklEntity.stream().filter(ze -> vratKontrolaVystupniFormat(ze))
                 .collect(Collectors.toSet());

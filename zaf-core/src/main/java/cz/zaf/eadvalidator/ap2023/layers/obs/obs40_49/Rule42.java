@@ -24,7 +24,7 @@ public class Rule42 extends EadRule {
 
     static final public String CODE = "obs42";
     static final public String RULE_TEXT = "Elementy <unittitle>, <scopecontent>, <accruals> nebo <didnote> se mohou vyskytovat vícekrát v rámci rodičovského elementu, pokud se liší hodnotou atributu \"lang\", existencí atributu \"audience\" nebo hodnotou atributu \"audience\", případně mají nastavenu hodnotu atributu localtype v souladu s ostatními pravidly.";
-    static final public String RULE_ERROR = "Dvojice elementů  <unittitle>, <scopecontent>, <relation>, <accruals> nebo <didnote> na stejné úrovni má špatně uvedené nebo vyplněné atributy \"audience\".";
+    static final public String RULE_ERROR = "Dvojice elementů <unittitle>, <scopecontent>, <accruals> nebo <didnote> na stejné úrovni má špatně uvedené nebo vyplněné atributy \"audience\".";
     static final public String RULE_SOURCE = "Část 3.6 profilu EAD3 MV ČR";
 
     static List<ComparedObect> siblingsList;

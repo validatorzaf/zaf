@@ -1,7 +1,14 @@
 package cz.zaf.sipvalidator.nsesss2017;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import org.junit.jupiter.api.Test;
 
+import cz.zaf.common.validation.BaseValidationLayer;
+import cz.zaf.common.result.RuleValidationError;
+import cz.zaf.common.result.ValidationLayerResult;
 import cz.zaf.common.result.ValidationStatus;
 import cz.zaf.sipvalidator.nsesss2017.pravidla06.obs00_09.Pravidlo1;
 import cz.zaf.sipvalidator.nsesss2017.pravidla06.obs00_09.Pravidlo2;
@@ -1272,6 +1279,46 @@ public class SipValidatorK06Test extends SipValidatorTestBase {
                        ZakladniProfilValidace.PREJIMKA,
                        new String[] {},
                        new String[] { Pravidlo54.OBS54 });
+        assertObs54Chyba("54-chyba7",
+                "Atribut ADMID vede na jinou entitu než atribut DMDID. "
+                + "Entita v dmdSec (DMDID: MP12P00BTZ3Z_MP120C03J2HJ_MP120B04D1FC) má identifikátor (hodnota: MP120B04D1FC, zdroj: Gordic.Ginis.MP12.E), "
+                + "transakční protokol v amdSec (ADMID: amd004) má identifikátor (hodnota: MP120B04D1FC-špatně, zdroj: Gordic.Ginis.MP12.E).",
+                "mets:div", "nsesss:Komponenta", "tp:Identifikator");
+    }
+
+    /**
+     * Pokud nejsou načteny základní entity (chyba hlášená jiným pravidlem),
+     * pravidla nesmí skončit vnitřní chybou validátoru (#85).
+     */
+    @Test
+    void testK06_ZakladniEntityNenacteny() {
+        for (String path : new String[]{"11-chyba1", "11-chyba2", "22-chyba", "27-chyba"}) {
+            ValidationLayerResult result = validatePackage(PATH_DATA_K06 + "/" + path, LoadType.LT_DIR,
+                    ZakladniProfilValidace.PREJIMKA, TypUrovenKontroly.OBSAHOVA);
+            for (String kodPravidla : new String[]{Pravidlo105.OBS105}) {
+                RuleValidationError err = result.getPravidlo(kodPravidla);
+                assertTrue(err != null, () -> path + ": chybí chyba pravidla " + kodPravidla);
+                assertEquals("Chybí základní entita/entity. Předpokladem kontroly je existence alespoň jedné základní entity.",
+                        err.getVypisChyby(), () -> path + ", " + kodPravidla);
+            }
+            for (RuleValidationError err : result.getPravidla()) {
+                assertFalse(err.getVypisChyby().startsWith(BaseValidationLayer.VNITRNI_CHYBA_PREFIX),
+                        () -> path + ", " + err.getId() + ": " + err.getVypisChyby());
+            }
+        }
+    }
+
+    /**
+     * Ověří text a místo chyby obs54 (#50: hlášení uvádí identifikátory z dmdSec i amdSec).
+     */
+    private void assertObs54Chyba(String path, String expVypisChyby, String... expMistoChyby) {
+        RuleValidationError err = validatePackage(PATH_DATA_K06 + "/" + path, LoadType.LT_DIR,
+                ZakladniProfilValidace.PREJIMKA, TypUrovenKontroly.OBSAHOVA)
+                .getPravidlo(Pravidlo54.OBS54);
+        assertEquals(expVypisChyby, err.getVypisChyby());
+        for (String misto : expMistoChyby) {
+            assertTrue(err.getMistoChyby().contains(misto), () -> "Místo chyby neobsahuje " + misto + ": " + err.getMistoChyby());
+        }
     }
 
     @Test

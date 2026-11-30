@@ -4,7 +4,7 @@ package cz.zaf.eadvalidator.ap2023.profile;
  * Přípustné typy archivních pomůcek
  */
 public enum FindingAidType {
-	PROZ_INV_SEZNAM("prozatimní inventární seznam"),
+	PROZ_INV_SEZNAM("prozatímní inventární seznam"),
 	MANIP_SEZNAM("manipulační seznam"),
 	INVENTAR("inventář"),
 	KATALOG("katalog");

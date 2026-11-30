@@ -6,8 +6,9 @@ package cz.zaf.sipvalidator.nsesss2024;
  *
  */
 public class NsesssV4 {
-    // Verze pravidel NSESSS
-    public final static String ZAF_RULE_VERSION = "4";
+    // Verze pravidel NSESSS, shoduje se s poslední verzí v přehledu změn
+    // pravidel (doc/src/main/asciidoc/NSESSS2024/zmeny.adoc)
+    public final static String ZAF_RULE_VERSION = "6";
 
     public final static String ANALOGOVY_DOKUMENT = "nsesss:AnalogovyDokument";
     public final static String AUTOR = "nsesss:Autor";

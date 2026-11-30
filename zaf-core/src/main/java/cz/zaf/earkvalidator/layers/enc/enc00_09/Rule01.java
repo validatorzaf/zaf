@@ -1,5 +1,7 @@
 package cz.zaf.earkvalidator.layers.enc.enc00_09;
 
+import org.apache.commons.lang3.StringUtils;
+
 import cz.zaf.common.exceptions.ZafException;
 import cz.zaf.common.exceptions.codes.BaseCode;
 import cz.zaf.common.xml.EncodingDetector;
@@ -30,10 +32,19 @@ public class Rule01 extends AipRule  {
             throw new ZafException(BaseCode.CHYBA, chybaKodovani);        	
         }
         
+        if(detected.getDetectedEncoding() == null) {
+            throw new ZafException(BaseCode.CHYBA, "Kódování souboru se nepodařilo zjistit.");
+        }
+
         if(!detected.getDetectedEncoding().equals("utf-8")) {
             String chybaKodovani = "Kódování souboru: " + detected.getDetectedEncoding() + ". Deklarované kódování: " + 
             		detected.getSchemaEncoding() + ".";
             throw new ZafException(BaseCode.CHYBA, chybaKodovani);        	
+        }
+
+        if (StringUtils.isBlank(detected.getSchemaEncoding())) {
+            throw new ZafException(BaseCode.CHYBA, "XML deklarace neuvádí kódování (atribut encoding). Kódování souboru: "
+                    + detected.getDetectedEncoding() + ".");
         }
 
         if (!detected.getSchemaEncoding().toLowerCase().equals(detected.getDetectedEncoding())) {

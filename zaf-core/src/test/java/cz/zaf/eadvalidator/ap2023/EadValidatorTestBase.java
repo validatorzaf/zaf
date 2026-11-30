@@ -35,13 +35,27 @@ public class EadValidatorTestBase {
     protected ValidationLayerResult validateEad(String inputPath,
                            AP2023Profile validationProfile,
                            ValidationLayerType validationType) {
-        log.debug("Loading EAD: {}, urovenKontroly: {}", inputPath, validationProfile);
+        Path sourcePath;
+        try {
+            sourcePath = TestHelper.getPath(inputPath);
+        } catch (Exception e) {
+            throw new ZafException(BaseCode.CHYBA, "Error to run validate", e);
+        }
+        return validateEad(sourcePath, validationProfile, validationType);
+    }
+
+    /**
+     * Run the validation of the given file and return result of the given layer
+     */
+    protected ValidationLayerResult validateEad(Path sourcePath,
+                           AP2023Profile validationProfile,
+                           ValidationLayerType validationType) {
+        log.debug("Loading EAD: {}, urovenKontroly: {}", sourcePath, validationProfile);
         ValidatorAp2023 vap = new ValidatorAp2023(validationProfile, null);
 
 
         ValidationResult result;
         try {
-            Path sourcePath = TestHelper.getPath(inputPath);
             Path absPath = sourcePath.toAbsolutePath();
 
             result = vap.validate(absPath);

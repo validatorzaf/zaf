@@ -21,6 +21,10 @@ public class Rule21 extends EadRule {
     @Override
     protected void evalImpl() {
         Agencycode agencycode = ctx.getEad().getControl().getMaintenanceagency().getAgencycode();
+        if (agencycode == null) {
+            // chybějící element hlásí obs20
+            return;
+        }
         String localType = agencycode.getLocaltype();
 
         if (StringUtils.isEmpty(localType)) {
