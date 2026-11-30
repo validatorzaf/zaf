@@ -20,8 +20,8 @@ import cz.zaf.schemas.ead.EadNS;
 public class Rule98 extends EadRule {
 
     static final public String CODE = "obs98";
-    static final public String RULE_TEXT = "Pokud element <unitdatestructured>, <origination> v elementu <did>, <language>, <container>, <altformavail> nebo <relation> má atribut \"altrender\", jeho hodnota je \"inherited\". V nadřazené jednotce popisu musí existovat element se shodnou strukturou jako má element s atributem \"altrender\", tj. se shodnými atributy včetně všech podřízených elementů, jejich atributů a hodnot. Nadřazený element nemusí mít uveden atribut \"altrender\".";
-    static final public String RULE_ERROR = "Element <unitdatestructured>, <origination> v elementu <did>, <language>, <container>, <altformavail> nebo <relation> má atribut \"altrender\" neobsahující hodnotu \"inherited\". Nebo v nadřazené jednotce popisu neexistuje element se shodnou strukturou jako má element s atributem \"altrender\", tj. se shodnými atributy včetně všech podřízených elementů, jejich atributů a hodnot.";
+    static final public String RULE_TEXT = "Pokud element <unitdatestructured>, <origination> v elementu <did>, <language>, <container>, <altformavail> nebo <relation> má atribut \"altrender\", jeho hodnota je \"inherited\". V nadřazené jednotce popisu musí existovat element se shodnou strukturou jako má element s atributem \"altrender\", tj. se shodnými atributy včetně všech podřízených elementů, jejich atributů a hodnot. Shodný musí být i atribut \"audience\": zděděný element <relation> je nezveřejněn (hodnota \"internal\") právě tehdy, je-li nezveřejněn element v nadřazené jednotce popisu. Nadřazený element nemusí mít uveden atribut \"altrender\".";
+    static final public String RULE_ERROR = "Element <unitdatestructured>, <origination> v elementu <did>, <language>, <container>, <altformavail> nebo <relation> má atribut \"altrender\" neobsahující hodnotu \"inherited\". Nebo v nadřazené jednotce popisu neexistuje element se shodnou strukturou jako má element s atributem \"altrender\", tj. se shodnými atributy (včetně atributu \"audience\") včetně všech podřízených elementů, jejich atributů a hodnot.";
     static final public String RULE_SOURCE = "Část 5.2 profilu EAD3 MV ČR";
 
     private static final String XMLNS_URI = "http://www.w3.org/2000/xmlns/";
@@ -79,14 +79,26 @@ public class Rule98 extends EadRule {
                     List<Element> candidates = findInheritableElements(parentDom, elem.getLocalName());
 
                     boolean found = false;
+                    // v nadřazené JP je element, který se liší jen atributem audience
+                    boolean foundDifferentAudience = false;
                     for (Element candidate : candidates) {
-                        if (elementsMatchIgnoringAltrender(elem, candidate)) {
+                        if (elementsMatch(elem, candidate, false)) {
                             found = true;
                             break;
+                        }
+                        if (elementsMatch(elem, candidate, true)) {
+                            foundDifferentAudience = true;
                         }
                     }
 
                     if (!found) {
+                        if (foundDifferentAudience) {
+                            throw new ZafException(BaseCode.CHYBNA_HODNOTA_ATRIBUTU,
+                                    "Element <" + ctx.getEadElementName(elem.getLocalName())
+                                            + "> s atributem altrender=\"inherited\" se od elementu v nadřazené jednotce popisu liší atributem audience."
+                                            + " Možnost zveřejnění zděděného elementu musí být shodná jako v nadřazené jednotce popisu.",
+                                    formatDomPosition(elem));
+                        }
                         throw new ZafException(BaseCode.CHYBI_ELEMENT,
                                 "V nadřazené jednotce popisu neexistuje element <"
                                         + ctx.getEadElementName(elem.getLocalName())
@@ -158,14 +170,22 @@ public class Rule98 extends EadRule {
     /**
      * Compare two elements ignoring the altrender attribute, whitespace-only
      * text nodes, and XML comments. Uses deep DOM comparison via isEqualNode().
+     *
+     * @param ignoreAudience ignore also the audience attribute of the compared
+     *                       elements (not of their descendants)
      */
-    private boolean elementsMatchIgnoringAltrender(Element inherited, Element candidate) {
+    private boolean elementsMatch(Element inherited, Element candidate, boolean ignoreAudience) {
         Element inheritedClone = (Element) inherited.cloneNode(true);
         Element candidateClone = (Element) candidate.cloneNode(true);
 
         // Remove altrender attribute from both clones
         inheritedClone.removeAttribute("altrender");
         candidateClone.removeAttribute("altrender");
+
+        if (ignoreAudience) {
+            inheritedClone.removeAttribute("audience");
+            candidateClone.removeAttribute("audience");
+        }
 
         // Remove namespace declarations (may differ based on tree position)
         removeNamespaceDeclarations(inheritedClone);

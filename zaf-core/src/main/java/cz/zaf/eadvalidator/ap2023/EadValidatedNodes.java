@@ -1,13 +1,9 @@
 package cz.zaf.eadvalidator.ap2023;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
-
-import javax.xml.stream.Location;
 
 import org.w3c.dom.Attr;
 import org.w3c.dom.Document;
@@ -16,32 +12,24 @@ import org.w3c.dom.NamedNodeMap;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
-import cz.zaf.common.xml.PositionalXMLReader;
-import jakarta.xml.bind.annotation.XmlType;
-
 /**
  * Tracks which DOM nodes have been validated by rules.
  *
- * Provides JAXB-to-DOM mapping using position (line:column) correlation.
- * Both JAXB (via StAX beforeUnmarshal) and DOM (via SAX startElement)
- * store element start positions, so they can be matched.
+ * Provides JAXB-to-DOM mapping using the position of the element in document
+ * order. The loader stores for each JAXB object the index of the element it
+ * was unmarshalled from, the same index identifies the element in the DOM.
+ * The mapping does not depend on formatting of the XML (line breaks,
+ * indentation).
  */
 public class EadValidatedNodes {
 
 	private final Set<Node> validatedNodes = new HashSet<>();
 
 	/**
-	 * Map from line number to DOM elements starting on that line.
+	 * All DOM elements in document order.
 	 * Built lazily on first use.
 	 */
-	private Map<Integer, List<Element>> lineToDomMap;
-
-	/**
-	 * Map from element local name to DOM elements with that name (in document order).
-	 * Used as fallback when line-based matching fails (e.g. multi-line start tags
-	 * where SAX and StAX report different line numbers).
-	 */
-	private Map<String, List<Element>> nameToElementsMap;
+	private List<Element> domElements;
 
 	private final EadLoader eadLoader;
 
@@ -243,79 +231,26 @@ public class EadValidatedNodes {
 	}
 
 	/**
-	 * Find the DOM element corresponding to a JAXB object using position
-	 * and element name matching.
+	 * Find the DOM element corresponding to a JAXB object.
 	 *
-	 * Uses line number from both JAXB (StAX) and DOM (SAX) positions,
-	 * and verifies the element local name matches the JAXB @XmlType name
-	 * to disambiguate when multiple elements share the same line.
+	 * Uses the index of the element in document order. JAXB (StAX) and DOM
+	 * (SAX) read the same document, so the n-th start element is the same
+	 * element in both of them.
+	 *
+	 * @return the DOM element or null if the object was not unmarshalled
+	 *         from the document
 	 */
 	public Element findDomElement(Object jaxbObject) {
-		Location loc = eadLoader.getEadLocation(jaxbObject);
-		if (loc == null) {
+		int index = eadLoader.getEadElementIndex(jaxbObject);
+		if (index < 0) {
 			return null;
 		}
 
-		ensureLineMap();
-
-		String expectedName = getExpectedElementName(jaxbObject);
-		int line = loc.getLineNumber();
-
-		List<Element> candidates = lineToDomMap.get(line);
-		if (candidates != null && !candidates.isEmpty()) {
-			// If we know the expected name, filter by it
-			if (expectedName != null) {
-				for (Element candidate : candidates) {
-					if (expectedName.equals(candidate.getLocalName())) {
-						return candidate;
-					}
-				}
-			}
-
-			// Fallback: return first element on the line
-			return candidates.get(0);
+		List<Element> elements = getDomElements();
+		if (index >= elements.size()) {
+			return null;
 		}
-
-		// Line-based lookup failed (can happen when start tag spans multiple lines:
-		// SAX reports the line of closing '>' while StAX reports the line of opening '<').
-		// Fall back to name-based lookup finding the element whose line is closest to
-		// (and >= ) the StAX-reported line.
-		if (expectedName != null) {
-			List<Element> byName = nameToElementsMap.get(expectedName);
-			if (byName != null) {
-				Element bestMatch = null;
-				int bestLine = Integer.MAX_VALUE;
-				for (Element candidate : byName) {
-					Object lineObj = candidate.getUserData(PositionalXMLReader.LINE_NUMBER_KEY_NAME);
-					if (lineObj instanceof Integer candidateLine) {
-						// SAX line >= StAX line for the same element; pick the closest one
-						if (candidateLine >= line && candidateLine < bestLine) {
-							bestLine = candidateLine;
-							bestMatch = candidate;
-						}
-					}
-				}
-				if (bestMatch != null) {
-					return bestMatch;
-				}
-			}
-		}
-
-		return null;
-	}
-
-	/**
-	 * Get the expected DOM element local name from a JAXB object's @XmlType annotation.
-	 */
-	private String getExpectedElementName(Object jaxbObject) {
-		XmlType xmlType = jaxbObject.getClass().getAnnotation(XmlType.class);
-		if (xmlType != null) {
-			String name = xmlType.name();
-			if (name != null && !name.isEmpty() && !"##default".equals(name)) {
-				return name;
-			}
-		}
-		return null;
+		return elements.get(index);
 	}
 
 	/**
@@ -368,36 +303,28 @@ public class EadValidatedNodes {
 		}
 	}
 
-	// ---- Internal: position map ----
+	// ---- Internal: elements in document order ----
 
-	private void ensureLineMap() {
-		if (lineToDomMap != null) {
-			return;
+	private List<Element> getDomElements() {
+		if (domElements == null) {
+			List<Element> elements = new ArrayList<>();
+			Document doc = eadLoader.getDocument();
+			if (doc != null && doc.getDocumentElement() != null) {
+				collectElements(doc.getDocumentElement(), elements);
+			}
+			domElements = elements;
 		}
-		lineToDomMap = new HashMap<>();
-		nameToElementsMap = new HashMap<>();
-		Document doc = eadLoader.getDocument();
-		if (doc != null && doc.getDocumentElement() != null) {
-			buildLineMap(doc.getDocumentElement());
-		}
+		return domElements;
 	}
 
-	private void buildLineMap(Element element) {
-		Object lineNumber = element.getUserData(PositionalXMLReader.LINE_NUMBER_KEY_NAME);
-		if (lineNumber instanceof Integer line) {
-			lineToDomMap.computeIfAbsent(line, k -> new ArrayList<>()).add(element);
-		}
-
-		String localName = element.getLocalName();
-		if (localName != null) {
-			nameToElementsMap.computeIfAbsent(localName, k -> new ArrayList<>()).add(element);
-		}
+	private void collectElements(Element element, List<Element> elements) {
+		elements.add(element);
 
 		NodeList children = element.getChildNodes();
 		for (int i = 0; i < children.getLength(); i++) {
 			Node child = children.item(i);
 			if (child instanceof Element childElement) {
-				buildLineMap(childElement);
+				collectElements(childElement, elements);
 			}
 		}
 	}

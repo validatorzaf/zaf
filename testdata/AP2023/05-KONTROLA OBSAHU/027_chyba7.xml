@@ -44,7 +44,7 @@
 		</ead:maintenanceagency>
 		
 		<ead:localcontrol localtype="FINDING_AID_TYPE"> <!-- obs23 -->
-			<ead:term identifier="PROZ_INV_SEZNAM">prozatimní inventární seznam</ead:term>
+			<ead:term identifier="PROZ_INV_SEZNAM">prozatímní inventární seznam</ead:term>
 		</ead:localcontrol>
 		
 		<ead:localcontrol localtype="RULES"> <!-- obs27 -->

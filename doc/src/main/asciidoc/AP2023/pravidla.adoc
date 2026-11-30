@@ -167,6 +167,17 @@ Zdroj:: Část 2.3 profilu EAD3 MV ČR
 Popis chyby:: Element <titlestmt> neobsahuje právě jeden element <subtitle>. Případně element <subtitle> neobsahuje prostou textovou hodnotu.
 Aktivní:: archivní pomůcka
 
+[[AP2023_obs5a]]
+== obs5a
+
+[horizontal]
+
+Pravidlo:: Element <titlestmt> obsahuje nejvýše jeden element <subtitle>. Pokud je uveden, obsahuje prostou textovou hodnotu.
+Kód:: obs5a
+Zdroj:: Část 2.3 profilu EAD3 MV ČR
+Popis chyby:: Element <titlestmt> obsahuje více elementů <subtitle>, případně element <subtitle> neobsahuje prostou textovou hodnotu.
+Aktivní:: archivní popis, inherentní popis v balíčku, kontextový popis v balíčku
+
 [[AP2023_obs6]]
 == obs6
 
@@ -506,7 +517,7 @@ Aktivní:: archivní pomůcka, archivní popis, inherentní popis v balíčku, k
 Pravidlo:: Elementy <unittitle>, <scopecontent>, <accruals> nebo <didnote> se mohou vyskytovat vícekrát v rámci rodičovského elementu, pokud se liší hodnotou atributu "lang", existencí atributu "audience" nebo hodnotou atributu "audience", případně mají nastavenu hodnotu atributu localtype v souladu s ostatními pravidly.
 Kód:: obs42
 Zdroj:: Část 3.6 profilu EAD3 MV ČR
-Popis chyby:: Dvojice elementů  <unittitle>, <scopecontent>, <relation>, <accruals> nebo <didnote> na stejné úrovni má špatně uvedené nebo vyplněné atributy "audience".
+Popis chyby:: Dvojice elementů <unittitle>, <scopecontent>, <accruals> nebo <didnote> na stejné úrovni má špatně uvedené nebo vyplněné atributy "audience".
 Aktivní:: archivní pomůcka, archivní popis, inherentní popis v balíčku, kontextový popis v balíčku
 
 [[AP2023_obs43]]
@@ -646,7 +657,7 @@ Aktivní:: archivní pomůcka, archivní popis, inherentní popis v balíčku, k
 
 [horizontal]
 
-Pravidlo:: Hodnota atributu "localtype" elementu <daterange>, který je obsažený v elementu <unitdatestructured> odpovídá některé z následujících hodnot:  CONTENT DECLARED ORIGIN COPY SEALING ACT_PUBLISHING INSERT MOLD_CREATION USAGE PUBLISHING MAP_UPDATE CAPTURING RECORDING AWARDING AWARD_CER WITHDRAWAL LEGALLY_EFFECTIVE_FROM VALID_FROM LEGALLY_EFFECTIVE_TO VALID_TO
+Pravidlo:: Hodnota atributu "localtype" elementu <daterange>, který je obsažený v elementu <unitdatestructured> odpovídá některé z následujících hodnot: CONTENT DECLARED ORIGIN COPY SEALING ACT_PUBLISHING INSERT MOLD_CREATION USAGE PUBLISHING MAP_UPDATE CAPTURING RECORDING AWARDING AWARD_CER WITHDRAWAL LEGALLY_EFFECTIVE_FROM VALID_FROM LEGALLY_EFFECTIVE_TO VALID_TO DISPATCH DELIVERY PROCESSING CLOSING
 Kód:: obs56
 Zdroj:: Část 5.8 a 6.1 profilu EAD3 MV ČR
 Popis chyby:: Atribut "localtype" některého elementu <daterange> v elementu <unitdatestructured> má atribut "localtype", který obsahuje nepovolenou hodnotu.
@@ -767,10 +778,10 @@ Aktivní:: archivní pomůcka, archivní popis, inherentní popis v balíčku, k
 
 [horizontal]
 
-Pravidlo:: Element <relatedmaterial> se může vykytovat pouze jednou a obsahuje právě jeden neprázdný element <p>.
+Pravidlo:: Element <relatedmaterial> se může vyskytovat pouze jednou a obsahuje nejvýše jeden neprázdný element <p> a libovolný počet elementů <archref>, vždy alespoň jeden z těchto elementů. Každý element <archref> obsahuje právě jeden neprázdný element <ref> s atributem "target" o hodnotě, která odkazuje na element <archdesc> nebo <c> téhož souboru (identifikátor ve formátu "uuid-"), nikoli na element <source>.
 Kód:: obs68
 Zdroj:: Část 5.19 profilu EAD3 MV ČR
-Popis chyby:: Některý element <relatedmaterial> neobsahuje právě jeden element <p>. Případně je element <p> prázdný.
+Popis chyby:: Některý element <relatedmaterial> se opakuje, neobsahuje element <p> ani <archref> nebo obsahuje více elementů <p>. Případně je element <p> prázdný nebo některý element <archref> neobsahuje právě jeden neprázdný element <ref> s atributem "target" odkazujícím na element <archdesc> nebo <c>.
 Aktivní:: archivní pomůcka, archivní popis, inherentní popis v balíčku, kontextový popis v balíčku
 
 [[AP2023_obs69]]
@@ -838,14 +849,12 @@ který obsahuje element <unittype> s některou z následujících hodnot:
 * pec
 * raz
 * otd,
-může obsahovat element <physfacet> s atributem "localtype" o některé z následujících hodnot:
-* IMPRINT_IMAGE
-* LEGEND.
+může obsahovat element <physfacet> s atributem "localtype" o hodnotě IMPRINT_IMAGE.
 Element <physfacet> obsahuje pouze prostý text a s vybranou hodnotou atributu se může
 vyskytovat nejvýše jednou.
 
 Kód:: obs74
-Zdroj:: Část 6.3 a 6.17 profilu EAD3 MV ČR
+Zdroj:: Část 6.3 profilu EAD3 MV ČR
 Popis chyby:: Některý element <physfacet>, který je obsažen v elementu <physdescstructured> s atributem "physdescstructuredtype" o hodnotě "materialtype" a zároveň atributem "coverage" o hodnotě "whole", nemá atribut "localtype", obsahuje nepovolenou hodnotu anebo má nepovolený výskyt.
 Aktivní:: archivní pomůcka, archivní popis, inherentní popis v balíčku, kontextový popis v balíčku
 
@@ -854,15 +863,13 @@ Aktivní:: archivní pomůcka, archivní popis, inherentní popis v balíčku, k
 
 [horizontal]
 
-Pravidlo:: Každý element <physdescstructured> s atributem "physdescstructuredtype" o hodnotě "materialtype" a zároveň atributem "coverage" o hodnotě "whole",
-který obsahuje element <unittype> s některou z následujících hodnot:
-* lio
-* lip,
+Pravidlo:: Každý element <physdescstructured> s atributem "physdescstructuredtype" o hodnotě "materialtype" a zároveň atributem "coverage" o hodnotě "whole"
 může obsahovat element <physfacet> s atributem "localtype" o některé z následujících hodnot:
-* CORROBORATIO
-* IMPRINT_COUNT
-* IMPRINT_ORDER.
+* CORROBORATIO, pokud obsahuje element <unittype> s hodnotou pec, raz nebo otd,
+* IMPRINT_COUNT, pokud obsahuje element <unittype> s hodnotou lio, lip, pec, raz nebo otd,
+* IMPRINT_ORDER, pokud obsahuje element <unittype> s hodnotou pec, raz nebo otd.
 Element <physfacet> obsahuje pouze prostý text a s vybranou hodnotou atributu se může vyskytovat nejvýše jednou.
+Pro profily vydané před květnem 2026 jsou hodnoty CORROBORATIO a IMPRINT_ORDER tolerovány také u elementu <unittype> s hodnotou lio nebo lip.
 
 Kód:: obs74a
 Zdroj:: Část 6.4, 6.5 a 6.6 profilu EAD3 MV ČR
@@ -881,11 +888,16 @@ může obsahovat element <physfacet> s atributem "localtype" o některé z násl
 * MEDIUM_ADJUSTMENT
 * MEDIUM
 * MATERIAL
-* WRITTING.
+* COLOR
+* WRITING.
 Element <physfacet> obsahuje pouze prostý text a s vybranou hodnotou atributu se může vyskytovat nejvýše jednou.
+Textovou podobu techniky (TECHNIQUE) není možné kombinovat se strukturovanou podobou
+(TECHNIQUE_DETAIL, MEDIUM_ADJUSTMENT, MEDIUM, MATERIAL, COLOR), hodnoty strukturované podoby neobsahují odřádkování.
+Pro profily vydané před květnem 2026 jsou tolerovány hodnoty WRITTING a COLOUR a není vynucován zákaz
+kombinace textové a strukturované podoby ani odřádkování.
 
 Kód:: obs74b
-Zdroj:: Část 6.12.1 a 6.15 profilu EAD3 MV ČR
+Zdroj:: Část 6.12, 6.12.1 a 6.15 profilu EAD3 MV ČR
 Popis chyby:: Některý element <physfacet>, který je obsažen v elementu <physdescstructured> s atributem "physdescstructuredtype" o hodnotě "materialtype" a zároveň atributem "coverage" o hodnotě "whole", nemá atribut "localtype", obsahuje nepovolenou hodnotu anebo má nepovolený výskyt.
 Aktivní:: archivní pomůcka, archivní popis, inherentní popis v balíčku, kontextový popis v balíčku
 
@@ -894,10 +906,8 @@ Aktivní:: archivní pomůcka, archivní popis, inherentní popis v balíčku, k
 
 [horizontal]
 
-Pravidlo:: Každý element <physdescstructured> s atributem "physdescstructuredtype" o hodnotě "materialtype" a zároveň atributem "coverage" o hodnotě "whole", který obsahuje element <unittype> s některou z následujících hodnot:
-* gli
-* kre,
-může obsahovat element <physfacet> s atributem "localtype" s hodnotou LEGEND.
+Pravidlo:: Každý element <physdescstructured> s atributem "physdescstructuredtype" o hodnotě "materialtype" a zároveň atributem "coverage" o hodnotě "whole"
+může obsahovat element <physfacet> s atributem "localtype" s hodnotou LEGEND (bez omezení druhu archiválie).
 Element <physfacet> obsahuje pouze prostý text a s vybranou hodnotou atributu se může vyskytovat nejvýše jednou.
 
 Kód:: obs74c
@@ -962,7 +972,7 @@ Aktivní:: archivní pomůcka, archivní popis, inherentní popis v balíčku, k
 [horizontal]
 
 Pravidlo:: Pokud element <physdescstructured> má atribut "physdescstructuredtype" o hodnotě "otherphysdescstructuredtype" a zároveň atribut "otherphysdescstructured" o hodnotě "quantity", má atribut "coverage" o hodnotě "whole".
-Pokud se element nachází na kořeni archivního popisu, element <unittype> obsahuje hodnotu "desc_units". V ostatních případech obsahuje podřízený element <unittype> některou z hodnot "byte", "pieces", "pages" nebo "sheets". Pokud se element nachází na kořeni archivního popisu, podřízený element <quantity> obsahuje součet všech jednotek popisu popsaných pomůckou. V ostatních případech obsahuje podřízený element <quantity> kladné celé číslo.
+Pokud se element nachází na kořeni archivního popisu, element <unittype> obsahuje hodnotu "desc_units". V ostatních případech obsahuje podřízený element <unittype> některou z hodnot "byte", "pieces", "pages" nebo "sheets". Pokud se element nachází na kořeni archivního popisu, podřízený element <quantity> obsahuje součet všech jednotek popisu popsaných pomůckou, a to včetně jednotek popisu, které nejsou zveřejněny (atribut "audience" o hodnotě "internal"). V ostatních případech obsahuje podřízený element <quantity> kladné celé číslo.
 Kód:: obs79
 Zdroj:: Část 6.7.4 profilu EAD3 MV ČR
 Popis chyby:: Element <physdescstructured> s atributem "physdescstructured" o hodnotě "otherphysdescstructuredtype" a zároveň s atributem "otherphysdescstructured" o hodnotě "quantity" má špatně nastavený atribut "coverage" a/nebo v něm obsažené elementy element <unittype> a/nebo <quantity> obsahují nepovolenou hodnotu, příp. je použita hodnota "unit_desc" na jiné úrovni než na kořeni archivního popisu nebo není správně proveden součet jednotek popisu na kořeni archivního souboru.
@@ -997,7 +1007,7 @@ Aktivní:: archivní pomůcka
 
 [horizontal]
 
-Pravidlo:: Na kořeni archivního popisu se nachází element <physdescstructured> s atributem "physdescstructuredtype" o hodnotě "otherphysdescstructuredtype" a zároveň má atribut "otherphysdescstructuredtype" o hodnotě "UNIT_TYPE" a má atribut "coverage" o hodnotě "part". Pro každý druh archiválie, který se v archivním popisu vyskytuje, je použit právě jeden takovýto blok <physdescstructured>. Podřízený element <unittype> obsahuje některou zkratku zpracovaného druhu archiválie (dle ZP a specifikace v 5.9) a podřízený element <quantity> obsahuje číslo, které je menší nebo rovno součtu hodnot elementů <quantity> všech podřízených jednotek popisu se stejnou hodnotou elementu <unittype>.
+Pravidlo:: Na kořeni archivního popisu se nachází element <physdescstructured> s atributem "physdescstructuredtype" o hodnotě "otherphysdescstructuredtype" a zároveň má atribut "otherphysdescstructuredtype" o hodnotě "UNIT_TYPE" a má atribut "coverage" o hodnotě "part". Pro každý druh archiválie, který se v archivním popisu vyskytuje, je použit právě jeden takovýto blok <physdescstructured>. Podřízený element <unittype> obsahuje některou zkratku zpracovaného druhu archiválie (dle ZP a specifikace v 5.9) a podřízený element <quantity> obsahuje číslo, které je menší nebo rovno součtu hodnot elementů <quantity> všech podřízených jednotek popisu se stejnou hodnotou elementu <unittype>. Do součtu se započítávají i jednotky popisu, které nejsou zveřejněny (atribut "audience" o hodnotě "internal").
 Kód:: obs82
 Zdroj:: Část 3.5 a 4.2 profilu EAD3 MV ČR, část 2.9.3 Základních pravidel
 Popis chyby:: Element <physdescstructured> s atributem "physdescstructured" o hodnotě "otherphysdescstructuredtype" a zároveň s atributem "otherphysdescstructuredtype" o hodnotě "UNIT_TYPE", nemá atribut "coverage" o hodnotě "part" a/nebo se nenachází na kořeni archivního popisu a/nebo pro každý druh archiválie, který se v popisu vyskytuje, není použit právě jeden takovýto blok <physdescstructured> a/nebo podřízený element <unittype> neobsahuje zkratku příslušného druhu archiválie a/nebo podřízený element <quantity> neobsahuje číslo, které je menší nebo rovno součtu příslušných druhů archiválie.
@@ -1008,10 +1018,10 @@ Aktivní:: archivní pomůcka
 
 [horizontal]
 
-Pravidlo:: Pokud element <physdescstructured> má atribut "physdescstructured" o hodnotě "materialtype", má atribut "coverage" o hodnotě "whole". Podřízený element <unittype> obsahuje některou zkratku zpracovaného druhu archiválie (dle ZP a specifikace v 5.9), přičemž hodnota "file" je použita jen na úrovni složky, hodnota "item" jen na úrovni jednotlivosti a "itempart" jen na úrovni části jednotlivosti. Podřízený element <quantity> obsahuje kladné celé číslo nebo je prázdný. Pokud tento element <physdescstructured> popisuje jednotku popisu na úrovni jednotlivosti (přímo nadřízený element <c> má atribut "level" o hodnotě "item"), obsahuje element <quantity> hodnotu 1.
+Pravidlo:: Pokud element <physdescstructured> má atribut "physdescstructured" o hodnotě "materialtype", má atribut "coverage" o hodnotě "whole". Podřízený element <unittype> obsahuje některou zkratku zpracovaného druhu archiválie (dle ZP a specifikace v 5.9), přičemž hodnota "file" je použita jen na úrovni složky, hodnota "item" jen na úrovni jednotlivosti a "itempart" jen na úrovni části jednotlivosti. Podřízený element <quantity> obsahuje kladné celé číslo nebo je prázdný. Pokud tento element <physdescstructured> popisuje jednotku popisu na úrovni jednotlivosti (přímo nadřízený element <c> má atribut "level" o hodnotě "item"), obsahuje element <quantity> hodnotu 1. Výjimkou je kartotéka ("ktt"), jejíž evidenční jednotkou je zásuvka: element <quantity> u ní může obsahovat počet zásuvek.
 Kód:: obs83
 Zdroj:: Část 3.3, 5.9 a 5.10 profilu EAD3 MV ČR
-Popis chyby:: Element <physdescstructured> s atributem "physdescstructured" o hodnotě "materialtype", nemá atribut "coverage" o hodnotě "whole" a/nebo podřízený element <unittype> neobsahuje některou ze zkratek evidenčních jednotek a/nebo podřízený element <quantity> neobsahuje kladné celé číslo nebo není prázdný. Případně pokud element <physdescstructured> popisuje jednotku popisu na úrovni jednotlivosti, neobsahuje element <quantity> hodnotu 1.
+Popis chyby:: Element <physdescstructured> s atributem "physdescstructured" o hodnotě "materialtype", nemá atribut "coverage" o hodnotě "whole" a/nebo podřízený element <unittype> neobsahuje některou ze zkratek evidenčních jednotek a/nebo podřízený element <quantity> neobsahuje kladné celé číslo nebo není prázdný. Případně pokud element <physdescstructured> popisuje jednotku popisu na úrovni jednotlivosti, neobsahuje element <quantity> hodnotu 1 (s výjimkou kartotéky).
 Aktivní:: archivní pomůcka, archivní popis, inherentní popis v balíčku, kontextový popis v balíčku
 
 [[AP2023_obs84]]
@@ -1129,10 +1139,10 @@ Aktivní:: archivní pomůcka, archivní popis, inherentní popis v balíčku, k
 
 [horizontal]
 
-Pravidlo:: Pokud element <unitdatestructured>, <origination> v elementu <did>, <language>, <container>, <altformavail> nebo <relation> má atribut "altrender", jeho hodnota je "inherited". V nadřazené jednotce popisu musí existovat element se shodnou strukturou jako má element s atributem "altrender", tj. se shodnými atributy včetně všech podřízených elementů, jejich atributů a hodnot. Nadřazený element nemusí mít uveden atribut "altrender".
+Pravidlo:: Pokud element <unitdatestructured>, <origination> v elementu <did>, <language>, <container>, <altformavail> nebo <relation> má atribut "altrender", jeho hodnota je "inherited". V nadřazené jednotce popisu musí existovat element se shodnou strukturou jako má element s atributem "altrender", tj. se shodnými atributy včetně všech podřízených elementů, jejich atributů a hodnot. Shodný musí být i atribut "audience": zděděný element <relation> je nezveřejněn (hodnota "internal") právě tehdy, je-li nezveřejněn element v nadřazené jednotce popisu. Nadřazený element nemusí mít uveden atribut "altrender".
 Kód:: obs98
 Zdroj:: Část 5.2 profilu EAD3 MV ČR
-Popis chyby:: Element <unitdatestructured>, <origination> v elementu <did>, <language>, <container>, <altformavail> nebo <relation> má atribut "altrender" neobsahující hodnotu "inherited". Nebo v nadřazené jednotce popisu neexistuje element se shodnou strukturou jako má element s atributem "altrender", tj. se shodnými atributy včetně všech podřízených elementů, jejich atributů a hodnot.
+Popis chyby:: Element <unitdatestructured>, <origination> v elementu <did>, <language>, <container>, <altformavail> nebo <relation> má atribut "altrender" neobsahující hodnotu "inherited". Nebo v nadřazené jednotce popisu neexistuje element se shodnou strukturou jako má element s atributem "altrender", tj. se shodnými atributy (včetně atributu "audience") včetně všech podřízených elementů, jejich atributů a hodnot.
 Aktivní:: archivní pomůcka, archivní popis, inherentní popis v balíčku, kontextový popis v balíčku
 
 [[AP2023_obs99]]
@@ -1162,11 +1172,22 @@ Aktivní:: archivní pomůcka, archivní popis, inherentní popis v balíčku, k
 
 [horizontal]
 
-Pravidlo:: Atributy "linkrole" a "linktitle" elementu <relation>, který má atribut "relationtype" o hodnotě "cpfrelation" nebo "resourcerelation", obsahují povolené hodnoty (viz karta Tabulka rolí), které si vzájemně odpovídají. Atribut "linktitle" může obsahovat jinou hodnotu než povoluje Tabulka rolí.
+Pravidlo:: Atributy "linkrole" a "linktitle" elementu <relation>, který má atribut "relationtype" o hodnotě "cpfrelation" nebo "resourcerelation", obsahují povolené hodnoty (viz karta Tabulka rolí), které si vzájemně odpovídají. Atribut "linktitle" může obsahovat jinou hodnotu než povoluje Tabulka rolí. Role zpracovatel (PROCESSOR) se podle profilu používá jen v inherentním popisu pro zachycení zpracovatele, mimo inherentní popis není povolena.
 Kód:: obs103
 Zdroj:: Část 8.2 a 8.2.3 profilu EAD3 MV ČR
+Popis chyby:: Atributy "linkrole" a "linktitle" elementu <relation>, který má atribut "relationtype" o hodnotě "cpfrelation" nebo "resourcerelation", obsahují nepovolené hodnoty. Případně si jejich hodnoty vzájemně neodpovídají. Případně je role zpracovatel (PROCESSOR) uvedena mimo inherentní popis.
+Aktivní:: archivní pomůcka, archivní popis, kontextový popis v balíčku
+
+[[AP2023_obs103a]]
+== obs103a
+
+[horizontal]
+
+Pravidlo:: Atributy "linkrole" a "linktitle" elementu <relation>, který má atribut "relationtype" o hodnotě "cpfrelation" nebo "resourcerelation", obsahují povolené hodnoty (viz karta Tabulka rolí), které si vzájemně odpovídají. Atribut "linktitle" může obsahovat jinou hodnotu než povoluje Tabulka rolí. V inherentním popisu je navíc povolena role zpracovatel (PROCESSOR), která se podle profilu používá jen v inherentním popisu pro zachycení zpracovatele.
+Kód:: obs103a
+Zdroj:: Část 8.2 a 8.2.3 profilu EAD3 MV ČR
 Popis chyby:: Atributy "linkrole" a "linktitle" elementu <relation>, který má atribut "relationtype" o hodnotě "cpfrelation" nebo "resourcerelation", obsahují nepovolené hodnoty. Případně si jejich hodnoty vzájemně neodpovídají.
-Aktivní:: archivní pomůcka, archivní popis, inherentní popis v balíčku, kontextový popis v balíčku
+Aktivní:: inherentní popis v balíčku
 
 [[AP2023_obs104]]
 == obs104
@@ -1177,7 +1198,7 @@ Pravidlo:: Element <relation>, který má atribut "relationtype" o hodnotě "cpf
 Kód:: obs104
 Zdroj:: Část 8.2.1 a 8.2.2 profilu EAD3 MV ČR
 Popis chyby:: Element <relation>, který má atribut "relationtype" o hodnotě "cpfrelation" nebo "resourcerelation", neobsahuje element <relationentry> a/nebo element <descriptivenote>. Případně je element <relationentry> prázdný.
-Aktivní:: archivní pomůcka, archivní popis, kontextový popis v balíčku
+Aktivní:: neaktivní
 
 [[AP2023_obs104a]]
 == obs104a
@@ -1188,7 +1209,7 @@ Pravidlo:: Element <relation>, který má atribut "relationtype" o hodnotě "cpf
 Kód:: obs104a
 Zdroj:: Část 8.2.3 profilu EAD3 MV ČR
 Popis chyby:: Element <relation>, který má atribut "relationtype" o hodnotě "cpfrelation" nebo "resourcerelation", neobsahuje element <relationentry>.
-Aktivní:: inherentní popis v balíčku
+Aktivní:: archivní pomůcka, archivní popis, inherentní popis v balíčku, kontextový popis v balíčku
 
 [[AP2023_obs105]]
 == obs105
@@ -1199,7 +1220,7 @@ Pravidlo:: Element <descriptivenote> obsahuje právě jeden element <p>, který 
 Kód:: obs105
 Zdroj:: Část 8.2.1 a 8.2.2 profilu EAD3 MV ČR
 Popis chyby:: Element <descriptivenote> neobsahuje právě jeden element <p> nebo element <p> neobsahuje právě jeden element <ptr>. Případně element <ptr> nemá atribut "target" nebo tento atribut neobsahuje požadovanou hodnotu.
-Aktivní:: archivní pomůcka, archivní popis, kontextový popis v balíčku
+Aktivní:: archivní pomůcka, archivní popis, inherentní popis v balíčku, kontextový popis v balíčku
 
 [[AP2023_obs106]]
 == obs106
@@ -1210,6 +1231,17 @@ Pravidlo:: Element <sources> obsahuje alespoň jeden element <source>. Každý e
 Kód:: obs106
 Zdroj:: Část 8.3 profilu EAD3 MV ČR
 Popis chyby:: Element <sources> neobsahuje žádný element <source> nebo element <source> nemá neprázdný atribut "id" a/nebo neobsahuje právě jeden element <objectxmlwrap>. Případně element <source> obsahuje neočekávaný element <sourceentry> nebo <descriptivenote>.
+Aktivní:: archivní pomůcka, archivní popis, inherentní popis v balíčku, kontextový popis v balíčku
+
+[[AP2023_obs107]]
+== obs107
+
+[horizontal]
+
+Pravidlo:: Atribut "audience" (možnost zveřejnění) lze uvést u elementů <archdesc>, <c>, <dao> a u elementu <relation>, který má atribut "relationtype" o hodnotě "cpfrelation" nebo "resourcerelation". U elementů <archdesc>, <dao> a <relation> má atribut hodnotu "internal". U elementu <c> má atribut hodnotu "internal" nebo "external". Hodnotu "external" lze uvést jen u jednotky popisu, jejíž nadřazená jednotka popisu není zveřejněna, tj. nejbližší nadřazený element <c> nebo <archdesc> s uvedeným atributem "audience" má hodnotu "internal".
+Kód:: obs107
+Zdroj:: Část 3.6 profilu EAD3 MV ČR
+Popis chyby:: Atribut "audience" elementu <archdesc>, <dao> nebo <relation> nemá hodnotu "internal". Případně má atribut "audience" elementu <c> hodnotu "external", přestože nadřazená jednotka popisu je zveřejněna.
 Aktivní:: archivní pomůcka, archivní popis, inherentní popis v balíčku, kontextový popis v balíčku
 
 [[AP2023_obs999]]

@@ -76,7 +76,7 @@ public class Pravidlo105 extends K06PravidloBase {
 
     @Override
     protected void kontrola() {
-        List<Element> zaklEntity = metsParser.getZakladniEntity();        
+        List<Element> zaklEntity = predpokladZakladniEntity();
         // overeni datumu uzavreni/vyrizeni
         Set<Element> povoleneZaklEntity = zaklEntity.stream().filter(ze -> vratKontrolaVystupniFormat(ze))
                 .collect(Collectors.toSet());

@@ -225,6 +225,17 @@ Zdroj:: CZDAX-PMT0105, CZDAX-PMT0106
 Popis chyby:: Atribut csip:CONTENTINFORMATIONTYPE v elementu <mets> chybí nebo má nesprávnou hodnotu.
 Aktivní:: AIP, metadatový DIP, úplný DIP, změnový SIP
 
+[[DAAIP2024_obs04]]
+== obs04
+
+[horizontal]
+
+Pravidlo:: V elementu <mets> musí atribut csip:OTHERCONTENTINFORMATIONTYPE mít hodnotu NSESSS nebo Volné soubory.
+Kód:: obs04
+Zdroj:: CZDAX-PPR0202, CZDAX-PMT0106, CZDAX-SZB0101, CZDAX-VSB0101
+Popis chyby:: Atribut csip:OTHERCONTENTINFORMATIONTYPE v elementu <mets> chybí nebo má chybnou hodnotu.
+Aktivní:: AIP, metadatový DIP, úplný DIP
+
 [[DAAIP2024_obs04a]]
 == obs04a
 
@@ -234,7 +245,7 @@ Pravidlo:: V elementu <mets> musí atribut csip:OTHERCONTENTINFORMATIONTYPE mít
 Kód:: obs04a
 Zdroj:: 4.2.1. Základní podoba balíčku, CZDAX-PPR0202, CZDAX-PMT0106, CZDAX-SZB0101, CZDAX-VSB0101
 Popis chyby:: Atribut csip:OTHERCONTENTINFORMATIONTYPE v elementu <mets> chybí nebo má chybnou hodnotu.
-Aktivní:: AIP, metadatový DIP, úplný DIP, změnový SIP
+Aktivní:: změnový SIP
 
 [[DAAIP2024_obs05]]
 == obs05
@@ -634,6 +645,9 @@ Zdroj:: CZDAX-PPR0307
 Popis chyby:: Chybí deklarovaný soubor.
 Aktivní:: AIP, metadatový DIP, úplný DIP, změnový SIP
 
+Cesta k souboru, která vede mimo adresář balíčku (absolutní cesta nebo použití `..`), je chybou.
+Takový odkaz hlásí jen toto pravidlo, ostatní kontroly souborů jej přeskočí.
+
 [[DAAIP2024_fls02]]
 == fls02
 
@@ -666,6 +680,72 @@ Kód:: fls04
 Zdroj:: CZDAX-PMD0201, CZDAP-IPF0201
 Popis chyby:: Nepodařilo se připravit kontrolu souborů ve formátu PREMIS.
 Aktivní:: změnový SIP
+
+[[DAAIP2024_fls05]]
+== fls05
+
+[horizontal]
+
+Pravidlo:: Lze zahájit kontroly správnosti souborů ve formátu EAD.
+Kód:: fls05
+Zdroj:: CZDAX-PMD0202
+Popis chyby:: Nepodařilo se připravit kontrolu souborů ve formátu EAD.
+Aktivní:: AIP, metadatový DIP, úplný DIP, změnový SIP
+
+[[DAAIP2024_fls06]]
+== fls06
+
+[horizontal]
+
+Pravidlo:: Vznik každého kontextuálního archivního popisu ve změnovém balíčku je zdokumentován událostí v souboru PREMIS.
+Kód:: fls06
+Zdroj:: CZDAP-IPM0002, CZDAX-PMP0303, CZDAX-PMP0304
+Popis chyby:: Vznik kontextuálního archivního popisu není správně zdokumentován.
+Aktivní:: změnový SIP
+
+[[DAAIP2024_fls07]]
+== fls07
+
+[horizontal]
+
+Pravidlo:: Kontrolní součty souborů odpovídají hodnotám uvedeným v METS.xml.
+Kód:: fls07
+Zdroj:: CZDAX-PMD0103, CZDAX-PMT0314, CZDAX-PMT0415, CZDAX-PMT0520
+Popis chyby:: Kontrolní součet souboru neodpovídá hodnotě uvedené v METS.xml.
+Aktivní:: AIP, metadatový DIP, úplný DIP, změnový SIP
+
+Kontroluje se každý soubor odkazovaný z fyzické strukturální mapy (mdRef v dmdSec a amdSec, file v fileSec).
+Podporované algoritmy (CHECKSUMTYPE): MD5, SHA-1, SHA-256, SHA-384, SHA-512.
+Chybějící soubor a soubor jiné než deklarované velikosti hlásí pravidlo <<DAAIP2024_fls01,fls01>>.
+
+[[DAAIP2024_fls08]]
+== fls08
+
+[horizontal]
+
+Pravidlo:: Kontrolní součty souborů uvedené v PREMIS odpovídají hodnotám uvedeným v METS.xml.
+Kód:: fls08
+Zdroj:: CZDAX-PMP0101, CZDAX-PMP0104
+Popis chyby:: Kontrolní součet souboru uvedený v PREMIS neodpovídá hodnotě uvedené v METS.xml.
+Aktivní:: AIP, metadatový DIP, úplný DIP, změnový SIP
+
+Objekt PREMIS typu soubor se k souboru váže lokálním identifikátorem rovným atributu ID elementu file nebo mdSec v METS.xml (CZDAX-PMP0102).
+Porovnává se každá fixity s algoritmem uvedeným v CHECKSUMTYPE (sha512 odpovídá SHA-512) ve všech souborech PREMIS balíčku,
+u objektu smí být uvedena jen aktuální a platná metadata (CZDAX-PMP0101).
+Kontrolní součty podle jiných algoritmů se nekontrolují.
+
+[[DAAIP2024_fls09]]
+== fls09
+
+[horizontal]
+
+Pravidlo:: Velikosti souborů uvedené v PREMIS odpovídají hodnotám uvedeným v METS.xml.
+Kód:: fls09
+Zdroj:: CZDAX-PMP0101, CZDAX-PMP0105
+Popis chyby:: Velikost souboru uvedená v PREMIS neodpovídá hodnotě uvedené v METS.xml.
+Aktivní:: AIP, metadatový DIP, úplný DIP, změnový SIP
+
+Objekt PREMIS se určuje stejně jako v pravidle <<DAAIP2024_fls08,fls08>>, kontroluje se každá velikost ve všech souborech PREMIS balíčku.
 
 
 :leveloffset: -1

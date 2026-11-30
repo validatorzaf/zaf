@@ -161,6 +161,26 @@ public class EadValidationContext
 		return profileRevision;
 	}
 
+	/**
+	 * Revize profilu je stejná nebo novější než zadaná.
+	 *
+	 * @return false, pokud revizi profilu nelze určit
+	 */
+	public boolean isProfileRevisionAtLeast(final ProfileRevision revision) {
+		ProfileRevision current = getProfileRevision();
+		return current != null && current.isAtLeast(revision);
+	}
+
+	/**
+	 * Revize profilu je starší než zadaná.
+	 *
+	 * @return false, pokud revizi profilu nelze určit
+	 */
+	public boolean isProfileRevisionOlderThan(final ProfileRevision revision) {
+		ProfileRevision current = getProfileRevision();
+		return current != null && !current.isAtLeast(revision);
+	}
+
 	public void setDescriptionRules(final DescriptionRules descRules) {
 		this.descriptionRules = descRules;
 		this.descriptionRulesDetected = true;

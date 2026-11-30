@@ -20,6 +20,8 @@ import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 import org.xml.sax.SAXException;
 
+import cz.zaf.common.exceptions.ZafException;
+import cz.zaf.common.exceptions.codes.BaseCode;
 import cz.zaf.common.xml.DFDocumentWalker;
 import cz.zaf.common.xml.NodeAggregator;
 import cz.zaf.common.xml.PositionalXMLReader;
@@ -279,7 +281,8 @@ public class MetsParser {
     public List<Element> getNodes(String nodeName) {
         List<Element> nodes = this.nodeQueryCache.get(nodeName);
         if (nodes == null) {
-            throw new RuntimeException("Element pro vyhodnocení pravidla není načten z důvodu jiné chyby, název elementu: " + nodeName);
+            // následná chyba, příčina je hlášena jiným pravidlem
+            throw new ZafException(BaseCode.NEZNAMA_CHYBA, "Element pro vyhodnocení pravidla není načten z důvodu jiné chyby, název elementu: " + nodeName);
         }
         return nodes;
 

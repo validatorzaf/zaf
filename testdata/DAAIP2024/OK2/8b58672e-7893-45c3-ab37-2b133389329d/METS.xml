@@ -32,6 +32,12 @@
            xlink:type="simple" xlink:href="metadata/descriptive/pruvodka.xml" />
   </dmdSec>
   <!-- Pokud vznikne archivní popis (kontextuální) musí být uveden s GROUPID="CONTEXTUAL" -->
+  <dmdSec ID="uuid-3c7e1f52-9a4d-4b8e-a6f0-2d5c8b1e7a94" CREATED="2023-09-06T11:21:10+01:00" STATUS="CURRENT" GROUPID="CONTEXTUAL">
+    <mdRef LOCTYPE="URL" MDTYPE="EAD" MIMETYPE="application/xml" SIZE="6221"
+           CHECKSUM="8E6C559AA94A9D0DFECC6C33E2F59069564E11A67C518CE04E911E7281BAF3B54E4DFF6226F763B3A799A495C77CE825FA51BE5E729E19AB60E3C233765CD5A4"
+           CHECKSUMTYPE="SHA-512" CREATED="2023-09-06T10:03:39+01:00"
+           xlink:type="simple" xlink:href="metadata/descriptive/EAD-CONTEXT.xml" />
+  </dmdSec>
 
   <!-- Administrativní metadata (o uchování) -->
   <amdSec>
@@ -39,7 +45,7 @@
       <!-- Muze se skladat z vice souboru, doporuceni: PREMIS.xml -->
       <mdRef LOCTYPE="URL" MDTYPE="PREMIS" MIMETYPE="application/xml"
              SIZE="16082"
-             CHECKSUM="B9EFEBD41D16B45F723519E4130E287E2EF430BA83AD0C28B46329E9E3A2F9019E6B10CD3857EA9D60FABD2B174E8C11AB51F932E838FBC486F31B98EB21763A"
+             CHECKSUM="37BA13894679571F96191CFAD7B7DC208043703E9C801F0DF1FE7AE044041E9D6A9D487E5D1FE46477D378C4D23EE752CDDE22CD831FF436D739DDE7B052E584"
              CHECKSUMTYPE="SHA-512"
              CREATED="2023-09-06T10:03:39+01:00"
              xlink:type="simple" xlink:href="metadata/preservation/PACKAGE-INFO.xml"
@@ -47,11 +53,21 @@
     </digiprovMD>
     <digiprovMD ID="uuid-358fe9ca-d9b6-4813-9a13-d1ecc1b6eb30" STATUS="CURRENT" GROUPID="PRESERVATION">
       <mdRef LOCTYPE="URL" MDTYPE="PREMIS" MIMETYPE="application/xml"
-             SIZE="4423"
-             CHECKSUM="B9EFEBD41D16B45F723519E4130E287E2EF430BA83AD0C28B46329E9E3A2F9019E6B10CD3857EA9D60FABD2B174E8C11AB51F932E838FBC486F31B98EB21763A"
+             SIZE="4448"
+             CHECKSUM="73E5735B3576FE66690B880CD97E9ADE4E6217E6F5E764D063C484EC55332F2D88812FD7060BD409B05EA7DBD310154AE6470EF79BC1CCEAA05E2D98AB1DF3D0"
              CHECKSUMTYPE="SHA-512"
              CREATED="2023-09-06T10:03:39+01:00"
              xlink:type="simple" xlink:href="metadata/preservation/PREMIS.xml"
+      />
+    </digiprovMD>
+    <!-- Druhy soubor PREMIS popisujici tyz objekt jako PREMIS.xml -->
+    <digiprovMD ID="uuid-5d2f8a1e-7c3b-4e9a-b6d4-0f1e2a3b4c5d" STATUS="CURRENT" GROUPID="PRESERVATION">
+      <mdRef LOCTYPE="URL" MDTYPE="PREMIS" MIMETYPE="application/xml"
+             SIZE="3082"
+             CHECKSUM="B12EE2748B65FF3DFE24E2609A78549A0AA781839105DCB44D3DA8861C01E387CCCC2E373D47DBC2EA1BE028AAFF36548AE31DC0CA0E0D7FDC1CAFBD2A91E782"
+             CHECKSUMTYPE="SHA-512"
+             CREATED="2024-05-14T09:00:00+01:00"
+             xlink:type="simple" xlink:href="metadata/preservation/PREMIS2.xml"
       />
     </digiprovMD>
   </amdSec>
@@ -82,7 +98,7 @@
     <fileGrp ID="uuid-a13c7fb3-caad-4505-8a3e-144fc6dca744" USE="Representations/submission">
       <file ID="uuid-440a295f-c1ed-4d85-a737-57f1042d5a37" CREATED="2023-09-06T11:21:10+01:00" MIMETYPE="application/xml"
            SIZE="17843"
-           CHECKSUM="09FA6976F18AE6DCE0C5CB4694BC8ADD8C77D769EEF3FCD8DB065B1D263D3887AD43250FD8A25E695FFCCBCACFF35D45A629B6EC79FB4C27D65DB3BD96532E2B"
+           CHECKSUM="80905947127207B83BA7C55FE245155995421C00AA99FC2A419DEC89E4E52B96443CCFE70536EE81BCBD13F6434CC4D362721B3F93F232D96EDF6B98FD7F75CD"
            CHECKSUMTYPE="SHA-512">
         <!-- Jedná se o původní původcovská metadata, která jsou předmětem LTP ochrany -->
         <FLocat LOCTYPE="URL" xlink:type="simple" xlink:href="representations/submission/data/mets.xml" />
@@ -110,8 +126,8 @@
       </div>
       <!-- Zde je limit: DMDID může být velké, obdobně ADMID -->
       <div ID="uuid-05be91e2-1ff8-4ad1-b2ba-e90e6216fb8d" LABEL="Metadata" 
-           DMDID="uuid-98564a30-1a03-4819-bea7-a8ffb56c0618"
-           ADMID="uuid-7900a1cd-5316-48c2-906a-6f236ab174d6 uuid-358fe9ca-d9b6-4813-9a13-d1ecc1b6eb30"/>
+           DMDID="uuid-98564a30-1a03-4819-bea7-a8ffb56c0618 uuid-3c7e1f52-9a4d-4b8e-a6f0-2d5c8b1e7a94"
+           ADMID="uuid-7900a1cd-5316-48c2-906a-6f236ab174d6 uuid-358fe9ca-d9b6-4813-9a13-d1ecc1b6eb30 uuid-5d2f8a1e-7c3b-4e9a-b6d4-0f1e2a3b4c5d"/>
       <div ID="uuid-fdbcda7a-1e00-40bf-9bf8-6bac88373640" LABEL="Representations">
         <fptr FILEID="uuid-a13c7fb3-caad-4505-8a3e-144fc6dca744"/>
       </div>

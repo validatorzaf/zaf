@@ -25,7 +25,7 @@ public class Rule96a extends EadRule {
 
     @Override
     protected void evalImpl() {
-    	if(ctx.getProfileRevision()!=ProfileRevision.CZ_EAD3_PROFILE_20260501) {
+    	if(!ctx.isProfileRevisionAtLeast(ProfileRevision.CZ_EAD3_PROFILE_20260501)) {
     		// applies only on newer profiles
     		return;
     	}    	

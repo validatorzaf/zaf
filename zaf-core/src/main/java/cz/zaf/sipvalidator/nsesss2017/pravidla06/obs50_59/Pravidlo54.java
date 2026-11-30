@@ -183,12 +183,53 @@ public class Pravidlo54 extends K06PravidloBase {
                 // overeni, zda ADMID vede na shodnou entitu
                 Entita entitaAdm = admIdEntityMap.get(novyOdkazMetsDiv.getADMID());
                 if (entita != entitaAdm) {
-                    nastavChybu(BaseCode.CHYBI_HODNOTA_ATRIBUTU, "Atribut ADMID vede na jinou entitu než-li DMDID",
-                                elMetsDiv);
+                    chybaAdmIdJinaEntita(novyOdkazMetsDiv, entita, entitaAdm);
                 }
             }
             entita.addOdkazMetsDiv(novyOdkazMetsDiv);
         }
+    }
+
+    /**
+     * Chyba: atributy ADMID a DMDID v elementu mets:div vedou na různé entity.
+     *
+     * Hlášení uvádí identifikátor entity z dmdSec i identifikátor z amdSec,
+     * aby bylo možné chybnou entitu snadno dohledat.
+     */
+    private void chybaAdmIdJinaEntita(OdkazMetsDiv odkazMetsDiv, Entita entitaDmd, Entita entitaAdm) {
+        String dmdId = odkazMetsDiv.getDMDID();
+        String admId = odkazMetsDiv.getADMID();
+
+        OdkazDmdSec odkazDmd = entitaDmd.odkazyDmdSec.stream()
+                .filter(o -> Objects.equals(o.getId(), dmdId))
+                .findFirst().orElse(entitaDmd.odkazyDmdSec.get(0));
+        EntityId entityId = odkazDmd.getEntityId();
+        String popisDmd = "Entita v dmdSec (DMDID: " + dmdId + ") má identifikátor "
+                + formatIdentifikator(entityId.getId());
+
+        OdkazAmdSec odkazAmd = null;
+        if (entitaAdm != null) {
+            odkazAmd = entitaAdm.odkazyAmdSec.stream()
+                    .filter(o -> Objects.equals(o.getID(), admId))
+                    .findFirst().orElse(null);
+        }
+        if (odkazAmd == null) {
+            nastavChybu(BaseCode.CHYBI_HODNOTA_ATRIBUTU,
+                    "Atribut ADMID odkazuje na neexistující element <mets:amdSec> (ADMID: " + admId + "). "
+                            + popisDmd + ".",
+                    Arrays.asList(odkazMetsDiv.getElMetsDiv(), odkazDmd.getElement()),
+                    entityId);
+        }
+        nastavChybu(BaseCode.CHYBI_HODNOTA_ATRIBUTU,
+                "Atribut ADMID vede na jinou entitu než atribut DMDID. " + popisDmd
+                        + ", transakční protokol v amdSec (ADMID: " + admId + ") má identifikátor "
+                        + formatIdentifikator(odkazAmd.getZdrojIdent()) + ".",
+                Arrays.asList(odkazMetsDiv.getElMetsDiv(), odkazDmd.getElement(), odkazAmd.getElement()),
+                entityId);
+    }
+
+    private static String formatIdentifikator(IndetifierWithSource ident) {
+        return "(hodnota: " + ident.getIdentifier() + ", zdroj: " + ident.getSource() + ")";
     }
 
     private class OdkazDmdSec {

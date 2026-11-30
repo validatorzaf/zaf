@@ -14,16 +14,18 @@ import cz.zaf.eadvalidator.ap2023.layers.obs.obs00_09.Rule03;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs00_09.Rule04;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs00_09.Rule04a;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs00_09.Rule05;
+import cz.zaf.eadvalidator.ap2023.layers.obs.obs00_09.Rule05a;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs00_09.Rule06;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs00_09.Rule07;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs00_09.Rule08;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs00_09.Rule09;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs100_109.Rule101;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs100_109.Rule103;
-import cz.zaf.eadvalidator.ap2023.layers.obs.obs100_109.Rule104;
+import cz.zaf.eadvalidator.ap2023.layers.obs.obs100_109.Rule103a;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs100_109.Rule104a;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs100_109.Rule105;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs100_109.Rule106;
+import cz.zaf.eadvalidator.ap2023.layers.obs.obs100_109.Rule107;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs10_19.Rule11;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs10_19.Rule12;
 import cz.zaf.eadvalidator.ap2023.layers.obs.obs10_19.Rule13;
@@ -120,6 +122,7 @@ public class ContentValidationLayer extends BaseValidationLayer<EadValidationCon
             Rule03.class,
             Rule04.class,
             Rule04a.class,
+            Rule05a.class,
             Rule14.class,
             Rule16.class,
             Rule18.class,
@@ -187,9 +190,10 @@ public class ContentValidationLayer extends BaseValidationLayer<EadValidationCon
             Rule99.class,
             Rule101.class,
             Rule103.class,
-            Rule104.class,
+            Rule104a.class, // dočasně místo Rule104 - povoleny slabé entity (elzasw/ead3doc#62)
             Rule105.class,
             Rule106.class,
+            Rule107.class,
             Rule999.class
     );
 
@@ -280,9 +284,10 @@ public class ContentValidationLayer extends BaseValidationLayer<EadValidationCon
             Rule99.class,
             Rule101.class,
             Rule103.class,
-            Rule104.class,
+            Rule104a.class, // dočasně místo Rule104 - povoleny slabé entity (elzasw/ead3doc#62)
             Rule105.class,
             Rule106.class,
+            Rule107.class,
             Rule999.class  // TODO: enable once all rules mark validated elements
     );
 
@@ -292,6 +297,7 @@ public class ContentValidationLayer extends BaseValidationLayer<EadValidationCon
             Rule03.class,
             Rule04.class,
             Rule04a.class,
+            Rule05a.class,
             Rule14.class,
             Rule16.class,
             Rule18.class,
@@ -358,9 +364,11 @@ public class ContentValidationLayer extends BaseValidationLayer<EadValidationCon
             Rule97.class,
             Rule98.class,
             Rule101.class,
-            Rule103.class,
+            Rule103a.class, // v inherentním popisu navíc role zpracovatel (PROCESSOR)
             Rule104a.class,
+            Rule105.class,
             Rule106.class,
+            Rule107.class,
             Rule999.class
    );
 
@@ -370,6 +378,7 @@ public class ContentValidationLayer extends BaseValidationLayer<EadValidationCon
             Rule03.class,
             Rule04.class,
             Rule04a.class,
+            Rule05a.class,
             Rule14.class,
             Rule16.class,
             Rule18.class,
@@ -436,9 +445,10 @@ public class ContentValidationLayer extends BaseValidationLayer<EadValidationCon
             Rule99.class,
             Rule101.class,
             Rule103.class,
-            Rule104.class,
+            Rule104a.class, // dočasně místo Rule104 - povoleny slabé entity (elzasw/ead3doc#62)
             Rule105.class,
             Rule106.class,
+            Rule107.class,
             Rule999.class
                         );
 

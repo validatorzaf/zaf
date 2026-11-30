@@ -13,6 +13,7 @@ import cz.zaf.common.exceptions.codes.BaseCode;
 import cz.zaf.eadvalidator.ap2023.Ap2023Constants;
 import cz.zaf.eadvalidator.ap2023.EadRule;
 import cz.zaf.eadvalidator.ap2023.profile.ProfileRevision;
+import cz.zaf.schema.ead3.Agencycode;
 import cz.zaf.schema.ead3.Archdesc;
 import cz.zaf.schema.ead3.C;
 import cz.zaf.schema.ead3.Did;
@@ -41,9 +42,7 @@ public class Rule51 extends EadRule {
 
     @Override
     protected void evalImpl() {
-        String agencyContent = ctx.getEad().getControl()
-                .getMaintenanceagency().getAgencycode().getContent();
-        String expectedPrefix = "CZ" + agencyContent;
+        String expectedPrefix = getExpectedPrefix();
 
         // Archdesc must not contain REFERENCNI_OZNACENI
         Archdesc archDesc = ctx.getEad().getArchdesc();
@@ -83,7 +82,9 @@ public class Rule51 extends EadRule {
             refMap.put(c, ref);
 
             // 1. Validate CZ + agencycode prefix
-            validatePrefix(ref, expectedPrefix, unitid);
+            if (expectedPrefix != null) {
+                validatePrefix(ref, expectedPrefix, unitid);
+            }
 
             // 2. Validate parent-child relationship
             String parentRef = (parent != null) ? refMap.get(parent) : null;
@@ -164,6 +165,25 @@ public class Rule51 extends EadRule {
     }
 
     /**
+     * Returns the expected prefix "CZ" + archive number from agencycode.
+     *
+     * Returns null when agencycode is missing or does not contain a valid
+     * archive number (9 digits). These errors are reported by obs20 and obs21,
+     * the prefix is not checked in such case.
+     */
+    private String getExpectedPrefix() {
+        Agencycode agencycode = ctx.getEad().getControl().getMaintenanceagency().getAgencycode();
+        if (agencycode == null) {
+            return null;
+        }
+        String content = agencycode.getContent();
+        if (!StringUtils.isNumeric(content) || content.length() != 9) {
+            return null;
+        }
+        return "CZ" + content;
+    }
+
+    /**
      * Validates that the ref designation starts with CZ + agencycode.
      */
     private void validatePrefix(String ref, String expectedPrefix, Unitid unitid) {
@@ -218,8 +238,7 @@ public class Rule51 extends EadRule {
         	if(EadNS.LEVEL_ITEM.equals(childLevel)) {
                 // Exception for older profiles
         		// allow also start of new group
-                if(ctx.getProfileRevision()==ProfileRevision.CZ_EAD3_PROFILE_20230601||
-                		ctx.getProfileRevision()==ProfileRevision.CZ_EAD3_PROFILE_20240301) {
+                if(ctx.isProfileRevisionOlderThan(ProfileRevision.CZ_EAD3_PROFILE_20260501)) {
                 	if(parentRef.length()<ref.length()) {
                         // prepare suffix with leading slashes
                         String suffix = ref.substring(parentRef.length());

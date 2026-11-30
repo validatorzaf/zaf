@@ -50,7 +50,7 @@ public class Rule15 extends EadRule {
             }
         }
         if (found == null) {
-        	if(ctx.getProfileRevision()!=ProfileRevision.CZ_EAD3_PROFILE_20260501) {
+        	if(!ctx.isProfileRevisionAtLeast(ProfileRevision.CZ_EAD3_PROFILE_20260501)) {
         		return;
         	}
         	
