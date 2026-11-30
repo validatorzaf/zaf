@@ -4,10 +4,10 @@
 
 [horizontal]
 
-Pravidlo:: Soubor obsahuje právě jeden kořenový element <mets:mets>.
+Pravidlo:: Datový balíček SIP obsahuje právě jeden kořenový element <mets:mets>.
 Kód:: ns1
 Zdroj:: Bod 2.1. přílohy č. 3 NSESSS.
-Popis chyby:: Chybí kořenový element datového balíčku SIP.
+Popis chyby:: Datový balíček SIP neobsahuje kořenový element <mets:mets>.
 
 == ns2
 

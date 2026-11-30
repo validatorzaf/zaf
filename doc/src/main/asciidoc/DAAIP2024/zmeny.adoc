@@ -21,7 +21,7 @@ První verze pravidel
 * Opraveno vyhodnocení celkového výsledku validace - chyba v kterékoli vrstvě kontroly (např. ve vrstvě kontroly souborů) se projeví v celkovém výsledku, dříve ji mohla zakrýt úspěšná vnořená kontrola souboru PREMIS nebo EAD spouštěná po kontrole balíčku
 * Opravena dokumentace pravidel <<DAAIP2024_obs04,obs04>> a <<DAAIP2024_obs04a,obs04a>> - doplněn chybějící popis pravidla obs04 (AIP a DIP), pravidlo obs04a se uplatní jen ve změnovém SIP
 
-== v4, 29.11.2026
+== v4, 30.11.2026
 
 * Upraveno pravidlo kod01 pro soubor METS (<<DAAIP2024_kod01,kod01>>) i pro soubory PREMIS (<<DAAIP2024_PREMIS_kod01,kod01>>) - XML deklarace bez uvedeného kódování (atribut encoding) je hlášena jako chyba pravidla (dříve neočekávaná chyba při vyhodnocení pravidla)
 * Neočekávaná chyba při vyhodnocení pravidla je v protokolu odlišena od porušení pravidla, výpis chyby začíná textem "Pravidlo nebylo možné vyhodnotit (vnitřní chyba validátoru)"
