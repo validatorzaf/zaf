@@ -39,3 +39,4 @@
 == v7 (připravovaná verze)
 
 * Změna pravidel <<NSESSS2024_wf1,wf1>> a <<NSESSS2024_kom4,kom4>> – chyba „Premature end of file“ (soubor bez kořenového elementu, např. jen s XML deklarací; u kom4 prázdný výsledek ověření PDF/A) je hlášena i s řádkem a sloupcem, např. „org.xml.sax.SAXParseException; lineNumber: 2; columnNumber: 1; Premature end of file.“ (dříve bez řádku a sloupce). Soubory XML čte vestavěná implementace JAXP v Javě místo knihovny Xerces.
+* Změna pravidel <<NSESSS2024_obs103,obs103>>, <<NSESSS2024_obs104,obs104>>, <<NSESSS2024_obs105,obs105>>, <<NSESSS2024_obs106,obs106>>, <<NSESSS2024_obs107,obs107>> a <<NSESSS2024_kom4,kom4>> – má-li chybu více dokumentů, hlásí se vždy chyba prvního z nich v pořadí v souboru (dříve se hlášený dokument mohl mezi kontrolami téhož balíčku lišit)

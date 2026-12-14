@@ -37,7 +37,7 @@ public class ValidatorDAAIP2024 implements Validator {
 	 * Shoduje se s poslední verzí v přehledu změn pravidel
 	 * (doc/src/main/asciidoc/DAAIP2024/zmeny.adoc).
 	 */
-	public static final String ZAF_RULE_VERSION = "4";
+	public static final String ZAF_RULE_VERSION = "5";
 
 	private final ValidationProfileInfo validationProfileInfo;
 	private List<String> excludeChecks = null;

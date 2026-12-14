@@ -2,6 +2,7 @@ package cz.zaf.sipvalidator.nsesss2024.pravidla06.obs100_109;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
@@ -47,7 +48,8 @@ public class Pravidlo106 extends K06PravidloBase {
         if (CollectionUtils.isEmpty(komponenty)) {
             return;
         }
-        Map<Element, Map<Integer, List<Element>>> doks = new HashMap<>();
+        // dokumenty v poradi, v jakem jsou v souboru, hlasi se tak vzdy stejna chyba (#97)
+        Map<Element, Map<Integer, List<Element>>> doks = new LinkedHashMap<>();
         for (Element komponenta : komponenty) {
             // Kontrola, zda je soucast digit dokumentu?
             Element komponentyNode = (Element) komponenta.getParentNode();

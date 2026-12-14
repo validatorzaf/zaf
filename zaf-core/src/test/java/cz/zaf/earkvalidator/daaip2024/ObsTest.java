@@ -1,8 +1,15 @@
 package cz.zaf.earkvalidator.daaip2024;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+
 import org.junit.jupiter.api.Test;
 
+import cz.zaf.common.result.RuleValidationError;
+import cz.zaf.common.result.ValidationLayerResult;
+import cz.zaf.common.result.ValidationResult;
 import cz.zaf.common.result.ValidationStatus;
+import cz.zaf.earkvalidator.ValidatorDAAIP2024;
 import cz.zaf.earkvalidator.ValidationLayers;
 import cz.zaf.earkvalidator.layers.obs.obs00_09.Rule01;
 import cz.zaf.earkvalidator.layers.obs.obs00_09.Rule02;
@@ -44,6 +51,7 @@ import cz.zaf.earkvalidator.layers.obs.obs30_39.Rule37;
 import cz.zaf.earkvalidator.layers.obs.obs30_39.Rule38;
 import cz.zaf.earkvalidator.layers.obs.obs30_39.Rule39;
 import cz.zaf.earkvalidator.profile.DAAIP2024Profile;
+import cz.zaf.validator.TestHelper;
 
 public class ObsTest extends AipValidatorTestBase {
 
@@ -1050,6 +1058,24 @@ public class ObsTest extends AipValidatorTestBase {
                 		Rule20.CODE, Rule21.CODE, Rule22.CODE, Rule23.CODE, Rule24.CODE, Rule25.CODE, Rule26.CODE, Rule27.CODE, Rule28.CODE, Rule29.CODE,
                 		Rule30.CODE, Rule31.CODE, Rule32.CODE, Rule33.CODE, Rule34.CODE, Rule35.CODE, Rule36.CODE },
                 new String[] { Rule37.CODE });
+    }
+
+    /**
+     * obs37 uvádí u neočekávaného odkazu @FILEID hodnotu ID odkazovaného elementu (#97).
+     */
+    @Test
+    void testObs_37_CHYBA08_HodnotaOdkazu() throws Exception {
+        ValidatorDAAIP2024 vdaaip = new ValidatorDAAIP2024(DAAIP2024Profile.AIP, null, null, false);
+        ValidationResult result = vdaaip.validate(TestHelper.getPath(PATH_TESTDATA
+                + "/06-KONTROLA OBSAHU/37-CHYBA08/8b58672e-7893-45c3-ab37-2b133389329d").toAbsolutePath());
+        RuleValidationError err = null;
+        for (ValidationLayerResult vlr : result.getValidationLayerResults()) {
+            if (vlr.getValidationType() == ValidationLayers.OBSAH) {
+                err = vlr.getPravidlo(Rule37.CODE);
+            }
+        }
+        assertNotNull(err, "Chybí chyba pravidla " + Rule37.CODE);
+        assertEquals("Neočekávaná hodnota @FILEID: uuid-a13c7fb3-caad-4505-8a3e-144fc6dca744", err.getVypisChyby());
     }
 
     @Test

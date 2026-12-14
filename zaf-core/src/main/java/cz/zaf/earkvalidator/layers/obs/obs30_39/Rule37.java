@@ -1,9 +1,8 @@
 package cz.zaf.earkvalidator.layers.obs.obs30_39;
 
-import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -16,6 +15,8 @@ import cz.zaf.earkvalidator.eark.ValidatorId;
 import cz.zaf.schema.mets_1_12_1.AmdSecType;
 import cz.zaf.schema.mets_1_12_1.DivType;
 import cz.zaf.schema.mets_1_12_1.DivType.Fptr;
+import cz.zaf.schema.mets_1_12_1.FileGrpType;
+import cz.zaf.schema.mets_1_12_1.FileType;
 import cz.zaf.schema.mets_1_12_1.MdSecType;
 import cz.zaf.schema.mets_1_12_1.MetsType.FileSec;
 import cz.zaf.schema.mets_1_12_1.MetsType.FileSec.FileGrp;
@@ -190,7 +191,8 @@ public class Rule37 extends AipRule {
 	private void checkRepresentationsDiv(DivType div) {
 		FileSec fileSec = ctx.getMets().getFileSec();
 
-		Set<FileGrp> fileGrps = new HashSet<>();
+		// poradi jako v mets/fileSec, hlasi se tak vzdy stejna chyba (#97)
+		Set<FileGrp> fileGrps = new LinkedHashSet<>();
 		if(fileSec!=null) {
 			for (FileGrp grp : fileSec.getFileGrp()) {
 				String use = grp.getUSE();
@@ -232,7 +234,7 @@ public class Rule37 extends AipRule {
 		for(Fptr fptr: fptrs) {
 			Object fileRef = fptr.getFILEID();
 			if(!fileGrps.remove(fileRef)) {
-				throw new ZafException(BaseCode.CHYBNA_HODNOTA_ATRIBUTU, "Neočekávaná hodnota @FILEID: "+fileRef, ctx.formatMetsPosition(fptr));
+				throw new ZafException(BaseCode.CHYBNA_HODNOTA_ATRIBUTU, "Neočekávaná hodnota @FILEID: "+formatIdRef(fileRef), ctx.formatMetsPosition(fptr));
 			}			
 		}
 		// Kontrola z druhe strany
@@ -299,7 +301,8 @@ public class Rule37 extends AipRule {
 		}
 		// check DMDSec
 		List<MdSecType> dmdSecs = ctx.getMets().getDmdSec();
-		Set<Object> dmdRefs = div.getDMDID().stream().collect(Collectors.toSet());
+		// poradi odkazu jako v atributu DMDID, hlasi se tak vzdy stejna chyba (#97)
+		Set<Object> dmdRefs = new LinkedHashSet<>(div.getDMDID());
 		for(MdSecType dmdSec: dmdSecs) {
 			if(!dmdRefs.contains(dmdSec)) {
 				throw new ZafException(BaseCode.CHYBNA_HODNOTA_ATRIBUTU, "Nenalezen atribut DMDID v mets/structMap/div/div odkazujici na:"+dmdSec.getID(), ctx.formatMetsPosition(div));
@@ -309,14 +312,15 @@ public class Rule37 extends AipRule {
 			// dohledani druheho smeru
 			for(Object obj: dmdRefs) {
 				if(!dmdSecs.contains(obj)) {
-					throw new ZafException(BaseCode.CHYBNA_HODNOTA_ATRIBUTU, "V atributy DMDID v mets/structMap/div/div je neplatný odkaz odkazujici na:"+obj, ctx.formatMetsPosition(div));
+					throw new ZafException(BaseCode.CHYBNA_HODNOTA_ATRIBUTU, "V atributy DMDID v mets/structMap/div/div je neplatný odkaz odkazujici na:"+formatIdRef(obj), ctx.formatMetsPosition(div));
 				}
 			}
 		}
 
 		// check AMDSec
 		List<AmdSecType> amdSecs = ctx.getMets().getAmdSec();
-		Set<MdSecType> adms = new HashSet<>();
+		// poradi jako v mets/amdSec, hlasi se tak vzdy stejna chyba (#97)
+		Set<MdSecType> adms = new LinkedHashSet<>();
 		// Collect all administrative metadata
 		for(AmdSecType amdSec: amdSecs) {
 			adms.addAll(amdSec.getDigiprovMD());
@@ -324,7 +328,8 @@ public class Rule37 extends AipRule {
 			adms.addAll(amdSec.getSourceMD());
 			adms.addAll(amdSec.getTechMD());
 		}
-		Set<Object> amdRefs = div.getADMID().stream().collect(Collectors.toSet());
+		// poradi odkazu jako v atributu ADMID, hlasi se tak vzdy stejna chyba (#97)
+		Set<Object> amdRefs = new LinkedHashSet<>(div.getADMID());
 		for(MdSecType amdSec: adms) {
 			if(!amdRefs.contains(amdSec)) {
 				throw new ZafException(BaseCode.CHYBNA_HODNOTA_ATRIBUTU, "Nenalezen atribut AMDID v mets/structMap/div/div odkazujici na:"+amdSec.getID(), ctx.formatMetsPosition(div));
@@ -334,11 +339,37 @@ public class Rule37 extends AipRule {
 			// dohledani druheho smeru
 			for(Object obj: amdRefs) {
 				if(!adms.contains(obj)) {
-					throw new ZafException(BaseCode.CHYBNA_HODNOTA_ATRIBUTU, "V atributy AMDID v mets/structMap/div/div je neplatný odkaz odkazujici na:"+obj, ctx.formatMetsPosition(div));
+					throw new ZafException(BaseCode.CHYBNA_HODNOTA_ATRIBUTU, "V atributy AMDID v mets/structMap/div/div je neplatný odkaz odkazujici na:"+formatIdRef(obj), ctx.formatMetsPosition(div));
 				}
 			}
 		}
 		
+	}
+
+	/**
+	 * Vrati hodnotu atributu ID elementu, na ktery vede odkaz (IDREF).
+	 *
+	 * Odkaz je JAXB objekt odkazovaneho elementu, jeho toString() uvadi
+	 * interni oznaceni objektu, ktere se mezi kontrolami lisi (#97).
+	 */
+	private String formatIdRef(Object ref) {
+		if (ref instanceof FileGrpType fileGrp) {
+			return fileGrp.getID();
+		}
+		if (ref instanceof FileType file) {
+			return file.getID();
+		}
+		if (ref instanceof MdSecType mdSec) {
+			return mdSec.getID();
+		}
+		if (ref instanceof AmdSecType amdSec) {
+			return amdSec.getID();
+		}
+		if (ref instanceof DivType div) {
+			return div.getID();
+		}
+		// jiny element s atributem ID, uvede se jeho umisteni
+		return ctx.formatMetsPosition(ref);
 	}
 
 

@@ -2,6 +2,7 @@ package cz.zaf.sipvalidator.nsesss2017.pravidla06.obs100_109;
 
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
@@ -117,7 +118,8 @@ public class Pravidlo107 extends K06PravidloBase {
         
         // Ulozeni nejvyssich verzi
         // Struktura obsahuje: Dokument, Pozice, Komponenta s nejvyssi verzi
-        Map<Element, Map<Integer, Element>> doks = new HashMap<>();
+        // dokumenty v poradi, v jakem jsou v souboru, hlasi se tak vzdy stejna chyba (#97)
+        Map<Element, Map<Integer, Element>> doks = new LinkedHashMap<>();
         for (Element komponenta : komponenty) {
             // Kontrola, zda je soucast digit dokumentu?
             Element komponentyNode = (Element) komponenta.getParentNode();

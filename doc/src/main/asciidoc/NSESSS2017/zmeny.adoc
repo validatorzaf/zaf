@@ -36,3 +36,4 @@
 == v8 (připravovaná verze)
 
 * Změna pravidel wf1 a <<kom4>> - chyba "Premature end of file" (soubor bez kořenového elementu, např. jen s XML deklarací; u kom4 prázdný výsledek ověření PDF/A) je hlášena i s řádkem a sloupcem, např. "org.xml.sax.SAXParseException; lineNumber: 2; columnNumber: 1; Premature end of file." (dříve bez řádku a sloupce). Soubory XML čte vestavěná implementace JAXP v Javě místo knihovny Xerces.
+* Změna pravidel <<obs103>>, <<obs104>>, <<obs105>>, <<obs106>>, <<obs107>> a <<kom4>> - má-li chybu více dokumentů, hlásí se vždy chyba prvního z nich v pořadí v souboru (dříve se hlášený dokument mohl mezi kontrolami téhož balíčku lišit)
