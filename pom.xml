@@ -195,16 +195,6 @@
         </profile>
 
     </profiles>
-    <repositories>
-        <repository>
-            <id>OSGeo</id>
-            <url>https://repo.osgeo.org/repository/release/</url>
-        </repository>
-        <repository>
-            <id>Geo solutions</id>
-            <url>http://maven.geo-solutions.it</url>
-        </repository>
-    </repositories>
     <scm>
         <connection>scm:git:ssh://gitlab.lightcomp.cz/zaf/zaf.git</connection>
         <developerConnection>scm:git:ssh://git@gitlab.lightcomp.cz/zaf/zaf.git</developerConnection>

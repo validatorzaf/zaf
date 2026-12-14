@@ -11,7 +11,6 @@
 
     <properties>
         <xjcDirectory>${project.build.directory}/generated-sources/xjc</xjcDirectory>
-        <geotools.version>29.1</geotools.version>
     </properties>
 
     <dependencies>
@@ -132,6 +131,11 @@
             <groupId>jakarta.activation</groupId>
             <artifactId>jakarta.activation-api</artifactId>
         </dependency>
+        <!-- jakarta.annotation.Nonnull v EAD Rule42 (#91) -->
+        <dependency>
+            <groupId>jakarta.annotation</groupId>
+            <artifactId>jakarta.annotation-api</artifactId>
+        </dependency>
         <!-- Implementace JAXB: distribuce org.glassfish.jaxb, kterou prinasi i Tika.
              Ne com.sun.xml.bind:jaxb-impl - obsahuje stejne tridy (#87). -->
         <dependency>
@@ -139,10 +143,11 @@
             <artifactId>jaxb-runtime</artifactId>
             <scope>runtime</scope>
         </dependency>
+        <!-- JTS (WKBReader) v EAD Rule89 (#90) -->
         <dependency>
-            <groupId>org.geotools</groupId>
-            <artifactId>gt-geojson</artifactId>
-            <version>${geotools.version}</version>
+            <groupId>org.locationtech.jts</groupId>
+            <artifactId>jts-core</artifactId>
+            <version>1.19.0</version>
         </dependency>
     </dependencies>
 
