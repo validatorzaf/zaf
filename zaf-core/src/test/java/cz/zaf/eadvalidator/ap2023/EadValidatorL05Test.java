@@ -543,6 +543,42 @@ public class EadValidatorL05Test extends EadValidatorTestBase {
     }
 
     @Test
+    void testObs_07_chyba05() {
+        // text a vnořený element v <date>
+        testPomucka("05-KONTROLA OBSAHU/007_chyba5.xml",
+                ValidationStatus.ERROR,
+                new String[]{Rule01.CODE, Rule02.CODE, Rule03.CODE, Rule04.CODE, Rule05.CODE, Rule06.CODE,
+                    Rule60.CODE, Rule61.CODE, Rule62.CODE, Rule63.CODE, Rule64.CODE, Rule65.CODE, Rule66.CODE, Rule67.CODE, Rule68.CODE, Rule69.CODE, Rule72.CODE},
+                new String[]{Rule07.CODE});
+    }
+
+    /**
+     * obs7, obs8, obs9: hlášení uvádí název vnořeného elementu, ne označení objektu JAXBElement,
+     * prázdný element &lt;date&gt; je hlášen jako prázdná hodnota.
+     */
+    @Test
+    void testObs_07_09_vypisChyby() {
+        String vnorenyAbbr = "Chybná hodnota elementu, obsahuje vnořený element <abbr>.";
+        assertObsVypisChyby("05-KONTROLA OBSAHU/007_chyba4.xml", Rule07.CODE, vnorenyAbbr);
+        assertObsVypisChyby("05-KONTROLA OBSAHU/008_chyba4.xml", Rule08.CODE, vnorenyAbbr);
+        assertObsVypisChyby("05-KONTROLA OBSAHU/009_chyba4.xml", Rule09.CODE, vnorenyAbbr);
+        assertObsVypisChyby("05-KONTROLA OBSAHU/007_chyba5.xml", Rule07.CODE,
+                "Chybná hodnota elementu, obsahuje vnořený element <emph>.");
+        assertObsVypisChyby("05-KONTROLA OBSAHU/007_chyba3.xml", Rule07.CODE, "Prázdná hodnota elementu.");
+    }
+
+    private void assertObsVypisChyby(String path, String ruleCode, String vypisChyby) {
+        ValidationLayerResult vlr = validateEad(PATH_TESTDATA + "/" + path,
+                AP2023Profile.FINDING_AID,
+                ValidationLayers.OBSAH);
+        RuleValidationError err = vlr.getPravidlo(ruleCode);
+        assertNotNull(err, path);
+        assertEquals(BaseCode.CHYBNA_HODNOTA_ELEMENTU, err.getKodChyby(), path);
+        assertEquals(vypisChyby, err.getVypisChyby(), path);
+        assertTrue(err.getMistoChyby().endsWith("element: <ead:date>"), () -> path + ": " + err.getMistoChyby());
+    }
+
+    @Test
     void testObs_11_chyba02() {
         testPomucka("05-KONTROLA OBSAHU/011_chyba2.xml",
                 ValidationStatus.ERROR,

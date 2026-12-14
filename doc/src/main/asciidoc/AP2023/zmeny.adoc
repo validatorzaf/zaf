@@ -73,3 +73,4 @@
 == v9, 14.12.2026
 
 * Upraveno pravidlo <<AP2023_kod1>> - prázdný soubor a soubor jen s bílými znaky (mezery, tabulátory, konce řádků) mají vlastní hlášení "Soubor je prázdný." a "Soubor obsahuje jen bílé znaky" (dříve hlášeny jako XML deklarace bez uvedeného kódování); u souboru bez deklarace kódování v jiném kódování než UTF-8 uvádí hlášení "Deklarované kódování: neuvedeno." (dříve "null")
+* Upravena pravidla <<AP2023_obs7>>, <<AP2023_obs8>> a <<AP2023_obs9>> - obsahuje-li element <date> vnořený element (např. <abbr>), uvádí hlášení jeho název: "Chybná hodnota elementu, obsahuje vnořený element <abbr>." (dříve vnitřní označení objektu validátoru, které se mezi kontrolami lišilo); prázdný element <date> je hlášen jako "Prázdná hodnota elementu." shodně s elementem obsahujícím jen bílé znaky (dříve "Chybná hodnota elementu.")
