@@ -43,7 +43,7 @@ public class SchemaResourceLoader {
 	 * If schema is not loaded try to load shared resource
 	 * @param resource
 	 * @return
-	 * @throws Throw IllegalStateException if cannot load schema
+	 * @throws IllegalStateException if cannot load schema
 	 */
 	public static Schema get(String resource) {
 		return schemaCache.computeIfAbsent(resource, SchemaResourceLoader::loadSchema);

@@ -22,8 +22,25 @@ public class EncodingDetector {
 	public static class Result {
 		
 		boolean bom = false;
+		private boolean emptyFile = false;
+		private boolean onlyWhitespace = false;
 		private String schemaEncoding;
 		private String detectedEncoding;
+
+		/**
+		 * Soubor nema zadny obsah (velikost 0 bajtu), kodovani se nezjistuje.
+		 */
+		public boolean isEmptyFile() {
+			return emptyFile;
+		}
+
+		/**
+		 * Soubor obsahuje jen bile znaky XML (mezera, tabulator, konec radku),
+		 * kodovani se nezjistuje.
+		 */
+		public boolean isOnlyWhitespace() {
+			return onlyWhitespace;
+		}
 
 		public boolean hasBom() {
 			return bom;
@@ -53,6 +70,15 @@ public class EncodingDetector {
 
 	public static Result detect(Path inputFile, boolean allowBom) throws IOException, XMLStreamException, FactoryConfigurationError {
 		Result result = new Result();
+		// prazdny soubor nema XML deklaraci ani znaky, z nichz by slo kodovani zjistit (#98, #99)
+		if (Files.size(inputFile) == 0) {
+			result.emptyFile = true;
+			return result;
+		}
+		if (containsOnlyWhitespace(inputFile)) {
+			result.onlyWhitespace = true;
+			return result;
+		}
 		
 		try (InputStream is = Files.newInputStream(inputFile)) {
 
@@ -100,4 +126,18 @@ public class EncodingDetector {
         return result;		
 	}
 
+	/**
+	 * Zjisti, zda soubor obsahuje jen bile znaky XML (mezera, tabulator, konec radku).
+	 */
+	private static boolean containsOnlyWhitespace(Path inputFile) throws IOException {
+		try (InputStream is = new BufferedInputStream(Files.newInputStream(inputFile))) {
+			int b;
+			while ((b = is.read()) != -1) {
+				if (b != ' ' && b != '\t' && b != '\r' && b != '\n') {
+					return false;
+				}
+			}
+		}
+		return true;
+	}
 }

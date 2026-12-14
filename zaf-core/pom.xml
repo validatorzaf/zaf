@@ -11,7 +11,6 @@
 
     <properties>
         <xjcDirectory>${project.build.directory}/generated-sources/xjc</xjcDirectory>
-        <geotools.version>29.1</geotools.version>
     </properties>
 
     <dependencies>
@@ -56,11 +55,6 @@
         <dependency>
             <groupId>org.glassfish.jaxb</groupId>
             <artifactId>txw2</artifactId>        	
-        </dependency>		
-        <dependency>
-            <groupId>org.apache.pdfbox</groupId>
-            <artifactId>pdfbox</artifactId>
-            <version>3.0.2</version>
         </dependency>
         <dependency>
             <groupId>org.apache.tika</groupId>
@@ -69,6 +63,13 @@
         <dependency>
             <groupId>org.apache.tika</groupId>
             <artifactId>tika-parsers-standard-package</artifactId>
+            <exclusions>
+                <!-- JCL zajistuje jcl-over-slf4j z Tiky, commons-logging obsahuje stejne tridy (#88) -->
+                <exclusion>
+                    <groupId>commons-logging</groupId>
+                    <artifactId>commons-logging</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
         <!-- Tika depdendecies to eliminate warnings -->
         <dependency>
@@ -104,17 +105,6 @@
             <scope>test</scope>
         </dependency>
         <dependency>
-            <groupId>xerces</groupId>
-            <artifactId>xercesImpl</artifactId>
-            <version>2.12.2</version>
-            <exclusions>
-                <exclusion>
-                    <groupId>xml-apis</groupId>
-                    <artifactId>xml-apis</artifactId>
-                </exclusion>				
-            </exclusions>
-        </dependency>
-        <dependency>
             <groupId>org.apache.httpcomponents.client5</groupId>
             <artifactId>httpclient5</artifactId>
         </dependency>
@@ -130,15 +120,23 @@
             <groupId>jakarta.activation</groupId>
             <artifactId>jakarta.activation-api</artifactId>
         </dependency>
+        <!-- jakarta.annotation.Nonnull v EAD Rule42 (#91) -->
         <dependency>
-            <groupId>com.sun.xml.bind</groupId>
-            <artifactId>jaxb-impl</artifactId>
+            <groupId>jakarta.annotation</groupId>
+            <artifactId>jakarta.annotation-api</artifactId>
+        </dependency>
+        <!-- Implementace JAXB: distribuce org.glassfish.jaxb, kterou prinasi i Tika.
+             Ne com.sun.xml.bind:jaxb-impl - obsahuje stejne tridy (#87). -->
+        <dependency>
+            <groupId>org.glassfish.jaxb</groupId>
+            <artifactId>jaxb-runtime</artifactId>
             <scope>runtime</scope>
         </dependency>
+        <!-- JTS (WKBReader) v EAD Rule89 (#90) -->
         <dependency>
-            <groupId>org.geotools</groupId>
-            <artifactId>gt-geojson</artifactId>
-            <version>${geotools.version}</version>
+            <groupId>org.locationtech.jts</groupId>
+            <artifactId>jts-core</artifactId>
+            <version>1.19.0</version>
         </dependency>
     </dependencies>
 
@@ -305,27 +303,20 @@
                     </execution>
                 </executions>
                 <dependencies>
-                    <!-- Following dependency fixes the problem: 
-                        DTD factory class org.apache.xerces.impl.dv.dtd.DTDDVFactoryImpl does not extend from DTDDVFactory.
-                        This is cauesed by newer xerces used for library.
+                    <!-- Xerces 2.12.0 pro XJC. Opravuje chybu
+                        "DTD factory class org.apache.xerces.impl.dv.dtd.DTDDVFactoryImpl does not extend from DTDDVFactory",
+                        zpusobenou novejsim Xerces v knihovnach (build na Linuxu, cb0239e5 a d58c7a20).
                     -->
                     <dependency>
                         <groupId>xerces</groupId>
                         <artifactId>xercesImpl</artifactId>
                         <version>2.12.0</version>
-                        <exclusions>
-                            <exclusion>
-                                <groupId>xerces</groupId>
-                                <artifactId>xercesImpl</artifactId>
-                            </exclusion>
-                        </exclusions>
                     </dependency>
                 </dependencies>				
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-dependency-plugin</artifactId>
-                <version>3.1.2</version>
                 <executions>
                     <execution>
                         <id>include-verapdf-app</id>
@@ -353,7 +344,6 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-resources-plugin</artifactId>
-                <version>3.3.1</version>
                 <configuration>
                     <includeEmptyDirs>true</includeEmptyDirs>
                 </configuration>
@@ -446,11 +436,11 @@
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-javadoc-plugin</artifactId>
-                        <version>3.6.3</version>
+                        <!-- sourcepath se neuvadi: plugin pouzije vsechny zdrojove adresare
+                             vcetne generovanych z XSD, generovane balicky vynecha excludePackageNames (#96) -->
                         <configuration>
                             <skip>false</skip>
                             <excludePackageNames>cz.zaf.schema.*</excludePackageNames>
-                            <sourcepath>${project.basedir}/src/main/java:${project.build.directory}/generated-sources/validacesip:${project.build.directory}/generated-sources/validace_v1</sourcepath>
                         </configuration>
                     </plugin>			
                 </plugins>

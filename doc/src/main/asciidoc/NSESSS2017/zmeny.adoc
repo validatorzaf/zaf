@@ -27,8 +27,15 @@
  * Přesun pravidel pro kontrolu komponent do samostatné vrstvy: <<kom1>> (dříve obs48), <<kom2>> (dříve obs47),
    <<kom3>> (dříve obs45), <<kom4>> (dříve obs99)
 
-== v7, 29.11.2026
+== v7, 30.11.2026
 
 * Změna pravidla <<obs54>> - hlášení neshody atributů ADMID a DMDID v elementu <mets:div> uvádí hodnotu DMDID s identifikátorem entity v dmdSec a hodnotu ADMID s identifikátorem transakčního protokolu v amdSec, místem chyby jsou i oba odkazované elementy a k chybě je připojena identifikace entity; atribut ADMID odkazující na neexistující element <mets:amdSec> je hlášen samostatně
 * Změna pravidel <<obs105>> a <<obs107>> - nejsou-li načteny žádné základní entity, hlásí pravidla shodně s ostatními pravidly chybu "Chybí základní entita/entity. Předpokladem kontroly je existence alespoň jedné základní entity." (dříve neočekávaná chyba při vyhodnocení pravidla)
 * Neočekávaná chyba při vyhodnocení pravidla je v protokolu odlišena od porušení pravidla, výpis chyby začíná textem "Pravidlo nebylo možné vyhodnotit (vnitřní chyba validátoru)"
+
+== v8 (připravovaná verze)
+
+* Změna pravidel wf1 a <<kom4>> - chyba "Premature end of file" (soubor bez kořenového elementu, např. jen s XML deklarací; u kom4 prázdný výsledek ověření PDF/A) je hlášena i s řádkem a sloupcem, např. "org.xml.sax.SAXParseException; lineNumber: 2; columnNumber: 1; Premature end of file." (dříve bez řádku a sloupce). Soubory XML čte vestavěná implementace JAXP v Javě místo knihovny Xerces.
+* Změna pravidel <<obs103>>, <<obs104>>, <<obs105>>, <<obs106>>, <<obs107>> a <<kom4>> - má-li chybu více dokumentů, hlásí se vždy chyba prvního z nich v pořadí v souboru (dříve se hlášený dokument mohl mezi kontrolami téhož balíčku lišit)
+* Změna pravidla kod1 - chybějící XML deklarace nebo XML deklarace bez uvedeného kódování (atribut "encoding") v souboru mets.xml je hlášena jako chyba pravidla, stejně jako prázdný soubor mets.xml nebo soubor jen s bílými znaky (dříve neočekávaná chyba při vyhodnocení pravidla)
+* Změna pravidla kod1 - u souboru mets.xml bez deklarace kódování v jiném kódování než UTF-8 uvádí hlášení "Deklarované kódování: neuvedeno." (dříve "null")

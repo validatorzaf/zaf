@@ -29,7 +29,7 @@ public class ValidatorAp2023 implements Validator, ValidationProfileInfo {
      * Shoduje se s poslední verzí v přehledu změn pravidel
      * (doc/src/main/asciidoc/AP2023/zmeny.adoc).
      */
-    public static final String ZAF_RULE_VERSION = "8";
+    public static final String ZAF_RULE_VERSION = "9";
 
     private ValidationSubprofile profilValidace = null;
 	private List<String> excludeChecks = null;

@@ -6,7 +6,7 @@ public class ValidatorId {
 	static private  Pattern ID_PATTERN = Pattern.compile("^uuid-[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$");
 
 	/**
-	 * Format of ID, expected format: uuid-<UUID>
+	 * Format of ID, expected format: {@code uuid-<UUID>}
 	 * @param id
 	 * @return
 	 */

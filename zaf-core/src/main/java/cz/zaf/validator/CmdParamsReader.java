@@ -378,9 +378,7 @@ public class CmdParamsReader {
 	}
 
 	/**
-	 * Static method to print help
-	 * 
-	 * @param output Output stream to print help.
+	 * Print help to the output stream
 	 */
     protected void printUsage() {    	
         output.println(messages.getOrDefault("cmd.help.command", "CmdValidator [switches] <path>"));

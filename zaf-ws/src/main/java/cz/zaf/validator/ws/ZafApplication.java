@@ -29,6 +29,13 @@ public class ZafApplication {
 		// closes the connection and the client does not receive the response
 		// with error 413 (Content Too Large)
 		props.put("server.tomcat.max-swallow-size", "-1");
+		// Keep the JSON property order of the REST API (declaration order, as with Jackson 2);
+		// Jackson 3 sorts properties alphabetically by default
+		props.put("spring.jackson.mapper.sort-properties-alphabetically", "false");
+		// OpenAPI description and Swagger UI are part of the service; set explicitly,
+		// otherwise springdoc warns at startup that they are enabled by default
+		props.put("springdoc.api-docs.enabled", "true");
+		props.put("springdoc.swagger-ui.enabled", "true");
 		app.setDefaultProperties(props);
 		app.run(args);
 	}

@@ -10,6 +10,7 @@ import org.slf4j.LoggerFactory;
 
 import cz.zaf.common.exceptions.ZafException;
 import cz.zaf.common.exceptions.codes.BaseCode;
+import cz.zaf.common.result.RuleValidationError;
 import cz.zaf.common.result.ValidationLayerResult;
 import cz.zaf.common.result.ValidationResult;
 import cz.zaf.common.result.ValidationResultImpl;
@@ -104,5 +105,30 @@ public class PremisValidatorTestBase {
         fail(sb.toString());		
 				
 				
+	}
+
+	/**
+	 * Zvaliduje soubor PREMIS a vrátí chybu pravidla na dané úrovni kontroly, nebo null.
+	 */
+	public RuleValidationError validateRule(String inputPath,
+			ValidationLayers validationType,
+			PremisProfile premisProfile,
+			String ruleCode) {
+		ValidatorTestContext vtx = new ValidatorTestContext(inputPath);
+		ValidationResult result = vtx.getValidationResult();
+		try {
+			Path absPath = TestHelper.getPath(inputPath).toAbsolutePath();
+			PremisValidationContext premisCtx = new PremisValidationContext(absPath);
+			ValidatorPremisInner<ValidatorTestContext> validator = new ValidatorPremisInner<>(inputPath, premisCtx, premisProfile);
+			validator.validate(vtx, inputPath);
+		} catch (Exception e) {
+			throw new ZafException(BaseCode.CHYBA, "Error to run validate", e);
+		}
+		for (ValidationLayerResult vlr : result.getValidationLayerResults()) {
+			if (vlr.getValidationType() == validationType) {
+				return vlr.getPravidlo(ruleCode);
+			}
+		}
+		return null;
 	}
 }

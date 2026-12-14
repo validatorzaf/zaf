@@ -147,7 +147,7 @@ public class FileOps {
      * 
      * Directory can contain other directories or files. 
      * @param zipFile
-     * @param expectedFileName
+     * @param expectedDirectoryName
      * @return
      */
     public static boolean containsSingleDirectory(ZipFile zipFile, String expectedDirectoryName) {
