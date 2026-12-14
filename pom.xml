@@ -132,6 +132,8 @@
                                 <bannedDependencies>
                                     <excludes>
                                         <exclude>com.sun.xml.bind:*</exclude>
+                                        <!-- XML se cte implementaci JAXP z JDK, Xerces by ji nahradil v cele aplikaci (#93) -->
+                                        <exclude>xerces:xercesImpl</exclude>
                                     </excludes>
                                 </bannedDependencies>
                             </rules>

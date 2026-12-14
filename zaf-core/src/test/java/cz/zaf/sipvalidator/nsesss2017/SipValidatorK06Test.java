@@ -3297,6 +3297,13 @@ public class SipValidatorK06Test extends SipValidatorTestBase {
     }
 
     @Test
+    void testK06_108_OK13() {
+        testPackageK06("108-OK13", null, ZakladniProfilValidace.PREJIMKA,
+                       new String[] { Pravidlo108.OBS108 },
+                       new String[] {});
+    }
+
+    @Test
     void testK06_108_chyba01() {
         testPackageK06("108-chyba1", null, ZakladniProfilValidace.PREJIMKA,
                        new String[] { },
@@ -3376,6 +3383,13 @@ public class SipValidatorK06Test extends SipValidatorTestBase {
     @Test
     void testK06_108_chyba12() {
         testPackageK06("108-chyba12", null, ZakladniProfilValidace.PREJIMKA,
+                       new String[] {},
+                       new String[] { Pravidlo108.OBS108 });
+    }
+
+    @Test
+    void testK06_108_chyba13() {
+        testPackageK06("108-chyba13", null, ZakladniProfilValidace.PREJIMKA,
                        new String[] {},
                        new String[] { Pravidlo108.OBS108 });
     }
