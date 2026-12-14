@@ -314,27 +314,20 @@
                     </execution>
                 </executions>
                 <dependencies>
-                    <!-- Following dependency fixes the problem: 
-                        DTD factory class org.apache.xerces.impl.dv.dtd.DTDDVFactoryImpl does not extend from DTDDVFactory.
-                        This is cauesed by newer xerces used for library.
+                    <!-- Xerces 2.12.0 pro XJC. Opravuje chybu
+                        "DTD factory class org.apache.xerces.impl.dv.dtd.DTDDVFactoryImpl does not extend from DTDDVFactory",
+                        zpusobenou novejsim Xerces v knihovnach (build na Linuxu, cb0239e5 a d58c7a20).
                     -->
                     <dependency>
                         <groupId>xerces</groupId>
                         <artifactId>xercesImpl</artifactId>
                         <version>2.12.0</version>
-                        <exclusions>
-                            <exclusion>
-                                <groupId>xerces</groupId>
-                                <artifactId>xercesImpl</artifactId>
-                            </exclusion>
-                        </exclusions>
                     </dependency>
                 </dependencies>				
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-dependency-plugin</artifactId>
-                <version>3.1.2</version>
                 <executions>
                     <execution>
                         <id>include-verapdf-app</id>
@@ -362,7 +355,6 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-resources-plugin</artifactId>
-                <version>3.3.1</version>
                 <configuration>
                     <includeEmptyDirs>true</includeEmptyDirs>
                 </configuration>
@@ -455,7 +447,6 @@
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-javadoc-plugin</artifactId>
-                        <version>3.6.3</version>
                         <configuration>
                             <skip>false</skip>
                             <excludePackageNames>cz.zaf.schema.*</excludePackageNames>
