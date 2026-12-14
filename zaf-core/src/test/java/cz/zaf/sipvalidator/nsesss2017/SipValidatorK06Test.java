@@ -2946,6 +2946,21 @@ public class SipValidatorK06Test extends SipValidatorTestBase {
                        new String[] { Pravidlo103.OBS103 });
     }
 
+    /**
+     * obs103 hlásí při více chybných dokumentech vždy první dokument v pořadí v souboru (#97).
+     */
+    @Test
+    void testK06_103_PrvniChybnyDokument() {
+        for (String path : new String[] { "68-OK4", "28-OK5" }) {
+            RuleValidationError err = validatePackage(PATH_DATA_K06 + "/" + path, LoadType.LT_DIR,
+                    ZakladniProfilValidace.PREJIMKA, TypUrovenKontroly.OBSAHOVA)
+                    .getPravidlo(Pravidlo103.OBS103);
+            assertTrue(err != null, () -> path + ": chybí chyba pravidla " + Pravidlo103.OBS103);
+            assertTrue(err.getMistoChyby().startsWith("Řádek 197:39"), () -> path + ": " + err.getMistoChyby());
+            assertEquals("identifikator_dokumentu_05", err.getEntityIds().get(0).getId().getIdentifier(), path);
+        }
+    }
+
     @Test
     void testK06_104_OK01() {
         testPackageK06("104-OK1", null, ZakladniProfilValidace.PREJIMKA,
@@ -3297,6 +3312,13 @@ public class SipValidatorK06Test extends SipValidatorTestBase {
     }
 
     @Test
+    void testK06_108_OK13() {
+        testPackageK06("108-OK13", null, ZakladniProfilValidace.PREJIMKA,
+                       new String[] { Pravidlo108.OBS108 },
+                       new String[] {});
+    }
+
+    @Test
     void testK06_108_chyba01() {
         testPackageK06("108-chyba1", null, ZakladniProfilValidace.PREJIMKA,
                        new String[] { },
@@ -3376,6 +3398,13 @@ public class SipValidatorK06Test extends SipValidatorTestBase {
     @Test
     void testK06_108_chyba12() {
         testPackageK06("108-chyba12", null, ZakladniProfilValidace.PREJIMKA,
+                       new String[] {},
+                       new String[] { Pravidlo108.OBS108 });
+    }
+
+    @Test
+    void testK06_108_chyba13() {
+        testPackageK06("108-chyba13", null, ZakladniProfilValidace.PREJIMKA,
                        new String[] {},
                        new String[] { Pravidlo108.OBS108 });
     }

@@ -1,7 +1,11 @@
 package cz.zaf.earkvalidator.daaip2024;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+
 import org.junit.jupiter.api.Test;
 
+import cz.zaf.common.result.RuleValidationError;
 import cz.zaf.common.result.ValidationStatus;
 import cz.zaf.earkvalidator.ValidationLayers;
 import cz.zaf.earkvalidator.layers.obs.obs00_09.Rule01;
@@ -1050,6 +1054,18 @@ public class ObsTest extends AipValidatorTestBase {
                 		Rule20.CODE, Rule21.CODE, Rule22.CODE, Rule23.CODE, Rule24.CODE, Rule25.CODE, Rule26.CODE, Rule27.CODE, Rule28.CODE, Rule29.CODE,
                 		Rule30.CODE, Rule31.CODE, Rule32.CODE, Rule33.CODE, Rule34.CODE, Rule35.CODE, Rule36.CODE },
                 new String[] { Rule37.CODE });
+    }
+
+    /**
+     * obs37 uvádí u neočekávaného odkazu @FILEID hodnotu ID odkazovaného elementu (#97).
+     */
+    @Test
+    void testObs_37_CHYBA08_HodnotaOdkazu() {
+        RuleValidationError err = validateRule(PATH_TESTDATA
+                + "/06-KONTROLA OBSAHU/37-CHYBA08/8b58672e-7893-45c3-ab37-2b133389329d",
+                DAAIP2024Profile.AIP, ValidationLayers.OBSAH, Rule37.CODE);
+        assertNotNull(err, "Chybí chyba pravidla " + Rule37.CODE);
+        assertEquals("Neočekávaná hodnota @FILEID: uuid-a13c7fb3-caad-4505-8a3e-144fc6dca744", err.getVypisChyby());
     }
 
     @Test

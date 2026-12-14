@@ -27,6 +27,13 @@ public class Rule01 extends AipRule  {
             String chybaKodovani = "Chyba při detekci kódování: " + e.toString();
             throw new ZafException(BaseCode.CHYBA, chybaKodovani, e);        	
         }
+        // prazdny soubor nema XML deklaraci, z niz by slo kodovani zjistit (#98, #99)
+        if (detected.isEmptyFile()) {
+            throw new ZafException(BaseCode.CHYBA, "Soubor METS.xml je prázdný.");
+        }
+        if (detected.isOnlyWhitespace()) {
+            throw new ZafException(BaseCode.CHYBA, "Soubor METS.xml obsahuje jen bílé znaky (mezery, tabulátory, konce řádků).");
+        }
         if(detected.hasBom()) {
             String chybaKodovani = "Soubor obsahuje chybně BOM prefix.";
             throw new ZafException(BaseCode.CHYBA, chybaKodovani);        	
@@ -38,7 +45,7 @@ public class Rule01 extends AipRule  {
 
         if(!detected.getDetectedEncoding().equals("utf-8")) {
             String chybaKodovani = "Kódování souboru: " + detected.getDetectedEncoding() + ". Deklarované kódování: " + 
-            		detected.getSchemaEncoding() + ".";
+            		StringUtils.defaultIfBlank(detected.getSchemaEncoding(), "neuvedeno") + ".";
             throw new ZafException(BaseCode.CHYBA, chybaKodovani);        	
         }
 

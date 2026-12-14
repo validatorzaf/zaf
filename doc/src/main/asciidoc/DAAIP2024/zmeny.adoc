@@ -26,3 +26,11 @@ První verze pravidel
 * Upraveno pravidlo kod01 pro soubor METS (<<DAAIP2024_kod01,kod01>>) i pro soubory PREMIS (<<DAAIP2024_PREMIS_kod01,kod01>>) - XML deklarace bez uvedeného kódování (atribut encoding) je hlášena jako chyba pravidla (dříve neočekávaná chyba při vyhodnocení pravidla)
 * Neočekávaná chyba při vyhodnocení pravidla je v protokolu odlišena od porušení pravidla, výpis chyby začíná textem "Pravidlo nebylo možné vyhodnotit (vnitřní chyba validátoru)"
 * Archivní popis ve formátu EAD uložený v balíčku se kontroluje podle pravidel AP2023 pro inherentní a kontextový popis, jejich změny viz <<AP2023_novezmeny,změny pravidel AP2023>> (verze v8); nově se mj. kontroluje možnost zveřejnění zapsaná atributem "audience" (<<AP2023_obs107,obs107>>)
+
+== v5, 14.12.2026
+
+* Upraveno pravidlo <<DAAIP2024_obs37,obs37>> - je-li v METS.xml více chyb téhož druhu (neplatné odkazy v atributech DMDID a ADMID, neodkazované skupiny souborů reprezentací nebo administrativní metadata), hlásí se vždy stejná, první nalezená chyba (dříve se hlášená položka mohla mezi kontrolami téhož balíčku lišit)
+* Upraveno pravidlo <<DAAIP2024_obs37,obs37>> - chybové hlášení o neplatném odkazu v atributech FILEID, DMDID a ADMID uvádí hodnotu ID odkazovaného elementu (dříve uvádělo vnitřní označení objektu validátoru, které se mezi kontrolami lišilo)
+* Upraveno pravidlo kod01 pro soubor METS (<<DAAIP2024_kod01,kod01>>) i pro soubory PREMIS (<<DAAIP2024_PREMIS_kod01,kod01>>) - prázdný soubor a soubor jen s bílými znaky (mezery, tabulátory, konce řádků) mají vlastní hlášení (dříve hlášeny jako XML deklarace bez uvedeného kódování); u souboru bez deklarace kódování v jiném kódování než UTF-8 uvádí hlášení "Deklarované kódování: neuvedeno." (dříve "null")
+* Upraveno pravidlo <<DAAIP2024_obs37,obs37>> - opraveny překlepy v hlášeních (atribut ADMID místo AMDID, "Neodkazována" místo "Neodkazovan8", "V atributu" místo "V atributy")
+* Archivní popis ve formátu EAD uložený v balíčku se kontroluje podle pravidel AP2023 ve verzi v9, viz <<AP2023_novezmeny,změny pravidel AP2023>>

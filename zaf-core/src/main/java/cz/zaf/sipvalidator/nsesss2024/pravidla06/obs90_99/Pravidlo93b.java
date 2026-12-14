@@ -11,8 +11,8 @@ import cz.zaf.sipvalidator.nsesss2024.ValuesGetter;
 import cz.zaf.sipvalidator.nsesss2024.pravidla06.K06PravidloBase;
 
 /**
- * OBSAHOVÁ 93b Každá entita věcná skupina (<nsesss:VecnaSkupina>), jejíž rodičovská entita je spisový plán (<nsesss:SpisovyPlan>), 
- * obsahuje v hierarchii dětských elementů <nsesss:EvidencniUdaje>, <nsesss:Trideni> elementy <nsesss:JednoduchySpisovyZnak> a <nsesss:PlneUrcenySpisovyZnak> 
+ * OBSAHOVÁ 93b Každá entita věcná skupina ({@code <nsesss:VecnaSkupina>}), jejíž rodičovská entita je spisový plán ({@code <nsesss:SpisovyPlan>}),
+ * obsahuje v hierarchii dětských elementů {@code <nsesss:EvidencniUdaje>}, {@code <nsesss:Trideni>} elementy {@code <nsesss:JednoduchySpisovyZnak>} a {@code <nsesss:PlneUrcenySpisovyZnak>}
  * se stejnými hodnotami.
  */
 public class Pravidlo93b extends K06PravidloBase {

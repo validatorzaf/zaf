@@ -4,6 +4,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -96,7 +97,8 @@ public class Pravidlo7_04 extends K07PravidloBase {
             return;
         }
         
-        Map<Node, Map<Integer, Node>> kandidati = new HashMap<>();
+        // dokumenty v poradi, v jakem jsou v souboru, hlasi se tak vzdy stejna chyba (#97)
+        Map<Node, Map<Integer, Node>> kandidati = new LinkedHashMap<>();
         for (Element komponenta : komponenty) {
             // Kontrola, zda je soucast digit dokumentu?
             Node komponentyNode = komponenta.getParentNode();

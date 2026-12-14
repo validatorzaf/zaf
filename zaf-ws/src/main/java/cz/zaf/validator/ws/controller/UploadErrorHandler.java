@@ -1,5 +1,6 @@
 package cz.zaf.validator.ws.controller;
 
+import java.net.URI;
 import java.util.Locale;
 
 import org.slf4j.Logger;
@@ -72,6 +73,9 @@ public class UploadErrorHandler {
 		ProblemDetail problem = ProblemDetail.forStatusAndDetail(CONTENT_TOO_LARGE,
 				"Uploaded file is too large. Maximum allowed size: " + maxSize);
 		problem.setTitle("Content Too Large");
+		// Since Spring Framework 7, type and instance (request path) are no longer filled in automatically
+		problem.setType(URI.create("about:blank"));
+		problem.setInstance(URI.create(request.getRequestURI()));
 		var response = ResponseEntity.status(CONTENT_TOO_LARGE)
 				.contentType(MediaType.APPLICATION_PROBLEM_JSON);
 		String correlationId = request.getHeader(HEADER_CORRELATION_ID);

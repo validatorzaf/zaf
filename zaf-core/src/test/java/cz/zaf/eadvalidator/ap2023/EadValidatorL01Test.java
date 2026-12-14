@@ -59,6 +59,43 @@ public class EadValidatorL01Test extends EadValidatorTestBase {
                 vlr.getPravidlo(Rule01.CODE).getVypisChyby());
     }
 
+    /**
+     * kod1: soubor ve windows-1250 bez deklarace kódování, detekce bez deklarace určí iso-8859-1 (#99).
+     */
+    @Test
+    void testKOD_01_CHYBA05() {
+        testEncVypis("01-KONTROLA ZNAKOVE SADY/01_chyba5.xml",
+                "Kódování souboru: iso-8859-1. Deklarované kódování: neuvedeno.");
+    }
+
+    /**
+     * kod1: prázdný soubor (#99).
+     */
+    @Test
+    void testKOD_01_CHYBA06() {
+        testEncVypis("01-KONTROLA ZNAKOVE SADY/01_chyba6.xml",
+                "Soubor je prázdný.");
+    }
+
+    /**
+     * kod1: soubor jen s mezerami a konci řádků (#99).
+     */
+    @Test
+    void testKOD_01_CHYBA07() {
+        testEncVypis("01-KONTROLA ZNAKOVE SADY/01_chyba7.xml",
+                "Soubor obsahuje jen bílé znaky (mezery, tabulátory, konce řádků).");
+    }
+
+    /**
+     * Ověří, že kod1 neprošlo, a text chyby.
+     */
+    private void testEncVypis(String path, String vypisChyby) {
+        testEnc(path, ValidationStatus.ERROR, new String[] { }, new String[] { Rule01.CODE });
+        ValidationLayerResult vlr = validateEad(PATH_TESTDATA + "/" + path,
+                AP2023Profile.ARCH_DESC, ValidationLayers.ENCODING);
+        assertEquals(vypisChyby, vlr.getPravidlo(Rule01.CODE).getVypisChyby(), path);
+    }
+
     private void testEnc(String path,
                          ValidationStatus status,
                          String[] oks,

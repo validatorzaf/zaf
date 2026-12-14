@@ -15,12 +15,12 @@ import cz.zaf.schema.ead3.Unitid;
 /**
  * obs50a - Validace bezvýznamového prvku popisu.
  *
- * Bezvýznamový prvek popisu je element <unitid> s atributem localtype="ID"
+ * Bezvýznamový prvek popisu je element {@code <unitid>} s atributem localtype="ID"
  * (část 3.9 profilu). Slouží k naplnění požadavku schématu EAD3 na neprázdný
- * element <did> u jednotky popisu bez prvků popisu. Kontroluje se:
- * 1. Element je jediným elementem v rodičovském elementu <did>
+ * element {@code <did>} u jednotky popisu bez prvků popisu. Kontroluje se:
+ * 1. Element je jediným elementem v rodičovském elementu {@code <did>}
  * 2. Hodnota elementu se shoduje s hodnotou atributu "id" jednotky popisu
- *    (element <archdesc> nebo <c>)
+ *    (element {@code <archdesc>} nebo {@code <c>})
  *
  * Povolené hodnoty atributů localtype a label kontroluje obs50.
  */

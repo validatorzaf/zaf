@@ -8,7 +8,7 @@ package cz.zaf.sipvalidator.nsesss2017;
 public class NsesssV3 {
     // Verze pravidel NSESSS, shoduje se s poslední verzí v přehledu změn
     // pravidel (doc/src/main/asciidoc/NSESSS2017/zmeny.adoc)
-    public final static String ZAF_RULE_VERSION = "7";
+    public final static String ZAF_RULE_VERSION = "8";
 
     public final static String ANALOGOVY_DOKUMENT = "nsesss:AnalogovyDokument";
     public final static String AUTOR = "nsesss:Autor";

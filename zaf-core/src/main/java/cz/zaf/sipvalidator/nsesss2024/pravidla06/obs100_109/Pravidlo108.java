@@ -83,12 +83,23 @@ public class Pravidlo108 extends K06PravidloBase {
                         "Chybný formát datace, hodnota: " + contentValue + ", chyba: " + e.toString(), el);
             return;
         }
+        int year = xmlCal.getYear();
+        int month = xmlCal.getMonth();
+        int day = xmlCal.getDay();
+        if (xmlCal.getHour() == 0 && attrValue.contains("T24:")) {
+            // JAXP in the JDK converts the time 24:00:00 to 00:00:00 of the next day,
+            // the day stated in the attribute is compared (as with Xerces before, #93)
+            LocalDate statedDate = LocalDate.of(year, month, day).minusDays(1);
+            year = statedDate.getYear();
+            month = statedDate.getMonthValue();
+            day = statedDate.getDayOfMonth();
+        }
         int tz = xmlCal.getTimezone();
         if (tz == DatatypeConstants.FIELD_UNDEFINED) {
             // no time zone, simply check values
-            if (xmlCal.getYear() != cntDate.getYear() ||
-                    xmlCal.getMonth() != cntDate.getMonth().getValue() ||
-                    xmlCal.getDay() != cntDate.getDayOfMonth()) {
+            if (year != cntDate.getYear() ||
+                    month != cntDate.getMonth().getValue() ||
+                    day != cntDate.getDayOfMonth()) {
                 nastavChybu(BaseCode.CHYBNA_HODNOTA_ATRIBUTU,
                             "Nesoulad hodnot datace, hodnota atributu: " + attrValue + ", hodnota elementu: "
                                     + contentValue, el);
@@ -96,9 +107,9 @@ public class Pravidlo108 extends K06PravidloBase {
         } else {
             // time including time zone
             // TODO: use time-zone related shift?
-            if (xmlCal.getYear() != cntDate.getYear() ||
-                    xmlCal.getMonth() != cntDate.getMonth().getValue() ||
-                    xmlCal.getDay() != cntDate.getDayOfMonth()) {
+            if (year != cntDate.getYear() ||
+                    month != cntDate.getMonth().getValue() ||
+                    day != cntDate.getDayOfMonth()) {
                 nastavChybu(BaseCode.CHYBNA_HODNOTA_ATRIBUTU,
                             "Nesoulad hodnot datace, hodnota atributu: " + attrValue + ", hodnota elementu: "
                                     + contentValue, el);

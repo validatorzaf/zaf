@@ -9,6 +9,7 @@ import org.slf4j.LoggerFactory;
 
 import cz.zaf.common.exceptions.ZafException;
 import cz.zaf.common.exceptions.codes.BaseCode;
+import cz.zaf.common.result.RuleValidationError;
 import cz.zaf.common.result.ValidationLayerResult;
 import cz.zaf.common.result.ValidationResult;
 import cz.zaf.common.result.ValidationStatus;
@@ -130,6 +131,28 @@ public class AipValidatorTestBase {
 			String[] pravidlaChybna,
 			String innerFileName) {
 		TestHelper.checkTestResult(inputPath, status, validationResult, pravidlaOk, pravidlaChybna, innerFileName);		
+	}
+
+	/**
+	 * Zvaliduje balíček a vrátí chybu pravidla na dané úrovni kontroly, nebo null.
+	 */
+	protected RuleValidationError validateRule(String inputPath,
+			DAAIP2024Profile validationProfile,
+			ValidationLayerType validationType,
+			String ruleCode) {
+		ValidatorDAAIP2024 vdaaip = new ValidatorDAAIP2024(validationProfile, null, null, false);
+		ValidationResult result;
+		try {
+			result = vdaaip.validate(TestHelper.getPath(inputPath).toAbsolutePath());
+		} catch (Exception e) {
+			throw new ZafException(BaseCode.CHYBA, "Error to run validate", e);
+		}
+		for (ValidationLayerResult vlr : result.getValidationLayerResults()) {
+			if (vlr.getValidationType() == validationType) {
+				return vlr.getPravidlo(ruleCode);
+			}
+		}
+		return null;
 	}
 
 }

@@ -11,7 +11,7 @@ import cz.zaf.sipvalidator.nsesss2024.pravidla06.K06PravidloBase;
 import org.apache.commons.lang3.StringUtils;
 
 /**
- * OBSAHOVÁ 93a. Každá entita obsahuje element <JednoduchySpisovyZnak> s
+ * OBSAHOVÁ 93a. Každá entita obsahuje element {@code <JednoduchySpisovyZnak>} s
  * neprázdnou hodnotou.
  *
  */
