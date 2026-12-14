@@ -5,7 +5,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.4.5</version>
+        <version>4.2.0</version>
         <relativePath /> <!-- lookup parent from repository -->
     </parent>
 
@@ -104,7 +104,7 @@
             <!-- Kontrola zavislosti (#92): zadna trida dvakrat na classpath (#87, #88)
                  a zadna implementace JAXB z com.sun.xml.bind (#87).
                  Verzi maven-enforcer-plugin spravuje Spring Boot; extra-enforcer-rules
-                 musi odpovidat jeho API (1.10.0 je sestavena proti enforcer 3.5.0). -->
+                 musi odpovidat jeho API (1.12.1 je sestavena proti enforcer 3.6.3). -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-enforcer-plugin</artifactId>
@@ -112,7 +112,7 @@
                     <dependency>
                         <groupId>org.codehaus.mojo</groupId>
                         <artifactId>extra-enforcer-rules</artifactId>
-                        <version>1.10.0</version>
+                        <version>1.12.1</version>
                     </dependency>
                 </dependencies>
                 <executions>

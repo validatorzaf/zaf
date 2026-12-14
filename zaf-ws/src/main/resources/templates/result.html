@@ -69,7 +69,8 @@
       </th:block>
 	
     <!-- Create conditional block to display text: Provedené kontroly. When user click on "Provedené kontroly" it will display following table -->
-	<h3 style="cursor: pointer;" th:with="tableId='checklist' + ${iterStat.index}, iconId='icon' + ${iterStat.index}" th:attr="onclick=|toggleContent('${tableId}','${iconId}')|">
+	<!--/* Thymeleaf does not allow text from variables in onclick, the element ids are passed in data-* attributes */-->
+	<h3 style="cursor: pointer;" th:with="tableId='checklist' + ${iterStat.index}, iconId='icon' + ${iterStat.index}" th:attr="data-table-id=${tableId},data-icon-id=${iconId}" onclick="toggleContent(this.dataset.tableId, this.dataset.iconId)">
 		<span th:id="${iconId}">&#x2b;</span>
 		[[#{result.completedChecks}]]</h3>
     <table class="checklist" style="display: none;" th:attr="id='checklist' + ${iterStat.index}">

@@ -13,10 +13,10 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.multipart.MultipartFile;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.MapperFeature;
+import tools.jackson.databind.cfg.DateTimeFeature;
+import tools.jackson.databind.json.JsonMapper;
 
 import cz.zaf.api.rest.controller.ValidationApi;
 import cz.zaf.api.rest.model.DataPackageValidationResult;
@@ -49,11 +49,13 @@ public class ZafWsController implements ValidationApi {
 	@Autowired
 	private ValidationService validationService;
 		
-	ObjectMapper objectMapper = new ObjectMapper();
-	{
-		objectMapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
-		objectMapper.registerModule(new JavaTimeModule());
-	}
+	// Jackson 3 (java.time support is built in), same output as with Jackson 2:
+	// dates as ISO-8601 text, properties in the declaration order of the model
+	JsonMapper objectMapper = JsonMapper.builder()
+			.disable(DateTimeFeature.WRITE_DATES_AS_TIMESTAMPS)
+			.disable(MapperFeature.SORT_PROPERTIES_ALPHABETICALLY)
+			.disable(MapperFeature.SORT_CREATOR_PROPERTIES_FIRST)
+			.build();
 
     @Override
 	public ResponseEntity validationsResult(String validationRequestId, 
@@ -111,7 +113,7 @@ public class ZafWsController implements ValidationApi {
 			
 			byte[] byteArray = jsonString.getBytes("UTF-8");
 			return byteArray;
-		} catch (JsonProcessingException e) {
+		} catch (JacksonException e) {
 			throw new RuntimeException("Failed to convert xml to json", e);
 		} catch (UnsupportedEncodingException e) {
 			throw new RuntimeException("Failed to convert xml to json", e);
