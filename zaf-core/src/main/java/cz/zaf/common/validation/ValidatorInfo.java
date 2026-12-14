@@ -21,7 +21,7 @@ public interface ValidatorInfo {
 	
 	/**
 	 * Return complete set of rules for specified validation layer
-	 * @param validationLayerType
+	 * @param layerType
 	 * @return
 	 */
 	List<Rule<?>> getRules(ValidationLayerType layerType, ValidationSubprofile subProfile);

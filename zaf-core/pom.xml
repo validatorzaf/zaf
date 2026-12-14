@@ -447,10 +447,11 @@
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-javadoc-plugin</artifactId>
+                        <!-- sourcepath se neuvadi: plugin pouzije vsechny zdrojove adresare
+                             vcetne generovanych z XSD, generovane balicky vynecha excludePackageNames (#96) -->
                         <configuration>
                             <skip>false</skip>
                             <excludePackageNames>cz.zaf.schema.*</excludePackageNames>
-                            <sourcepath>${project.basedir}/src/main/java:${project.build.directory}/generated-sources/validacesip:${project.build.directory}/generated-sources/validace_v1</sourcepath>
                         </configuration>
                     </plugin>			
                 </plugins>
