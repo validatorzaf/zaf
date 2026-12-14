@@ -64,6 +64,13 @@
         <dependency>
             <groupId>org.apache.tika</groupId>
             <artifactId>tika-parsers-standard-package</artifactId>
+            <exclusions>
+                <!-- JCL zajistuje jcl-over-slf4j z Tiky, commons-logging obsahuje stejne tridy (#88) -->
+                <exclusion>
+                    <groupId>commons-logging</groupId>
+                    <artifactId>commons-logging</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
         <!-- Tika depdendecies to eliminate warnings -->
         <dependency>

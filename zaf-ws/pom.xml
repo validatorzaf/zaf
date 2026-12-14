@@ -14,6 +14,13 @@
 			<groupId>cz.zaf</groupId>
 			<artifactId>zaf-core</artifactId>
      		<version>${project.version}</version>
+			<exclusions>
+				<!-- JCL zajistuje Spring (spring-jcl), jcl-over-slf4j obsahuje stejne tridy (#88) -->
+				<exclusion>
+					<groupId>org.slf4j</groupId>
+					<artifactId>jcl-over-slf4j</artifactId>
+				</exclusion>
+			</exclusions>
 		</dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
