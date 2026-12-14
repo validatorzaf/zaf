@@ -130,9 +130,11 @@
             <groupId>jakarta.activation</groupId>
             <artifactId>jakarta.activation-api</artifactId>
         </dependency>
+        <!-- Implementace JAXB: distribuce org.glassfish.jaxb, kterou prinasi i Tika.
+             Ne com.sun.xml.bind:jaxb-impl - obsahuje stejne tridy (#87). -->
         <dependency>
-            <groupId>com.sun.xml.bind</groupId>
-            <artifactId>jaxb-impl</artifactId>
+            <groupId>org.glassfish.jaxb</groupId>
+            <artifactId>jaxb-runtime</artifactId>
             <scope>runtime</scope>
         </dependency>
         <dependency>
