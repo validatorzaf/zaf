@@ -1,11 +1,9 @@
 package cz.zaf.eadvalidator.ap2023.layers.obs.obs00_09;
 
 
-import java.io.Serializable;
 import java.util.List;
 
 import org.apache.commons.collections4.CollectionUtils;
-import org.apache.commons.lang3.StringUtils;
 
 import cz.zaf.common.exceptions.ZafException;
 import cz.zaf.common.exceptions.codes.BaseCode;
@@ -51,19 +49,7 @@ public class Rule08 extends EadRule {
 					found = date;
 					ctx.markValidatedAttribute(date, "localtype");
 					ctx.markValidatedContent(date);
-					List<Serializable> content = date.getContent();
-					if(content.size()!=1) {
-						throw new ZafException(BaseCode.CHYBNA_HODNOTA_ELEMENTU, "Chybná hodnota elementu.", ctx.formatEadPosition(date));
-					}
-					Serializable valueObj = content.get(0);
-					if(valueObj instanceof String) {
-						var v = (String)valueObj;
-						if(StringUtils.isBlank(v)) {
-							throw new ZafException(BaseCode.CHYBNA_HODNOTA_ELEMENTU, "Prázdná hodnota elementu.", ctx.formatEadPosition(date));
-						}
-					} else {
-						throw new ZafException(BaseCode.CHYBNA_HODNOTA_ELEMENTU, "Chybná hodnota elementu: "+valueObj, ctx.formatEadPosition(date));
-					}
+					DateTextValue.check(ctx, date);
 				}
 			}
 		}

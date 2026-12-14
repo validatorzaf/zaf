@@ -224,10 +224,10 @@ se stavem `ERROR`.
 ----
 <?xml version='1.0' encoding='UTF-8'?>
 <validation xmlns="https://stands.nacr.cz/validation_zaf/v2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://stands.nacr.cz/validation_zaf/v2 https://stands.nacr.cz/validation_zaf/v2/validation_v2.xsd"
-    validationIdentifier="2b7e1a68-53e4-4396-a36f-956956b3f970"
+    validationIdentifier="97f1005b-4112-4494-833e-9e226896c199"
     applicationName="ZAF" applicationVersion="{zafVersion}" validationType="NSESSS2017"
-    validationProfile="přejímka" rulesVersion="7"
-    validationTimestamp="2026-11-30T13:00:52.919845400Z">
+    validationProfile="přejímka" rulesVersion="8"
+    validationTimestamp="2026-12-14T14:00:48.658937100Z">
     <package fileName="01-OK" identifier="GS_ea183e38-a932-4a68-bb16-4a7871ab56a7">
         <check name="škodlivého kódu" status="OK"/>
         <check name="datové struktury" status="OK"/>
@@ -246,10 +246,10 @@ se stavem `ERROR`.
 ----
 <?xml version='1.0' encoding='UTF-8'?>
 <validation xmlns="https://stands.nacr.cz/validation_zaf/v2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://stands.nacr.cz/validation_zaf/v2 https://stands.nacr.cz/validation_zaf/v2/validation_v2.xsd"
-    validationIdentifier="ce4fbb0b-65e8-4005-b7ac-a5f34a165b16"
+    validationIdentifier="6a7a823d-1370-41b9-8843-312864c663bf"
     applicationName="ZAF" applicationVersion="{zafVersion}" validationType="NSESSS2017"
-    validationProfile="přejímka" rulesVersion="7"
-    validationTimestamp="2026-11-30T12:59:25.692660700Z">
+    validationProfile="přejímka" rulesVersion="8"
+    validationTimestamp="2026-12-14T14:00:39.401477200Z">
     <package fileName="104-chyba1" identifier="GS_ea183e38-a932-4a68-bb16-4a7871ab56a7">
         <check name="škodlivého kódu" status="OK"/>
         <check name="datové struktury" status="OK"/>

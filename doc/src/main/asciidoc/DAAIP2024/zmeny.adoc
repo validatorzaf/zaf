@@ -27,7 +27,7 @@ První verze pravidel
 * Neočekávaná chyba při vyhodnocení pravidla je v protokolu odlišena od porušení pravidla, výpis chyby začíná textem "Pravidlo nebylo možné vyhodnotit (vnitřní chyba validátoru)"
 * Archivní popis ve formátu EAD uložený v balíčku se kontroluje podle pravidel AP2023 pro inherentní a kontextový popis, jejich změny viz <<AP2023_novezmeny,změny pravidel AP2023>> (verze v8); nově se mj. kontroluje možnost zveřejnění zapsaná atributem "audience" (<<AP2023_obs107,obs107>>)
 
-== v5 (připravovaná verze)
+== v5, 14.12.2026
 
 * Upraveno pravidlo <<DAAIP2024_obs37,obs37>> - je-li v METS.xml více chyb téhož druhu (neplatné odkazy v atributech DMDID a ADMID, neodkazované skupiny souborů reprezentací nebo administrativní metadata), hlásí se vždy stejná, první nalezená chyba (dříve se hlášená položka mohla mezi kontrolami téhož balíčku lišit)
 * Upraveno pravidlo <<DAAIP2024_obs37,obs37>> - chybové hlášení o neplatném odkazu v atributech FILEID, DMDID a ADMID uvádí hodnotu ID odkazovaného elementu (dříve uvádělo vnitřní označení objektu validátoru, které se mezi kontrolami lišilo)
