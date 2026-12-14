@@ -31,3 +31,6 @@ První verze pravidel
 
 * Upraveno pravidlo <<DAAIP2024_obs37,obs37>> - je-li v METS.xml více chyb téhož druhu (neplatné odkazy v atributech DMDID a ADMID, neodkazované skupiny souborů reprezentací nebo administrativní metadata), hlásí se vždy stejná, první nalezená chyba (dříve se hlášená položka mohla mezi kontrolami téhož balíčku lišit)
 * Upraveno pravidlo <<DAAIP2024_obs37,obs37>> - chybové hlášení o neplatném odkazu v atributech FILEID, DMDID a ADMID uvádí hodnotu ID odkazovaného elementu (dříve uvádělo vnitřní označení objektu validátoru, které se mezi kontrolami lišilo)
+* Upraveno pravidlo kod01 pro soubor METS (<<DAAIP2024_kod01,kod01>>) i pro soubory PREMIS (<<DAAIP2024_PREMIS_kod01,kod01>>) - prázdný soubor a soubor jen s bílými znaky (mezery, tabulátory, konce řádků) mají vlastní hlášení (dříve hlášeny jako XML deklarace bez uvedeného kódování); u souboru bez deklarace kódování v jiném kódování než UTF-8 uvádí hlášení "Deklarované kódování: neuvedeno." (dříve "null")
+* Upraveno pravidlo <<DAAIP2024_obs37,obs37>> - opraveny překlepy v hlášeních (atribut ADMID místo AMDID, "Neodkazována" místo "Neodkazovan8", "V atributu" místo "V atributy")
+* Archivní popis ve formátu EAD uložený v balíčku se kontroluje podle pravidel AP2023 ve verzi v9, viz <<AP2023_novezmeny,změny pravidel AP2023>>

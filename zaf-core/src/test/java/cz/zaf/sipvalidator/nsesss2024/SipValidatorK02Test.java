@@ -54,6 +54,8 @@ public class SipValidatorK02Test extends SipValidatorTestBase {
         testPackageK02("kod1-chyba3", ValidationStatus.ERROR,
                        new String[] {},
                        new String[] { Pravidlo1.KOD });
+        // XML deklarace bez kódování, soubor jen se znaky ASCII (#99)
+        testKod1Hlaseni("kod1-chyba3", "Kódování souboru: iso-8859-1. Deklarované kódování: neuvedeno.");
     }
 
     @Test

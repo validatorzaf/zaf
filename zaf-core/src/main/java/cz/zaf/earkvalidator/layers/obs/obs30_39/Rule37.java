@@ -239,7 +239,7 @@ public class Rule37 extends AipRule {
 		}
 		// Kontrola z druhe strany
 		if(fileGrps.size()>0) {
-			throw new ZafException(BaseCode.CHYBNA_HODNOTA_ATRIBUTU, "Neodkazovan8 reprezentace v elementu mets/fileSec/fileGrp[@USE='"+EarkConstants.USE_REPRESENTATIONS+"'], ID: "+fileGrps.iterator().next().getID(), ctx.formatMetsPosition(div));
+			throw new ZafException(BaseCode.CHYBNA_HODNOTA_ATRIBUTU, "Neodkazována reprezentace v elementu mets/fileSec/fileGrp[@USE='"+EarkConstants.USE_REPRESENTATIONS+"'], ID: "+fileGrps.iterator().next().getID(), ctx.formatMetsPosition(div));
 		}
 		
 	}
@@ -305,14 +305,14 @@ public class Rule37 extends AipRule {
 		Set<Object> dmdRefs = new LinkedHashSet<>(div.getDMDID());
 		for(MdSecType dmdSec: dmdSecs) {
 			if(!dmdRefs.contains(dmdSec)) {
-				throw new ZafException(BaseCode.CHYBNA_HODNOTA_ATRIBUTU, "Nenalezen atribut DMDID v mets/structMap/div/div odkazujici na:"+dmdSec.getID(), ctx.formatMetsPosition(div));
+				throw new ZafException(BaseCode.CHYBNA_HODNOTA_ATRIBUTU, "Nenalezen atribut DMDID v mets/structMap/div/div odkazující na: "+dmdSec.getID(), ctx.formatMetsPosition(div));
 			}
 		}
 		if(dmdRefs.size()!=dmdSecs.size()) {
 			// dohledani druheho smeru
 			for(Object obj: dmdRefs) {
 				if(!dmdSecs.contains(obj)) {
-					throw new ZafException(BaseCode.CHYBNA_HODNOTA_ATRIBUTU, "V atributy DMDID v mets/structMap/div/div je neplatný odkaz odkazujici na:"+formatIdRef(obj), ctx.formatMetsPosition(div));
+					throw new ZafException(BaseCode.CHYBNA_HODNOTA_ATRIBUTU, "V atributu DMDID v mets/structMap/div/div je neplatný odkaz na: "+formatIdRef(obj), ctx.formatMetsPosition(div));
 				}
 			}
 		}
@@ -332,14 +332,14 @@ public class Rule37 extends AipRule {
 		Set<Object> amdRefs = new LinkedHashSet<>(div.getADMID());
 		for(MdSecType amdSec: adms) {
 			if(!amdRefs.contains(amdSec)) {
-				throw new ZafException(BaseCode.CHYBNA_HODNOTA_ATRIBUTU, "Nenalezen atribut AMDID v mets/structMap/div/div odkazujici na:"+amdSec.getID(), ctx.formatMetsPosition(div));
+				throw new ZafException(BaseCode.CHYBNA_HODNOTA_ATRIBUTU, "Nenalezen atribut ADMID v mets/structMap/div/div odkazující na: "+amdSec.getID(), ctx.formatMetsPosition(div));
 			}
 		}
 		if(amdRefs.size()!=adms.size()) {
 			// dohledani druheho smeru
 			for(Object obj: amdRefs) {
 				if(!adms.contains(obj)) {
-					throw new ZafException(BaseCode.CHYBNA_HODNOTA_ATRIBUTU, "V atributy AMDID v mets/structMap/div/div je neplatný odkaz odkazujici na:"+formatIdRef(obj), ctx.formatMetsPosition(div));
+					throw new ZafException(BaseCode.CHYBNA_HODNOTA_ATRIBUTU, "V atributu ADMID v mets/structMap/div/div je neplatný odkaz na: "+formatIdRef(obj), ctx.formatMetsPosition(div));
 				}
 			}
 		}

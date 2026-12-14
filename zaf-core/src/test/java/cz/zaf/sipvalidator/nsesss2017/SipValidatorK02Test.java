@@ -156,6 +156,17 @@ public class SipValidatorK02Test extends SipValidatorTestBase {
         testKod1Hlaseni("kod1-chyba15", "Soubor mets.xml obsahuje jen bílé znaky (mezery, tabulátory, konce řádků).");
     }
 
+    /**
+     * kod1: soubor ve windows-1250 bez deklarace kódování, detekce bez deklarace určí windows-1252 (#99).
+     */
+    @Test
+    void testK02_16() {
+        testPackageK02("kod1-chyba16", ValidationStatus.ERROR,
+                       new String[] {},
+                       new String[] { Pravidlo1.KOD });
+        testKod1Hlaseni("kod1-chyba16", "Kódování souboru: windows-1252. Deklarované kódování: neuvedeno.");
+    }
+
     @Test
     void testK02_OK_1() {
         testPackageK02("kod1-OK", ValidationStatus.OK,
