@@ -42,7 +42,7 @@ the result passed to it via the `--threat` switch.
 
 ## Requirements
 
-* Java 17 or newer
+* Java 21 or newer
 * Maven 3.9+ (for building from sources)
 
 Optional external tools:

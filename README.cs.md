@@ -42,7 +42,7 @@ předaný přepínačem `--threat`.
 
 ## Požadavky
 
-* Java 17 nebo novější
+* Java 21 nebo novější
 * Maven 3.9+ (pro sestavení ze zdrojových kódů)
 
 Volitelné externí nástroje:
